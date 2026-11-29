@@ -83,12 +83,21 @@ export const LetterChallenge: FC<LetterChallengeProps> = ({ entry, onDone }) => 
     const onKeyDown = (event: KeyboardEvent) => {
       const state = keys.current;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const onButton = !!(event.target as HTMLElement | null)?.closest("button");
       if (state.solved) {
-        // A focused button answers Enter itself
-        if (event.key === "Enter" && !(event.target as HTMLElement | null)?.closest("button")) {
+        // A focused button answers Enter and Space itself
+        if (event.key === "Enter" && !onButton) {
           event.preventDefault();
           state.onDone();
         }
+        if (event.key === " " && !onButton) event.preventDefault();
+        return;
+      }
+
+      // Space is typed out of habit between words: it's never a letter here (spaces stay in their places),
+      // and it must neither scroll the page nor press a letter that kept the focus after a tap
+      if (event.key === " ") {
+        event.preventDefault();
         return;
       }
 
