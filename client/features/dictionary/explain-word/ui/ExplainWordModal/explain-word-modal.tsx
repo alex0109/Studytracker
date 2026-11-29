@@ -10,6 +10,7 @@ import { AiFeatureEnum, AiUsageHint, getFeatureUsage, useAiUsage } from "@/entit
 import { EntryTerm, IDictionaryEntryResponse } from "@/entities/dictionary";
 import { useWordExplanation } from "../../hooks/useWordExplanation";
 import { HighlightTerm } from "./highlight-term";
+import { WordForms } from "./word-forms";
 
 interface ExplainWordModalProps {
   entry: IDictionaryEntryResponse;
@@ -103,6 +104,8 @@ export const ExplainWordModal: FC<ExplainWordModalProps> = ({ entry, open, onClo
                 ))}
               </ul>
             </section>
+
+            {explanation.forms && <WordForms forms={explanation.forms} />}
 
             {explanation.collocations.length > 0 && (
               <section className="flex flex-col gap-2">

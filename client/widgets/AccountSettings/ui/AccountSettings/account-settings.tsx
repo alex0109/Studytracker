@@ -1,18 +1,21 @@
 "use client";
 
 import { FC, Suspense } from "react";
-import { LuDatabase, LuGraduationCap, LuKeyRound, LuTriangleAlert, LuUserRound } from "react-icons/lu";
+import { LuDatabase, LuGraduationCap, LuKeyRound, LuShare2, LuTriangleAlert, LuUserRound } from "react-icons/lu";
 import { useTranslation } from "@/shared/i18n";
 import { LearningForm, ProfileForm } from "@/features/profile";
 import { ExportAccountButton } from "@/features/account/export-account";
 import { DeleteAccountButton } from "@/features/account/delete-account";
 import { SignOutButton } from "@/features/account/sign-out";
+import { ShareCardsList } from "@/features/share-card/manage-share-cards";
+import { useFeatures } from "@/entities/material-history";
 import { useSession } from "@/shared/context";
 import { AccountSection } from "./account-section";
 
 export const AccountSettings: FC = () => {
   const { t } = useTranslation();
   const { user } = useSession();
+  const features = useFeatures();
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
@@ -43,6 +46,18 @@ export const AccountSettings: FC = () => {
       >
         <LearningForm />
       </AccountSection>
+
+      {features.shareCards && (
+        <AccountSection
+          id="cards"
+          title={t("shareCards.settings.title")}
+          subtitle={t("shareCards.settings.subtitle")}
+          icon={<LuShare2 />}
+          className="md:col-span-2"
+        >
+          <ShareCardsList />
+        </AccountSection>
+      )}
 
       <AccountSection
         title={t("account.export.title")}

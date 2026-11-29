@@ -5,6 +5,7 @@ import { FC, ReactNode, useRef, useState } from "react";
 import {
   MaterialStatusEnum,
   MaterialTypeEnum,
+  materialHistoryTab,
   materialInterface,
   MaterialInterfaceEnum,
   useMaterialExact,
@@ -28,6 +29,8 @@ export interface IMaterialContentSlots {
   deadlinePlan: ReactNode;
   subjects: ReactNode;
   deadline: ReactNode;
+  // The History tab; left out while material history is off for the user
+  history?: ReactNode;
 }
 
 interface MaterialContentType {
@@ -102,11 +105,13 @@ export const MaterialContent: FC<MaterialContentType> = ({
         {/* Above the tabs too: a question's moment plays the video without leaving the questions */}
         <MaterialVideo materialId={id} title={title} type={type} link={link} onOpenDictionary={onOpenDictionary} />
       </header>
-      <SwitchInterface switchInterface={materialInterface} />
+      <SwitchInterface switchInterface={slots.history ? [...materialInterface, materialHistoryTab] : materialInterface} />
       {activeSection === MaterialInterfaceEnum.Questions ? (
         slots.questions
       ) : activeSection === MaterialInterfaceEnum.Attempts ? (
         slots.attempts
+      ) : activeSection === MaterialInterfaceEnum.History && slots.history ? (
+        slots.history
       ) : (
         <div className="flex flex-col justify-center items-start gap-3 bg-transparent min-h-[500px] rounded-2xl p-0 sm:p-5">
           {/* The editor reads its text once, so it waits for the loaded one: an empty start

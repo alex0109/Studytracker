@@ -1140,6 +1140,7 @@
     "Material": "Materiale",
     "Questions": "Spørsmål",
     "Attempts": "Forsøk",
+    "History": "Historikk",
     "Note": "Notat"
   },
   "notes": {
@@ -1447,13 +1448,14 @@
     "archived": "arkivert",
     "explain": {
       "button": "Forklar ordet med eksempler",
-      "loading": "KI finner eksempler fra hverdagen …",
+      "loading": "KI finner eksempler og ordformer …",
       "inLife": "I hverdagen",
       "collocations": "Brukes ofte med",
       "tip": "Tips",
       "more": "Andre eksempler",
       "error": "Kunne ikke forklare ordet. Prøv igjen.",
-      "disclaimer": "Eksemplene er skrevet av KI og lagres ikke."
+      "disclaimer": "Eksemplene og formene er laget av KI og lagres ikke.",
+      "forms": "Ordformer"
     },
     "term": "Ord"
   },
@@ -1833,6 +1835,14 @@
       "text": "Neste: {{what}}, omtrent {{minutes}} min.",
       "both": "{{words}} og {{questions}}",
       "button": "Repeter nå"
+    },
+    "essay": {
+      "button": "Skriv et essay",
+      "title": "Nytt essay",
+      "text": "Velg materialet det hører til, og gi det et navn. Temaet velger du inne i essayet.",
+      "material": "Materiale",
+      "start": "Begynn å skrive",
+      "noMaterials": "Et essay lagres i et materiale. Legg til minst ett materiale først."
     }
   },
   "account": {
@@ -2990,5 +3000,165 @@
   },
   "review": {
     "smartCheckLimit": "Grensen for smart sjekk er nådd — vanlig sjekk brukes"
+  },
+  "materialHistory": {
+    "partial": "Historikk siden {{date}}: det som kom før er bygget opp fra svarene dine og kan mangle slettede ord.",
+    "wreath": {
+      "label_one": "Krans: {{count}} blad",
+      "label_other": "Krans: {{count}} blader"
+    },
+    "duration": {
+      "hours": "{{hours}} t {{minutes}} min",
+      "minutes": "{{minutes}} min"
+    },
+    "stats": {
+      "time": "tid brukt",
+      "sessions_one": "økt",
+      "sessions_other": "økter",
+      "days_one": "dag med læring",
+      "days_other": "dager med læring",
+      "wordsLearned_one": "ord lært",
+      "wordsLearned_other": "ord lært",
+      "answers_one": "svar",
+      "answers_other": "svar",
+      "streak": "dager på rad · rekord {{longest}}"
+    },
+    "mastery": {
+      "title": "Mestring",
+      "subtitle": "Andelen spørsmål og ord du vil huske om en uke",
+      "soon": "Kurven dukker opp etter et par dager med læring."
+    },
+    "heatmap": {
+      "title": "Dager med dette materialet",
+      "nothing": "{{day}}: ingen læring",
+      "day": "{{day}}: {{minutes}} min"
+    },
+    "timeline": {
+      "title": "Milepæler",
+      "empty": "Den første milepælen kommer med det første svaret. Hver av dem gir kransen et nytt blad."
+    },
+    "hardest": {
+      "title": "Vanskeligste ord",
+      "subtitle": "Oftest feil, blant ord som er besvart minst tre ganger",
+      "empty": "Ingen ord byr på trøbbel ennå.",
+      "misses": "feil {{misses}} av {{answers}}"
+    },
+    "essays": {
+      "title": "Tekstene dine, før og nå",
+      "then": "Første tekst",
+      "now": "Siste tekst",
+      "first": "Første tekst",
+      "onlyOne": "Skriv og sjekk en tekst til for å se hvordan skrivingen din utvikler seg.",
+      "score": "Poeng",
+      "words": "Ord",
+      "uniqueWords": "Ulike ord",
+      "errors": "Rettelser",
+      "examResult": "Anslått resultat"
+    },
+    "milestones": {
+      "FirstSession": "Første økt",
+      "ActiveDays_one": "{{count}} dag med læring",
+      "ActiveDays_other": "{{count}} dager med læring",
+      "WordsAdded_one": "{{count}} ord lagt til",
+      "WordsAdded_other": "{{count}} ord lagt til",
+      "WordsLearned_one": "{{count}} ord lært",
+      "WordsLearned_other": "{{count}} ord lært",
+      "FirstEssay": "Første tekst",
+      "Essays_one": "{{count}} tekst",
+      "Essays_other": "{{count}} tekster",
+      "Mastery": "{{percent}} % mestret",
+      "Streak_one": "{{count}} dag på rad",
+      "Streak_other": "{{count}} dager på rad",
+      "Returned": "Tilbake etter en pause",
+      "Completed": "Materialet er fullført"
+    },
+    "empty": {
+      "title": "Kransen din begynner her",
+      "text": "Svar på noen spørsmål eller kort, så fylles siden: tid brukt, ord lært og et blad for hver milepæl."
+    }
+  },
+  "shareCards": {
+    "masteryFrom": "mestret · fra {{then}}",
+    "wreath": "Laurbærkrans for materialet",
+    "since": "lærer siden {{date}}",
+    "join": "Lær med meg · {{site}}",
+    "metrics": {
+      "MaterialTitle": "Navn på materialet",
+      "Wreath": "Krans",
+      "TimeSpent": "Tid brukt",
+      "Sessions": "Økter",
+      "ActiveDays": "Dager med læring",
+      "Streak": "Beste rekke, dager",
+      "WordsLearned": "Ord lært",
+      "WordsAdded": "Ord lagt til",
+      "Mastery": "Mestret",
+      "Answers": "Svar",
+      "EssayScore": "Poeng for tekst",
+      "MostReviewedWord": "Mest repeterte ord",
+      "HardestWord": "Vanskeligste ord"
+    },
+    "values": {
+      "hours": "{{hours}} t {{minutes}} min",
+      "minutes": "{{minutes}} min",
+      "hoursAtLeast": "{{hours}}+ t"
+    },
+    "templates": {
+      "ThenVsNow": "Før og nå",
+      "Milestone": "Milepæl",
+      "MonthlyRecap": "Måned",
+      "YearRecap": "År"
+    },
+    "formats": {
+      "story": "Story",
+      "post": "Innlegg"
+    },
+    "page": {
+      "title": "Fremgang i Studytracker",
+      "titleWithMaterial": "Fremgang i {{material}}",
+      "description": "En milepæl delt fra Studytracker: notater, spørsmål og kort med repetisjon over tid.",
+      "alt": "Fremgangskort",
+      "pitch": "Studytracker gjør det du lærer om til spørsmål og kort, og viser hvordan kunnskapen din vokser.",
+      "cta": "Begynn å lære gratis"
+    },
+    "creator": {
+      "open": "Del fremgang",
+      "title": "Del fremgangen din",
+      "subtitle": "Bare det du slår på kommer med på kortet. Du kan fjerne kortet når som helst.",
+      "show": "Vis på kortet",
+      "showName": "Kallenavnet mitt",
+      "hideNumbers": "Rund av tallene (100+ i stedet for 123)",
+      "materials": "Materialer på kortet (opptil {{max}})",
+      "create": "Lag kortet",
+      "share": "Del",
+      "copy": "Kopier lenke",
+      "copied": "Lenken er kopiert",
+      "downloaded": "Bildet er lagret og lenken kopiert",
+      "failed": "Kunne ikke lage kortet, prøv igjen",
+      "ready": "Kortet er klart. Del bildet eller send lenken: den åpner en side med kortet.",
+      "revokeHint": "Du kan fjerne det under Konto → Delte kort.",
+      "month": "Måned",
+      "year": "År"
+    },
+    "toast": {
+      "title": "Ny milepæl: {{milestone}}",
+      "share": "Del"
+    },
+    "settings": {
+      "title": "Delte kort",
+      "subtitle": "Fremgangskort du har delt. Fjerner du et, forsvinner lenken og bildet for alle.",
+      "empty": "Ingen kort ennå",
+      "emptyText": "Del fremgangen fra fanen Historikk i et materiale.",
+      "revoked": "fjernet",
+      "open": "Åpne kortet",
+      "revoke": "Fjern",
+      "revokeTitle": "Fjerne dette kortet?",
+      "revokeText": "Siden og bildet slutter å åpne seg for alle som har lenken. Dette kan ikke angres."
+    },
+    "recap": {
+      "year": "{{year}} i Studytracker",
+      "missed": "feil {{misses}} av {{answers}}",
+      "times_one": "{{value}} gang",
+      "times_other": "{{value}} ganger"
+    }
   }
 }
