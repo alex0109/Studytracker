@@ -32,6 +32,8 @@ export interface ILearningDefaults {
 
 // Only sent fields change; "" clears a text field, 0 clears the goal
 export interface IProfileUpdate {
+  // The code of the share card link that brought a new account; the server ignores it for older ones
+  referralCode?: string;
   timeZone?: string;
   interfaceLanguage?: string;
   explanationLanguage?: string;

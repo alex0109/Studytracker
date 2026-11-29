@@ -1140,6 +1140,7 @@
     "Material": "Material",
     "Questions": "Questions",
     "Attempts": "Attempts",
+    "History": "History",
     "Note": "Note"
   },
   "notes": {
@@ -1447,13 +1448,14 @@
     "archived": "archived",
     "explain": {
       "button": "Explain the word with examples",
-      "loading": "AI is finding everyday examples…",
+      "loading": "AI is finding examples and word forms…",
       "inLife": "In everyday life",
       "collocations": "Often used with",
       "tip": "Tip",
       "more": "Other examples",
       "error": "Couldn't explain the word. Try again.",
-      "disclaimer": "The examples were written by AI and are not saved."
+      "disclaimer": "The examples and forms were written by AI and are not saved.",
+      "forms": "Word forms"
     },
     "term": "Word"
   },
@@ -1833,6 +1835,14 @@
       "text": "Up next: {{what}}, about {{minutes}} min.",
       "both": "{{words}} and {{questions}}",
       "button": "Review now"
+    },
+    "essay": {
+      "button": "Write an essay",
+      "title": "New essay",
+      "text": "Pick the material it belongs to and give it a name. You choose the topic inside the essay.",
+      "material": "Material",
+      "start": "Start writing",
+      "noMaterials": "An essay is kept in a material. Add at least one material first."
     }
   },
   "account": {
@@ -2990,5 +3000,165 @@
   },
   "review": {
     "smartCheckLimit": "Smart check limit reached — using the standard check"
+  },
+  "materialHistory": {
+    "partial": "History since {{date}}: what came before was rebuilt from your answers and may miss deleted words.",
+    "wreath": {
+      "label_one": "Wreath: {{count}} leaf",
+      "label_other": "Wreath: {{count}} leaves"
+    },
+    "duration": {
+      "hours": "{{hours}} h {{minutes}} min",
+      "minutes": "{{minutes}} min"
+    },
+    "stats": {
+      "time": "time studied",
+      "sessions_one": "session",
+      "sessions_other": "sessions",
+      "days_one": "day of study",
+      "days_other": "days of study",
+      "wordsLearned_one": "word learned",
+      "wordsLearned_other": "words learned",
+      "answers_one": "answer",
+      "answers_other": "answers",
+      "streak": "days in a row · best {{longest}}"
+    },
+    "mastery": {
+      "title": "Mastery",
+      "subtitle": "Share of the questions and words you'll remember a week from now",
+      "soon": "The curve appears after a couple of days of study."
+    },
+    "heatmap": {
+      "title": "Days on this material",
+      "nothing": "{{day}}: no study",
+      "day": "{{day}}: {{minutes}} min"
+    },
+    "timeline": {
+      "title": "Milestones",
+      "empty": "Your first milestone comes with the first answer. Each one adds a leaf to the wreath."
+    },
+    "hardest": {
+      "title": "Hardest words",
+      "subtitle": "Missed most often, out of words answered at least three times",
+      "empty": "No word gives you trouble yet.",
+      "misses": "missed {{misses}} of {{answers}}"
+    },
+    "essays": {
+      "title": "Your essays, then and now",
+      "then": "First essay",
+      "now": "Latest essay",
+      "first": "First essay",
+      "onlyOne": "Write and check another essay to see how your writing grows.",
+      "score": "Score",
+      "words": "Words",
+      "uniqueWords": "Different words",
+      "errors": "Corrections",
+      "examResult": "Estimated result"
+    },
+    "milestones": {
+      "FirstSession": "First session",
+      "ActiveDays_one": "{{count}} day of study",
+      "ActiveDays_other": "{{count}} days of study",
+      "WordsAdded_one": "{{count}} word added",
+      "WordsAdded_other": "{{count}} words added",
+      "WordsLearned_one": "{{count}} word learned",
+      "WordsLearned_other": "{{count}} words learned",
+      "FirstEssay": "First essay",
+      "Essays_one": "{{count}} essay",
+      "Essays_other": "{{count}} essays",
+      "Mastery": "{{percent}}% mastered",
+      "Streak_one": "{{count}} day in a row",
+      "Streak_other": "{{count}} days in a row",
+      "Returned": "Back after a break",
+      "Completed": "Material finished"
+    },
+    "empty": {
+      "title": "Your wreath starts here",
+      "text": "Answer a few questions or flashcards and this page fills up: time spent, words learned, and a leaf for every milestone."
+    }
+  },
+  "shareCards": {
+    "masteryFrom": "mastered · from {{then}}",
+    "wreath": "Laurel wreath of the material",
+    "since": "studying since {{date}}",
+    "join": "Learn with me · {{site}}",
+    "metrics": {
+      "MaterialTitle": "Material name",
+      "Wreath": "Wreath",
+      "TimeSpent": "Time studied",
+      "Sessions": "Sessions",
+      "ActiveDays": "Days of study",
+      "Streak": "Best streak, days",
+      "WordsLearned": "Words learned",
+      "WordsAdded": "Words added",
+      "Mastery": "Mastered",
+      "Answers": "Answers",
+      "EssayScore": "Essay score",
+      "MostReviewedWord": "Most reviewed word",
+      "HardestWord": "Hardest word"
+    },
+    "values": {
+      "hours": "{{hours}} h {{minutes}} min",
+      "minutes": "{{minutes}} min",
+      "hoursAtLeast": "{{hours}}+ h"
+    },
+    "templates": {
+      "ThenVsNow": "Then and now",
+      "Milestone": "Milestone",
+      "MonthlyRecap": "Month",
+      "YearRecap": "Year"
+    },
+    "formats": {
+      "story": "Story",
+      "post": "Post"
+    },
+    "page": {
+      "title": "Progress in Studytracker",
+      "titleWithMaterial": "Progress in {{material}}",
+      "description": "A study milestone shared from Studytracker: notes, questions and flashcards with spaced repetition.",
+      "alt": "Progress card",
+      "pitch": "Studytracker turns what you study into questions and flashcards and shows how your knowledge grows.",
+      "cta": "Start learning for free"
+    },
+    "creator": {
+      "open": "Share progress",
+      "title": "Share your progress",
+      "subtitle": "Only what you turn on goes on the card. You can remove the card at any time.",
+      "show": "Show on the card",
+      "showName": "My nickname",
+      "hideNumbers": "Round the numbers (100+ instead of 123)",
+      "materials": "Materials on the card (up to {{max}})",
+      "create": "Make the card",
+      "share": "Share",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "downloaded": "Picture saved and link copied",
+      "failed": "Couldn't make the card, please try again",
+      "ready": "Your card is ready. Share the picture or send the link: it opens a page with the card.",
+      "revokeHint": "You can remove it in Account → Shared cards.",
+      "month": "Month",
+      "year": "Year"
+    },
+    "toast": {
+      "title": "New milestone: {{milestone}}",
+      "share": "Share"
+    },
+    "settings": {
+      "title": "Shared cards",
+      "subtitle": "Progress cards you shared. Removing one makes its link and picture disappear for everyone.",
+      "empty": "No cards yet",
+      "emptyText": "Share your progress from the History tab of a material.",
+      "revoked": "removed",
+      "open": "Open the card",
+      "revoke": "Remove",
+      "revokeTitle": "Remove this card?",
+      "revokeText": "Its page and picture stop opening for everyone who has the link. This can't be undone."
+    },
+    "recap": {
+      "year": "{{year}} in Studytracker",
+      "missed": "missed {{misses}} of {{answers}}",
+      "times_one": "{{value}} time",
+      "times_other": "{{value}} times"
+    }
   }
 }

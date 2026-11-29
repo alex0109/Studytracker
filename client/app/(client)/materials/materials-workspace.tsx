@@ -10,11 +10,15 @@ import { AttemptsContent } from "@/widgets/AttemptsContent";
 import { MaterialTags } from "@/widgets/MaterialTags";
 import { DeadlinePlanCard, DeadlineProperty } from "@/widgets/Deadlines";
 import { TodayReminder } from "@/widgets/TodayReview";
+import { MaterialHistory } from "@/widgets/MaterialHistory";
+import { useFeatures } from "@/entities/material-history";
+import { MilestoneSharePrompt } from "@/features/share-card/create-share-card";
 
 // The page puts the widgets together: the list, and next to it the open material, note or
 // dictionary with the blocks they show inside
 const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
   const { section, material, note, dictionaryId, openMaterial, openDictionary } = view;
+  const features = useFeatures();
 
   if (section === MaterialsSidebarSectionEnum.Notes) {
     return note ? (
@@ -42,26 +46,30 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
   }
 
   return (
-    <MaterialContent
-      key={material.id}
-      id={material.id}
-      title={material.title}
-      type={material.type}
-      link={material.link}
-      status={material.status}
-      createdAt={material.createdAt}
-      isImported={material.isImported}
-      isFromLibrary={material.isFromLibrary}
-      importedAt={material.importedAt}
-      onOpenDictionary={openDictionary}
-      slots={{
-        questions: <QuestionsContent materialId={material.id} assessmentId={material.assessmentId} />,
-        attempts: <AttemptsContent materialId={material.id} />,
-        deadlinePlan: <DeadlinePlanCard materialId={material.id} compact />,
-        subjects: <MaterialTags materialId={material.id} materialTags={material.materialTags} compact />,
-        deadline: <DeadlineProperty materialId={material.id} />,
-      }}
-    />
+    <>
+      {features.shareCards && <MilestoneSharePrompt key={material.id} materialId={material.id} />}
+      <MaterialContent
+        key={material.id}
+        id={material.id}
+        title={material.title}
+        type={material.type}
+        link={material.link}
+        status={material.status}
+        createdAt={material.createdAt}
+        isImported={material.isImported}
+        isFromLibrary={material.isFromLibrary}
+        importedAt={material.importedAt}
+        onOpenDictionary={openDictionary}
+        slots={{
+          questions: <QuestionsContent materialId={material.id} assessmentId={material.assessmentId} />,
+          attempts: <AttemptsContent materialId={material.id} />,
+          deadlinePlan: <DeadlinePlanCard materialId={material.id} compact />,
+          subjects: <MaterialTags materialId={material.id} materialTags={material.materialTags} compact />,
+          deadline: <DeadlineProperty materialId={material.id} />,
+          history: features.materialHistory ? <MaterialHistory materialId={material.id} /> : undefined,
+        }}
+      />
+    </>
   );
 };
 
