@@ -12,6 +12,8 @@ import { NoteTypeEnum } from "@/entities/note";
 import { IDictionaryResponse } from "@/entities/dictionary";
 import { useNoteCreate } from "@/features/note/create-note";
 import { useDictionaryCreate } from "@/features/dictionary/create-dictionary";
+import { CreateEssayModal } from "@/features/essay/create-essay";
+import { useFeatures } from "@/entities/material-history";
 import { NOTE_TYPE_ICONS } from "../../lib/sidebar-icons";
 
 type Kind = "text" | "drawing" | "essay" | "dictionary" | "summary";
@@ -37,6 +39,9 @@ export const CreateInMaterial: FC<CreateInMaterialProps> = ({ materialId, hasSum
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<Kind | null>(null);
+  // With the essays section on, an essay is started there, already in this material
+  const { essays } = useFeatures();
+  const [essayOpen, setEssayOpen] = useState(false);
   const { createNote, createNoteIsPending } = useNoteCreate(materialId);
   const { createDictionary, createDictionaryIsPending } = useDictionaryCreate(materialId);
   const isPending = createNoteIsPending || createDictionaryIsPending;
@@ -56,6 +61,11 @@ export const CreateInMaterial: FC<CreateInMaterialProps> = ({ materialId, hasSum
   };
 
   const pick = (next: Kind) => {
+    if (next === "essay" && essays) {
+      close();
+      setEssayOpen(true);
+      return;
+    }
     setKind(next);
     requestAnimationFrame(() => setFocus("title"));
   };
@@ -95,6 +105,8 @@ export const CreateInMaterial: FC<CreateInMaterialProps> = ({ materialId, hasSum
       >
         <LuPlus aria-hidden /> {t("materials.create.button")}
       </Button>
+
+      {essayOpen && <CreateEssayModal open onClose={() => setEssayOpen(false)} materialId={materialId} />}
 
       <Modal
         open={open}

@@ -15,6 +15,8 @@ export interface INoteResponse {
   // The exam it is written for, like "Ielts/B2/Letter"; null is a general essay
   essayFormat?: string | null;
   essayReview?: IEssayReview | null;
+  // Set when the essays section is on and this essay moved there
+  movedToEssayId?: string | null;
   order: number;
   createdAt: Date;
   updatedAt: Date;

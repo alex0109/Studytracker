@@ -1,9 +1,9 @@
 // Language exams an essay can be written for. The backend checks an essay with the exam's own rules
 // when its format is set; names and task texts are in the exam's language and never translated
 
-export type EssayExam = "Dtz" | "Dtb" | "Norskprove" | "Ielts";
+export type EssayExam = "Dtz" | "Dtb" | "Norskprove" | "Ielts" | "Goethe";
 export type EssayKind = "Essay" | "Letter";
-export type EssayLevel = "A1" | "A2" | "B1" | "B2";
+export type EssayLevel = "A1" | "A2" | "B1" | "B2" | "C1";
 
 export interface IEssayFormat {
   exam: EssayExam;
@@ -73,6 +73,18 @@ export const ESSAY_EXAMS: Record<EssayExam, IExamInfo> = {
     facts: {
       Letter: { minutes: 20, minWords: () => 150 },
       Essay: { minutes: 40, minWords: () => 250 },
+    },
+  },
+  // Topics for it come from the essays section's library; the picker of essay notes does not offer it
+  Goethe: {
+    name: "Goethe-Zertifikat",
+    short: "Goethe",
+    language: "Deutsch",
+    levels: ["B1", "B2", "C1"],
+    kinds: ["Essay", "Letter"],
+    facts: {
+      Letter: { minutes: 20, minWords: (level) => (level === "B1" ? 80 : level === "B2" ? 100 : 120) },
+      Essay: { minutes: 50, minWords: (level) => (level === "B1" ? 80 : level === "B2" ? 150 : 230) },
     },
   },
 };
@@ -437,4 +449,6 @@ export const EXAM_TOPICS: Record<EssayExam, TopicTable> = {
       ],
     },
   },
+  // Library topics of the essays section; none for essay notes
+  Goethe: {},
 };

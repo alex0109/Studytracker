@@ -111,4 +111,6 @@ export interface IMaterialMilestones {
 export interface IFeatures {
   materialHistory: boolean;
   shareCards: boolean;
+  // The essays section; off keeps essays inside materials
+  essays?: boolean;
 }

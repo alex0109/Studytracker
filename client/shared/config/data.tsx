@@ -3,6 +3,7 @@ import {
   LuCalendarCheck,
   LuChartColumn,
   LuCompass,
+  LuFeather,
   LuGauge,
   LuHouse,
   LuLibrary,
@@ -20,6 +21,8 @@ export const links = [
 export const authorizedLinks = [
   { name: "today", hash: "/app", icon: LuCalendarCheck },
   { name: "materials", hash: "/materials", icon: LuBookOpen },
+  // Shown only while the essays section is on for the user
+  { name: "essays", hash: "/essays", icon: LuFeather, flag: "essays" },
   { name: "library", hash: "/library", icon: LuLibrary },
   { name: "statistics", hash: "/statistics", icon: LuChartColumn },
   // "Plan" on screen: what the user pays for and what it includes

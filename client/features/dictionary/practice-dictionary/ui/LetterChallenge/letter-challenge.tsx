@@ -3,7 +3,7 @@
 import { FC, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { LuArrowRight, LuLightbulb, LuPuzzle } from "react-icons/lu";
-import { IDictionaryEntryResponse } from "@/entities/dictionary";
+import { EntryTerm, IDictionaryEntryResponse } from "@/entities/dictionary";
 import { Button } from "@/shared/radix-ui";
 import { useLatest } from "@/shared/hooks";
 import { useTranslation } from "@/shared/i18n";
@@ -22,15 +22,19 @@ interface LetterChallengeProps {
   entry: IDictionaryEntryResponse;
   // Put together: the next word may come
   onDone: () => void;
+  // Which side is put together: the one the card asked for. Shown the word first, the translation is
+  // spelled; shown the translation first, the word itself
+  reversed?: boolean;
 }
 
 // The word's letters, shuffled: a tap puts a letter in the next empty place, a tap on a placed
 // letter takes it back. Wrong places turn red once the word is full; a hint places the next
 // right letter, so the challenge never gets stuck
-export const LetterChallenge: FC<LetterChallengeProps> = ({ entry, onDone }) => {
+export const LetterChallenge: FC<LetterChallengeProps> = ({ entry, onDone, reversed = false }) => {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
-  const puzzle = useMemo(() => makeLetterPuzzle(entry.term), [entry.term]);
+  const target = reversed ? entry.term : entry.translation;
+  const puzzle = useMemo(() => makeLetterPuzzle(target), [target]);
   const [placement, setPlacement] = useState<LetterPlacement>(() => puzzle.letters.map(() => null));
   // Red marks of the last full try; a place loses its mark when its letter changes
   const [marked, setMarked] = useState<number[]>([]);
@@ -138,7 +142,11 @@ export const LetterChallenge: FC<LetterChallengeProps> = ({ entry, onDone }) => 
         <span id={`spell-${entry.id}`} className="text-sm text-neutral-500">
           {t("flashcards.spell.prompt")}
         </span>
-        <p className="text-xl font-bold break-words md:text-2xl">{entry.translation}</p>
+        {reversed ? (
+          <p className="text-xl font-bold break-words md:text-2xl">{entry.translation}</p>
+        ) : (
+          <EntryTerm term={entry.term} article={entry.article} className="text-xl font-bold break-words md:text-2xl" />
+        )}
       </div>
 
       {/* The places: letters to fill, and the spaces and hyphens that stay where they are */}

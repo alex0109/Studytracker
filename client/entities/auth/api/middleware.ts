@@ -2,7 +2,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PRIVATE_PATHS = ["/materials", "/statistics", "/limits", "/app", "/calendar", "/account", "/duo"];
+const PRIVATE_PATHS = ["/materials", "/essays", "/statistics", "/limits", "/app", "/calendar", "/account", "/duo"];
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({

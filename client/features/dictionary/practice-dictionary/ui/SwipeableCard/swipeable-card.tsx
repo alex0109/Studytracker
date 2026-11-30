@@ -2,7 +2,7 @@
 
 import { useTranslation } from "@/shared/i18n";
 
-import { forwardRef, useImperativeHandle, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import {
   animate,
   motion,
@@ -57,6 +57,22 @@ export const SwipeableCard = forwardRef<
 
   const isLeaving = useRef(false);
   const isDragged = useRef(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  // A finger on the card moves the card, never the page. touch-action alone doesn't hold: the card's
+  // faces are scroll areas of their own, which stop it, and iOS Safari ignores it there. A touchmove
+  // listener that isn't passive is what keeps the page still; React's own touch handlers are passive
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const keepPageStill = (event: TouchEvent) => {
+      if (event.cancelable) event.preventDefault();
+    };
+
+    card.addEventListener("touchmove", keepPageStill, { passive: false });
+    return () => card.removeEventListener("touchmove", keepPageStill);
+  }, []);
 
   const swipe = async (answer: FlashcardAnswerEnum) => {
     if (isLeaving.current) return;
@@ -90,7 +106,9 @@ export const SwipeableCard = forwardRef<
 
   return (
     <motion.div
-      className="absolute inset-0 cursor-grab active:cursor-grabbing touch-none select-none"
+      ref={cardRef}
+      // Every element inside too: a scroll area within the card would otherwise take the gesture
+      className="absolute inset-0 cursor-grab active:cursor-grabbing touch-none select-none overscroll-contain [&_*]:touch-none"
       style={{ x, y, rotate, opacity }}
       drag
       dragMomentum={false}

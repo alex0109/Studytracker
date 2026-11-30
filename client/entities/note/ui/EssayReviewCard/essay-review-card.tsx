@@ -79,9 +79,11 @@ const ScoreRing: FC<{ score: number; level: EssayScoreLevel }> = ({ score, level
 interface EssayReviewCardProps {
   review: IEssayReview;
   className?: string;
+  // The essays section shows corrections as marks in the text instead of this list
+  hideCorrections?: boolean;
 }
 
-export const EssayReviewCard: FC<EssayReviewCardProps> = ({ review, className }) => {
+export const EssayReviewCard: FC<EssayReviewCardProps> = ({ review, className, hideCorrections = false }) => {
   const { t, i18n } = useTranslation();
   const reduceMotion = useReducedMotion();
   const [showAll, setShowAll] = useState(false);
@@ -232,6 +234,7 @@ export const EssayReviewCard: FC<EssayReviewCardProps> = ({ review, className })
         </div>
       )}
 
+      {!hideCorrections && (
       <div className="flex flex-col gap-3">
         <h4 className="flex items-center gap-2 text-sm! font-semibold!">
           <LuSpellCheck aria-hidden /> {t("notes.essay.result.corrections")}
@@ -280,6 +283,7 @@ export const EssayReviewCard: FC<EssayReviewCardProps> = ({ review, className })
           </button>
         )}
       </div>
+      )}
 
       {/* Scores come from a model, so they are never exact to the point */}
       <p className="flex items-start gap-2 border-t border-neutral-100 pt-4 text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">

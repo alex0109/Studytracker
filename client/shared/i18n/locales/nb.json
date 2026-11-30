@@ -16,13 +16,15 @@
       "library": "Bibliotek",
       "today": "I dag",
       "account": "Konto",
-      "calendar": "Kalender"
+      "calendar": "Kalender",
+      "essays": "Essays"
     }
   },
   "nav": {
     "home": "Hjem",
     "auth": "Logg inn",
     "materials": "Materialer",
+    "essays": "Essays",
     "statistics": "Statistikk",
     "limits": "Abonnement",
     "signOut": "Logg ut",
@@ -675,6 +677,7 @@
     "quiz": {
       "badge": "Sjekk deg selv",
       "pickTranslation": "Velg oversettelsen",
+      "pickTerm": "Velg ordet",
       "pickSynonym": "Velg synonymet",
       "wrong": "Ikke helt, prøv igjen",
       "right": "Riktig!",
@@ -1036,7 +1039,9 @@
       "EssayReview": "Essaysjekker",
       "WordExplanation": "Ordforklaringer",
       "PodcastGeneration": "Podkaster",
-      "VideoTranscript": "Videoundertekster"
+      "VideoTranscript": "Videoundertekster",
+      "EssayTopicGeneration": "Essaytemaer",
+      "EssayReadAloud": "Opplesning av essay"
     },
     "units": {
       "QuestionGeneration": "",
@@ -1048,7 +1053,9 @@
       "EssayReview": "",
       "WordExplanation": "",
       "PodcastGeneration": "",
-      "VideoTranscript": "min"
+      "VideoTranscript": "min",
+      "EssayTopicGeneration": "",
+      "EssayReadAloud": ""
     },
     "cost": {
       "quota": "{{left}} av {{limit}}{{unit}} igjen til {{date}}",
@@ -1312,6 +1319,10 @@
         "Dtb": {
           "Letter": "E-post på jobben",
           "Essay": "Tekst"
+        },
+        "Goethe": {
+          "Essay": "Foruminnlegg eller tekst",
+          "Letter": "Brev eller e-post"
         }
       },
       "minWords_one": "minst {{count}} ord",
@@ -1338,7 +1349,15 @@
         "clear": "Vanlig vurdering uten prøve",
         "Dtb": {
           "about": "Tysk B2 etter integreringskurset (telc). En halvformell e-post i en arbeidssituasjon på ca. 30 minutter, til en kollega, en leder eller en kunde, med flere punkter du må skrive om. Resultatet er B2 eller B1."
+        },
+        "Goethe": {
+          "about": "Skrivedelen av Goethe-Zertifikat B1–C1: et foruminnlegg eller en tekst og et brev eller en e-post. Resultatet er et nivå eller «under nivået». Studytracker har ingen tilknytning til Goethe-Institut."
         }
+      },
+      "moved": {
+        "title": "Dette essayet er flyttet til Essays",
+        "text": "Det skrives og sjekkes der nå, med utkast, sjekker og temaer. All teksten er med.",
+        "open": "Åpne i Essays"
       }
     },
     "delete": {
@@ -1351,6 +1370,350 @@
       },
       "warning": "«{{title}}» slettes for godt, sammen med spørsmålene og fremgangen deres.",
       "warningUntitled": "Dette slettes for godt, sammen med spørsmålene og fremgangen deres."
+    }
+  },
+  "essays": {
+    "new": "Nytt essay",
+    "backToList": "Alle essays",
+    "languages": {
+      "de": "Tysk",
+      "nb": "Norsk (bokmål)",
+      "en-GB": "Engelsk",
+      "fr": "Fransk",
+      "es": "Spansk",
+      "it": "Italiensk",
+      "pl": "Polsk",
+      "pt": "Portugisisk",
+      "sv": "Svensk",
+      "da": "Dansk",
+      "uk": "Ukrainsk"
+    },
+    "kinds": {
+      "Essay": "Tekst",
+      "Letter": "Brev eller e-post"
+    },
+    "taskTypes": {
+      "Essay": "Drøftende tekst",
+      "FormalLetter": "Formelt brev",
+      "InformalLetter": "Uformelt brev",
+      "Description": "Beskrivelse",
+      "Other": "Annet"
+    },
+    "statuses": {
+      "Draft": "Utkast",
+      "InReview": "Sjekkes",
+      "Reviewed": "Sjekket"
+    },
+    "fields": {
+      "language": "Språk",
+      "level": "Nivå",
+      "taskType": "Teksttype",
+      "exam": "Prøve",
+      "title": "Tittel",
+      "task": "Oppgave",
+      "material": "Materiale"
+    },
+    "create": {
+      "title": "Nytt essay",
+      "text": "Velg et tema og begynn å skrive. Ingen tom side.",
+      "start": "Begynn å skrive",
+      "general": "Generelle temaer",
+      "anyLevel": "Alle nivåer",
+      "sourceLabel": "Hvor temaet kommer fra",
+      "sources": {
+        "library": "Bibliotek",
+        "ai": "Lag et tema",
+        "own": "Mitt eget"
+      },
+      "noTopics": "Ingen temaer for dette språket og nivået ennå. Lag et tema eller skriv ditt eget.",
+      "noExam": "Ingen prøve",
+      "anotherTopic": "Et annet tema",
+      "generate": "Lag et tema",
+      "taskHint": "Valgfritt: hva du skal skrive.",
+      "materialHint": "Valgfritt: essayet vises også i dette materialet.",
+      "noMaterial": "Uten materiale",
+      "minWords_one": "minst {{count}} ord",
+      "minWords_other": "minst {{count}} ord"
+    },
+    "list": {
+      "subtitle": "Alt du skriver på ett sted: skriv, få det sjekket, skriv neste utkast.",
+      "score": "{{score}} av 100",
+      "unavailable": "Essaydelen er ikke tilgjengelig ennå.",
+      "allLanguages": "Alle språk",
+      "allStatuses": "Alle statuser",
+      "allTypes": "Alle typer",
+      "nothingFound": "Ingenting passer med disse filtrene.",
+      "emptyTitle": "Ingen essays ennå",
+      "emptyText": "Velg et tema fra biblioteket eller lag et nytt, og skriv den første teksten din.",
+      "first": "Skriv ditt første essay",
+      "words_one": "{{count}} ord",
+      "words_other": "{{count}} ord"
+    },
+    "editor": {
+      "restored": "Vi hentet tilbake tekst som ikke rakk å bli lagret. Den lagres om et øyeblikk.",
+      "textLabel": "Teksten i essayet",
+      "placeholder": "Begynn å skrive her…",
+      "submitted": "Dette utkastet er sendt til sjekk og endres ikke lenger.",
+      "wordRange": "ord, mål {{min}}–{{max}}",
+      "minimumReached": "Minimum nådd",
+      "overMaximum": "Mer enn nødvendig",
+      "wordsProgress": "Ord skrevet",
+      "notFound": "Fant ikke essayet.",
+      "loadError": "Kunne ikke åpne essayet. Prøv igjen.",
+      "draftOf": "Utkast {{number}} av {{count}}",
+      "chooseLanguage": "Hvilket språk er dette essayet skrevet på? Sjekken avhenger av det.",
+      "newDraft": "Skriv et nytt utkast",
+      "ofWords_one": "av {{count}} ord",
+      "ofWords_other": "av {{count}} ord",
+      "minutes_one": "{{count}} minutt",
+      "minutes_other": "{{count}} minutter"
+    },
+    "result": {
+      "legacy": "Dette er den siste sjekken essayet fikk mens det var et notat.",
+      "outdated": "Teksten er endret etter denne sjekken, så rettelsene stemmer kanskje ikke lenger."
+    },
+    "conflict": {
+      "title": "Essayet ble endret i en annen fane",
+      "text": "Mens du skrev her, ble utkastet lagret et annet sted. Velg hvilken tekst du vil beholde.",
+      "takeTheirs": "Ta den teksten",
+      "keepMine": "Behold min",
+      "theirs_one": "Der står det {{count}} ord:",
+      "theirs_other": "Der står det {{count}} ord:"
+    },
+    "save": {
+      "saved": "Lagret",
+      "unsaved": "Ulagrede endringer",
+      "saving": "Lagrer…",
+      "offline": "Ingen forbindelse – teksten er lagret i denne nettleseren",
+      "conflict": "Velg en versjon",
+      "locked": "Tiden er ute – teksten er låst"
+    },
+    "delete": {
+      "title": "Slette essayet?",
+      "text": "Essayet forsvinner med alle utkast og sjekker. Det kan ikke angres."
+    },
+    "toasts": {
+      "createError": "Kunne ikke lage essayet",
+      "topicError": "Kunne ikke lage et tema",
+      "updateError": "Kunne ikke lagre endringen",
+      "draftError": "Kunne ikke starte et nytt utkast",
+      "deleted": "Essayet er slettet",
+      "deleteError": "Kunne ikke slette essayet"
+    },
+    "review": {
+      "submit": "Sjekk essayet",
+      "pending": "Vi sjekker essayet. Det tar vanligvis under ett minutt – du trenger ikke vente på siden.",
+      "done": "Essayet er sjekket",
+      "failed": "Essayet kunne ikke sjekkes. Sjekken ble ikke brukt opp – prøv igjen litt senere.",
+      "submitError": "Kunne ikke sende essayet til sjekk",
+      "notSaved": "Teksten er ikke lagret ennå. Sjekk forbindelsen og prøv igjen.",
+      "rejected": {
+        "TooShort": "Teksten er for kort til å sjekkes.",
+        "WrongLanguage": "Teksten ser ut til å være på et annet språk enn det som er valgt for essayet. Endre språket eller teksten og send den igjen.",
+        "NotAnEssay": "Dette ser ikke ut som en tekst til oppgaven. Skriv essayet ditt og send det igjen."
+      },
+      "markLabel": "Rettelse {{number}}, {{category}}: «{{original}}» → «{{suggestion}}»",
+      "categories": {
+        "Grammar": "Grammatikk",
+        "Spelling": "Rettskriving",
+        "Vocabulary": "Ordvalg",
+        "WordOrder": "Ordstilling",
+        "Punctuation": "Tegnsetting",
+        "Style": "Stil"
+      },
+      "major": "Viktig",
+      "previous": "Forrige rettelse",
+      "next": "Neste rettelse",
+      "becomes": "blir",
+      "textLabel": "Tekst med rettelser",
+      "noMistakes": "Ingen feil funnet – bra jobbet!",
+      "pickMark": "Trykk på et understreket ord for å se hvorfor.",
+      "keyboardHint": "Piltastene ← → bytter rettelse.",
+      "unmarked": "Rettelser som ikke ble funnet i teksten",
+      "missingWords_one": "{{count}} ord til før sjekk",
+      "missingWords_other": "{{count}} ord til før sjekk"
+    },
+    "learn": {
+      "addWord": "Legg til i ordlisten",
+      "addWordTitle": "Ord til ordlisten",
+      "term": "Ord",
+      "translation": "Oversettelse",
+      "translating": "Finner en oversettelse…",
+      "dictionary": "Ordliste",
+      "goesTo": "Ordet havner i materialet «{{material}}».",
+      "createsMaterial": "Materialet «{{material}}» blir laget – det teller med i materialene dine.",
+      "alreadyInDictionary": "Dette ordet står allerede i ordlisten din",
+      "existingWhere": "Ordlisten «{{dictionary}}» i materialet «{{material}}».",
+      "openMaterial": "Åpne materialet",
+      "inDictionary": "I ordlisten",
+      "wordAdded": "Ordet er lagt til i «{{material}}»",
+      "makeCard": "Lag et kort",
+      "cardMade": "Kortet er laget",
+      "cardAdded": "Kortet er lagt til i «{{material}}» – det dukker opp i I dag",
+      "cardExists": "Kortet finnes allerede",
+      "error": "Kunne ikke lagre",
+      "recurringTitle": "En feil som går igjen",
+      "practise": "Øv med kort",
+      "cardsExist": "Kortene finnes allerede",
+      "recurringCount_one": "I {{count}} av de siste {{window}} essayene",
+      "recurringCount_other": "I {{count}} av de siste {{window}} essayene",
+      "again_one": "{{count}}. gang: {{rule}}",
+      "again_other": "{{count}}. gang: {{rule}}",
+      "cardsAdded_one": "{{count}} kort lagt til",
+      "cardsAdded_other": "{{count}} kort lagt til"
+    },
+    "rules": {
+      "de_word-order_verb-second": "Verbet på andreplass",
+      "de_word-order_subordinate-clause": "Verbet sist i leddsetninger (weil, dass, wenn…)",
+      "de_word-order_separable-verb": "Partikkelen sist (separable verb)",
+      "de_word-order_infinitive-end": "Infinitiv eller partisipp sist",
+      "de_word-order_middle-field": "Ordstilling midt i setningen, plassen til nicht",
+      "de_case_accusative": "Akkusativ",
+      "de_case_dative": "Dativ",
+      "de_case_genitive": "Genitiv",
+      "de_case_preposition": "Kasus etter preposisjon",
+      "de_article_gender": "Substantivets kjønn (der, die, das)",
+      "de_article_use": "Bruk av artikkel",
+      "de_adjective_ending": "Adjektivendelser",
+      "de_verb_conjugation": "Verbbøying",
+      "de_verb_tense": "Verbtider (Perfekt, Präteritum…)",
+      "de_verb_auxiliary": "haben eller sein i Perfekt",
+      "de_verb_konjunktiv": "Konjunktiv II",
+      "de_verb_passive": "Passiv",
+      "de_noun_plural": "Flertall av substantiver",
+      "de_noun_capitalization": "Stor forbokstav i substantiver og Sie",
+      "de_pronoun": "Pronomen",
+      "de_preposition_choice": "Valg av preposisjon",
+      "de_connector": "Konjunksjoner og bindeord",
+      "de_punctuation_comma": "Komma, særlig foran leddsetninger",
+      "de_spelling": "Rettskriving (ß/ss, omlyd)",
+      "de_register": "du eller Sie, hilsen og avslutning",
+      "de_vocabulary_word-choice": "Ordvalg",
+      "de_vocabulary_collocation": "Faste uttrykk",
+      "nb_word-order_v2": "Verbet på andreplass (V2)",
+      "nb_word-order_subordinate-adverb": "Plassen til ikke i leddsetninger",
+      "nb_word-order_question": "Ordstilling i spørsmål",
+      "nb_noun_gender": "Substantivets kjønn (en, ei, et)",
+      "nb_noun_definite": "Bestemt og ubestemt form",
+      "nb_noun_double-definite": "Dobbel bestemthet (den store bilen)",
+      "nb_noun_plural": "Flertall av substantiver",
+      "nb_adjective_agreement": "Samsvarsbøying av adjektiv",
+      "nb_verb_tense": "Verbtider",
+      "nb_verb_present": "Presens",
+      "nb_verb_infinitive": "Infinitiv med eller uten å",
+      "nb_verb_modal": "Modalverb",
+      "nb_verb_passive": "Passiv",
+      "nb_pronoun_reflexive": "Refleksiv sin/si/sitt/sine",
+      "nb_pronoun_form": "Pronomenformer (jeg/meg…)",
+      "nb_preposition_choice": "Valg av preposisjon",
+      "nb_connector": "Konjunksjoner og bindeord",
+      "nb_punctuation_comma": "Komma",
+      "nb_spelling": "Rettskriving",
+      "nb_spelling_compound": "Særskriving",
+      "nb_register": "Tone, hilsen og avslutning",
+      "nb_vocabulary_word-choice": "Ordvalg",
+      "nb_vocabulary_collocation": "Faste uttrykk",
+      "en_article_usage": "Artikler a, an, the",
+      "en_verb_tense": "Verbtider",
+      "en_verb_agreement": "Samsvar mellom subjekt og verb",
+      "en_verb_form": "Verbformer (gerund, infinitiv)",
+      "en_verb_modal": "Modalverb",
+      "en_verb_passive": "Passiv",
+      "en_verb_conditional": "Betingelsessetninger",
+      "en_word-order_question": "Ordstilling i spørsmål",
+      "en_word-order_adverb": "Plassering av adverb",
+      "en_noun_countable": "Tellelige og utellelige substantiver",
+      "en_noun_plural": "Flertall av substantiver",
+      "en_pronoun": "Pronomen",
+      "en_comparison": "Komparativ og superlativ",
+      "en_preposition_choice": "Valg av preposisjon",
+      "en_connector": "Bindeord",
+      "en_sentence_run-on": "Sammenslåtte setninger",
+      "en_sentence_fragment": "Ufullstendige setninger",
+      "en_punctuation_comma": "Komma",
+      "en_punctuation_apostrophe": "Apostrof",
+      "en_capitalization": "Stor forbokstav",
+      "en_spelling": "Rettskriving",
+      "en_register": "Tone, hilsen og avslutning",
+      "en_vocabulary_word-choice": "Ordvalg",
+      "en_vocabulary_collocation": "Faste uttrykk",
+      "gen_agreement": "Samsvar",
+      "gen_verb_tense": "Verbtider",
+      "gen_verb_form": "Verbformer",
+      "gen_word-order": "Ordstilling",
+      "gen_article": "Artikler",
+      "gen_gender": "Grammatisk kjønn",
+      "gen_case": "Kasus",
+      "gen_preposition": "Valg av preposisjon",
+      "gen_pronoun": "Pronomen",
+      "gen_connector": "Konjunksjoner og bindeord",
+      "gen_sentence-structure": "Setningsbygning",
+      "gen_punctuation": "Tegnsetting",
+      "gen_capitalization": "Stor forbokstav",
+      "gen_spelling": "Rettskriving",
+      "gen_register": "Stilnivå",
+      "gen_vocabulary_word-choice": "Ordvalg",
+      "gen_vocabulary_collocation": "Faste uttrykk",
+      "other": "Annet"
+    },
+    "drafts": {
+      "hintsTitle": "Hint fra forrige sjekk",
+      "hintDone": "rettet",
+      "option": "Utkast {{number}}",
+      "compareTitle": "Sammenlign utkast",
+      "overall": "Totalt",
+      "added": "lagt til:",
+      "removed": "fjernet:",
+      "same": "Tekstene er like.",
+      "hintsProgress_one": "{{fixed}} av {{count}} rettet",
+      "hintsProgress_other": "{{fixed}} av {{count}} rettet"
+    },
+    "exam": {
+      "startError": "Kunne ikke starte prøvemodus",
+      "confirmTitle": "Starte prøvemodus?",
+      "confirm": "Start",
+      "active": "Prøvemodus",
+      "remaining": "Tid igjen",
+      "locks": "Når tiden er ute, kan teksten ikke endres lenger.",
+      "overtime": "Når tiden er ute, kan du skrive ferdig, men sjekken markerer at teksten er skrevet på overtid.",
+      "timeUpLocked": "Tiden er ute. Teksten er låst – du kan sende den til sjekk.",
+      "timeUpOvertime": "Tiden er ute. Du kan skrive ferdig, men sjekken markerer det som overtid.",
+      "overtimeNote": "En del av teksten ble skrevet etter at tiden var ute.",
+      "start_one": "Prøvemodus · {{count}} minutt",
+      "start_other": "Prøvemodus · {{count}} minutter",
+      "confirmText_one": "Du får {{count}} minutt. Tiden går på serveren – å laste siden på nytt eller en annen fane stopper den ikke. Hint og fraser skjules.",
+      "confirmText_other": "Du får {{count}} minutter. Tiden går på serveren – å laste siden på nytt eller en annen fane stopper den ikke. Hint og fraser skjules."
+    },
+    "helpers": {
+      "title": "Nyttige fraser og bindeord"
+    },
+    "challenge": {
+      "offer": "Utfordring: bruk 3 ord fra ordlisten din",
+      "take": "Ta utfordringen",
+      "error": "Kunne ikke starte utfordringen",
+      "progress": "Utfordring: {{count}} av {{total}} brukt",
+      "confirmed": "Sjekken bekreftet {{count}} av {{total}} ord",
+      "used": "brukt",
+      "notYet": "ikke brukt ennå"
+    },
+    "audio": {
+      "listen": "Hør den rettede teksten",
+      "recording": "Tar opp…",
+      "title": "Teksten din med rettelsene",
+      "failed": "Opptaket mislyktes. Ingenting ble brukt opp – prøv igjen.",
+      "error": "Kunne ikke starte opplesningen"
+    },
+    "stats": {
+      "title": "Fremgang i essays",
+      "empty": "Poengene for hvert kriterium vises her når det første essayet ditt er sjekket.",
+      "estimate": "Poengene er et anslag, ikke et offisielt prøveresultat.",
+      "topMistakes": "Vanligste feil siste 90 dager",
+      "fewer": "sjeldnere enn for en måned siden",
+      "more": "oftere enn for en måned siden",
+      "counts_one": "{{count}} essay, {{reviewed}} sjekket",
+      "counts_other": "{{count}} essays, {{reviewed}} sjekket",
+      "times_one": "{{count}} gang",
+      "times_other": "{{count}} ganger"
     }
   },
   "dictionary": {
@@ -2238,7 +2601,9 @@
         "WordLookup": "Oversett et ord rett fra teksten",
         "WordExplanation": "Eksempler og forklaring av et ord",
         "PodcastGeneration": "En lydgjennomgang av et materiale",
-        "VideoTranscript": "Minutter YouTube-video: undertekster og quiz"
+        "VideoTranscript": "Minutter YouTube-video: undertekster og quiz",
+        "EssayTopicGeneration": "Nye essaytemaer laget av AI",
+        "EssayReadAloud": "Den rettede essayteksten lest høyt"
       },
       "once": "{{count}} én gang",
       "credits": "KI-kreditter utover kvoten",
@@ -2252,7 +2617,8 @@
       "podcasts": "Podkaster",
       "video": "Video, min",
       "trial": "engangsprøve",
-      "credits": "Kreditter: {{count}}"
+      "credits": "Kreditter: {{count}}",
+      "essayAudio": "Opplesning av essay"
     },
     "tabs": {
       "usage": "Bruk",
@@ -3106,7 +3472,8 @@
       "ThenVsNow": "Før og nå",
       "Milestone": "Milepæl",
       "MonthlyRecap": "Måned",
-      "YearRecap": "År"
+      "YearRecap": "År",
+      "EssayProgress": "Fremgang i essay"
     },
     "formats": {
       "story": "Story",
@@ -3159,6 +3526,17 @@
       "missed": "feil {{misses}} av {{answers}}",
       "times_one": "{{value}} gang",
       "times_other": "{{value}} ganger"
+    },
+    "essay": {
+      "title": "Del fremgangen i essayet",
+      "subtitle": "Kortet viser bare poeng – aldri tittelen eller teksten.",
+      "privacy": "Kortet viser språket, prøven og poengene fra første og siste sjekk.",
+      "open": "Del fremgang",
+      "heading": "Essayet mitt",
+      "band": "IELTS-bånd",
+      "score": "poeng av 100",
+      "drafts_one": "{{count}} utkast · {{date}}",
+      "drafts_other": "{{count}} utkast · {{date}}"
     }
   }
 }

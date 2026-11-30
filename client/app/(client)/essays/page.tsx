@@ -1,0 +1,21 @@
+import { Title } from "@/shared/ui/Title";
+import { getServerT } from "@/shared/i18n/server";
+import { EssayList } from "@/widgets/essay/List";
+import { EssayProgress } from "@/widgets/essay/Progress";
+
+const Essays = async () => {
+  const { t } = await getServerT();
+
+  return (
+    <div className="flex w-full max-w-3xl flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <Title text={t("nav.essays")} />
+        <p className="text-sm text-neutral-500">{t("essays.list.subtitle")}</p>
+      </div>
+      <EssayProgress compact />
+      <EssayList />
+    </div>
+  );
+};
+
+export default Essays;

@@ -75,6 +75,8 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
   const [quizEntry, setQuizEntry] = useState<IDictionaryEntryResponse | null>(null);
   // Then, where it's on, the same word is put together from its letters
   const [spellEntry, setSpellEntry] = useState<IDictionaryEntryResponse | null>(null);
+  // The side the forgotten card showed first: the quiz and the letters ask for the other one
+  const [practiceReversed, setPracticeReversed] = useState(false);
 
   const { direction, setDirection } = useCardDirection(directionScope);
   const cardRef = useRef<ISwipeableCardHandle>(null);
@@ -111,13 +113,16 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
     setIsFlipped(false);
 
     if (answer === FlashcardAnswerEnum.Know) setIndex((prev) => prev + 1);
-    else setQuizEntry(current);
+    else {
+      setPracticeReversed(isReversed(direction, current.id));
+      setQuizEntry(current);
+    }
   };
 
   const handleQuizDone = () => {
     const entry = quizEntry;
     setQuizEntry(null);
-    if (letterChallenge && entry && canMakeLetterPuzzle(entry.term)) {
+    if (letterChallenge && entry && canMakeLetterPuzzle(practiceReversed ? entry.term : entry.translation)) {
       setSpellEntry(entry);
       return;
     }
@@ -243,9 +248,9 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
           <div className="absolute inset-0 translate-y-3 scale-95 rounded-2xl border-3 border-white dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 shadow-sm opacity-80" />
         )}
         {quizEntry ? (
-          <WordQuiz key={quizEntry.id} entry={quizEntry} onDone={handleQuizDone} />
+          <WordQuiz key={quizEntry.id} entry={quizEntry} reversed={practiceReversed} onDone={handleQuizDone} />
         ) : spellEntry ? (
-          <LetterChallenge key={spellEntry.id} entry={spellEntry} onDone={handleSpellDone} />
+          <LetterChallenge key={spellEntry.id} entry={spellEntry} reversed={practiceReversed} onDone={handleSpellDone} />
         ) : (
           <SwipeableCard
             key={current.id}

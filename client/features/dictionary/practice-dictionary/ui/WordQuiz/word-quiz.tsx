@@ -15,11 +15,14 @@ interface WordQuizProps {
   entry: IDictionaryEntryResponse;
   // Answered right, or there is nothing to ask: the next word may come
   onDone: () => void;
+  // The card showed the translation first: the translation is shown and the word is picked
+  reversed?: boolean;
 }
 
 const PROMPT_KEYS = {
   Translation: "flashcards.quiz.pickTranslation",
   Synonym: "flashcards.quiz.pickSynonym",
+  Term: "flashcards.quiz.pickTerm",
 } as const;
 
 const optionStyle = (isWrong: boolean, isRight: boolean, isSolved: boolean) =>
@@ -37,9 +40,9 @@ const optionStyle = (isWrong: boolean, isRight: boolean, isSolved: boolean) =>
 
 // Comes right after "don't know" or "not sure": the word stays until the right choice is found.
 // A wrong choice is marked and can't be picked again, the right one isn't given away
-export const WordQuiz: FC<WordQuizProps> = ({ entry, onDone }) => {
+export const WordQuiz: FC<WordQuizProps> = ({ entry, onDone, reversed = false }) => {
   const { t } = useTranslation();
-  const { quizData, quizError } = useWordQuiz(entry.id);
+  const { quizData, quizError } = useWordQuiz(entry.id, reversed);
   const [wrong, setWrong] = useState<string[]>([]);
   const [isSolved, setIsSolved] = useState(false);
   const done = useLatest(onDone);
@@ -112,7 +115,11 @@ export const WordQuiz: FC<WordQuizProps> = ({ entry, onDone }) => {
         <span id={`quiz-${entry.id}`} className="text-sm text-neutral-500">
           {t(PROMPT_KEYS[quizData.kind])}
         </span>
-        <EntryTerm term={quizData.term} article={quizData.article} className="text-2xl font-bold break-words md:text-3xl" />
+        {quizData.kind === "Term" ? (
+          <p className="text-2xl font-bold break-words md:text-3xl">{quizData.translation}</p>
+        ) : (
+          <EntryTerm term={quizData.term} article={quizData.article} className="text-2xl font-bold break-words md:text-3xl" />
+        )}
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2">
