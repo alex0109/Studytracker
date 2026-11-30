@@ -64,6 +64,7 @@ export const AiUsageBuckets: FC<{ usage: IAiUsage; onBuyCredits: () => void }> =
           <span className="text-sm font-semibold">{t("billing.compare.media")}</span>
           <MediaBar item={media.find((x) => x.feature === "PodcastGeneration")} label={t("billing.usage.podcasts")} />
           <MediaBar item={media.find((x) => x.feature === "VideoTranscript")} label={t("billing.usage.video")} />
+          <MediaBar item={media.find((x) => x.feature === "EssayReadAloud")} label={t("billing.usage.essayAudio")} />
         </div>
       </div>
 

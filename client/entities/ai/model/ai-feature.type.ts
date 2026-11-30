@@ -10,4 +10,6 @@ export enum AiFeatureEnum {
   WordExplanation = "WordExplanation",
   PodcastGeneration = "PodcastGeneration",
   VideoTranscript = "VideoTranscript",
+  EssayTopicGeneration = "EssayTopicGeneration",
+  EssayReadAloud = "EssayReadAloud",
 }

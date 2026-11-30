@@ -2,7 +2,7 @@ import type { CSSProperties, FC } from "react";
 import type { TFunction } from "i18next";
 import { LaurelWreath } from "@/shared/ui/LaurelWreath";
 import { milestoneLabel } from "@/entities/material-history/@x/share-card";
-import type { CardFormat, ICardMaterial, ICardRecap, ICardWord, IShareCardSnapshot } from "../model";
+import type { CardFormat, ICardEssay, ICardMaterial, ICardRecap, ICardWord, IMetricValue, IShareCardSnapshot } from "../model";
 import { CARD_SIZES } from "../lib/card-links";
 import { formatMetric, metricLabel } from "../lib/card-text";
 
@@ -148,6 +148,46 @@ const RecapArt: FC<CardArtProps & { recap: ICardRecap }> = ({ snapshot, format, 
   );
 };
 
+// The exam's own name from its code ("Ielts/B2/Essay" → "IELTS B2"); names are never translated
+const EXAM_NAMES: Record<string, string> = { Ielts: "IELTS", Goethe: "Goethe-Zertifikat", Dtz: "DTZ", Dtb: "DTB", Norskprove: "Norskprøve" };
+const examName = (format?: string | null) => {
+  const [exam, level] = format?.split("/") ?? [];
+  return exam && EXAM_NAMES[exam] ? `${EXAM_NAMES[exam]} ${level ?? ""}`.trim() : null;
+};
+
+const score = (value?: IMetricValue | null) =>
+  value == null ? "" : value.value != null ? String(value.value) : `${value.atLeast ?? 0}+`;
+
+// "My essay: 6.5 → 7.5" for IELTS, "64 → 78" otherwise: the first and latest score, no title, no text
+const EssayArt: FC<CardArtProps & { essay: ICardEssay }> = ({ format, t, locale, essay }) => {
+  const story = format === "story";
+  const exam = examName(essay.format);
+  const band = essay.format?.startsWith("Ielts/") && essay.latestResult;
+  const latest = band ? essay.latestResult! : score(essay.latestScore);
+  const first = band ? essay.firstResult : essay.firstScore ? score(essay.firstScore) : null;
+  const language = t(`essays.languages.${essay.language}` as "essays.languages.de", { defaultValue: essay.language });
+
+  return (
+    <div style={col({ alignItems: "center", width: "100%" })}>
+      <span style={{ fontSize: story ? 56 : 48, fontWeight: 700, textAlign: "center" }}>{t("shareCards.essay.heading")}</span>
+      <span style={{ fontSize: 30, color: MUTED, marginTop: 12, textAlign: "center" }}>{[language, exam].filter(Boolean).join(" · ")}</span>
+      <div style={row({ alignItems: "baseline", marginTop: story ? 96 : 56 })}>
+        {first && <span style={{ fontSize: story ? 110 : 90, color: MUTED }}>{`${first} → `}</span>}
+        <span style={{ fontSize: story ? 190 : 150, fontWeight: 700, lineHeight: 1 }}>{latest}</span>
+      </div>
+      <span style={{ fontSize: 30, color: MUTED, marginTop: 20 }}>
+        {band ? t("shareCards.essay.band") : t("shareCards.essay.score")}
+      </span>
+      <span style={{ fontSize: 30, color: MUTED, marginTop: story ? 72 : 40, textAlign: "center" }}>
+        {t("shareCards.essay.drafts", {
+          count: essay.drafts,
+          date: new Date(essay.reviewedAt).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }),
+        })}
+      </span>
+    </div>
+  );
+};
+
 // A progress card: the wreath, what was reached, and a way to join
 export const CardArt: FC<CardArtProps> = (props) => {
   const { snapshot, format, t, locale, site } = props;
@@ -173,7 +213,9 @@ export const CardArt: FC<CardArtProps> = (props) => {
     >
       <span style={{ fontSize: 28, letterSpacing: 10, color: MUTED }}>STUDYTRACKER</span>
 
-      {snapshot.recap ? (
+      {snapshot.essay ? (
+        <EssayArt {...props} essay={snapshot.essay} />
+      ) : snapshot.recap ? (
         <RecapArt {...props} recap={snapshot.recap} />
       ) : (
       <>

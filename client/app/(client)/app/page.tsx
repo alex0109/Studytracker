@@ -1,5 +1,6 @@
 import { TodayReview } from "@/widgets/TodayReview";
-import { WriteEssayButton } from "@/features/note/create-note";
+import { TodayEssay } from "./today-essay";
+import { TodayMistakes } from "./today-mistakes";
 import { getServerT } from "@/shared/i18n/server";
 
 const Today = async () => {
@@ -13,8 +14,9 @@ const Today = async () => {
           <p className="text-sm text-neutral-500">{t("today.subtitle")}</p>
         </div>
         {/* Writing is daily practice too, so it starts from here as well */}
-        <WriteEssayButton className="w-full shrink-0 sm:w-auto" />
+        <TodayEssay className="w-full shrink-0 sm:w-auto" />
       </header>
+      <TodayMistakes />
       <TodayReview />
     </div>
   );

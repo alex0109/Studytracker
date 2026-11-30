@@ -3,6 +3,7 @@ export type {
   HistoryMetric,
   ICardMaterial,
   ICardRecap,
+  ICardEssay,
   ICardWord,
   ICardMetric,
   IMetricValue,

@@ -29,8 +29,18 @@ export const MasteryCurve: FC<{ days: IMaterialHistoryDay[] }> = ({ days }) => {
               <XAxis dataKey="date" tickFormatter={label} tick={{ fontSize: 11, fill: dark ? "#a3a3a3" : "#737373" }} minTickGap={24} />
               <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: dark ? "#a3a3a3" : "#737373" }} />
               <Tooltip
-                formatter={(value) => [`${value}%`, t("materialHistory.mastery.title")]}
-                labelFormatter={(value) => label(String(value))}
+                cursor={{ stroke: dark ? "#525252" : "#d4d4d4" }}
+                content={({ active, payload }) =>
+                  active && payload?.length ? (
+                    // Dark in both themes, so the light text always reads on it
+                    <div className="rounded-xl bg-neutral-900 px-3 py-2 text-xs text-white shadow-lg ring-1 ring-white/10">
+                      <p className="text-neutral-400">{label(String(payload[0].payload.date))}</p>
+                      <p className="font-medium">
+                        {t("materialHistory.mastery.title")}: {payload[0].value}%
+                      </p>
+                    </div>
+                  ) : null
+                }
               />
               <Area
                 type="stepAfter"

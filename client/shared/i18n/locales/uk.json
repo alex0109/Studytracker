@@ -16,13 +16,15 @@
       "library": "Бібліотека",
       "today": "Сьогодні",
       "account": "Акаунт",
-      "calendar": "Календар"
+      "calendar": "Календар",
+      "essays": "Есе"
     }
   },
   "nav": {
     "home": "Головна",
     "auth": "Увійти",
     "materials": "Матеріали",
+    "essays": "Есе",
     "statistics": "Статистика",
     "limits": "Тариф",
     "signOut": "Вийти",
@@ -689,6 +691,7 @@
     "quiz": {
       "badge": "Перевір себе",
       "pickTranslation": "Обери переклад",
+      "pickTerm": "Обери слово",
       "pickSynonym": "Обери синонім",
       "wrong": "Ні, спробуй ще раз",
       "right": "Правильно!",
@@ -1060,7 +1063,9 @@
       "EssayReview": "Перевірка есе",
       "WordExplanation": "Пояснення слів",
       "PodcastGeneration": "Підкасти",
-      "VideoTranscript": "Субтитри відео"
+      "VideoTranscript": "Субтитри відео",
+      "EssayTopicGeneration": "Теми для есе",
+      "EssayReadAloud": "Озвучення есе"
     },
     "units": {
       "QuestionGeneration": "",
@@ -1072,7 +1077,9 @@
       "EssayReview": "",
       "WordExplanation": "",
       "PodcastGeneration": "",
-      "VideoTranscript": "хв"
+      "VideoTranscript": "хв",
+      "EssayTopicGeneration": "",
+      "EssayReadAloud": ""
     },
     "cost": {
       "quota": "Лишилось {{left}} з {{limit}}{{unit}} до {{date}}",
@@ -1352,6 +1359,10 @@
         "Dtb": {
           "Letter": "Робочий e-mail",
           "Essay": "Есе"
+        },
+        "Goethe": {
+          "Essay": "Допис на форумі або есе",
+          "Letter": "Лист або e-mail"
         }
       },
       "minWords_one": "від {{count}} слова",
@@ -1384,7 +1395,15 @@
         "clear": "Звичайна перевірка, без іспиту",
         "Dtb": {
           "about": "Німецька B2 після інтеграційного курсу (telc). Напівформальний e-mail у робочій ситуації приблизно за 30 хвилин: колезі, керівнику чи клієнту, з кількома пунктами, які треба розкрити. Результат — B2 або B1."
+        },
+        "Goethe": {
+          "about": "Модуль «Письмо» Goethe-Zertifikat B1–C1: допис на форумі чи есе й лист або e-mail. Результат — рівень або «нижче рівня». Studytracker не пов'язаний із Goethe-Institut."
         }
+      },
+      "moved": {
+        "title": "Це есе переїхало в розділ «Есе»",
+        "text": "Тепер його пишуть і перевіряють там: з чернетками, перевірками й темами. Текст на місці.",
+        "open": "Відкрити в «Есе»"
       }
     },
     "delete": {
@@ -1397,6 +1416,378 @@
       },
       "warning": "«{{title}}» видалиться назавжди разом із питаннями та їхнім прогресом.",
       "warningUntitled": "Це видалиться назавжди разом із питаннями та їхнім прогресом."
+    }
+  },
+  "essays": {
+    "new": "Нове есе",
+    "backToList": "До всіх есе",
+    "languages": {
+      "de": "Німецька",
+      "nb": "Норвезька (букмол)",
+      "en-GB": "Англійська",
+      "fr": "Французька",
+      "es": "Іспанська",
+      "it": "Італійська",
+      "pl": "Польська",
+      "pt": "Португальська",
+      "sv": "Шведська",
+      "da": "Данська",
+      "uk": "Українська"
+    },
+    "kinds": {
+      "Essay": "Есе",
+      "Letter": "Лист або e-mail"
+    },
+    "taskTypes": {
+      "Essay": "Есе-міркування",
+      "FormalLetter": "Офіційний лист",
+      "InformalLetter": "Неофіційний лист",
+      "Description": "Опис",
+      "Other": "Інше"
+    },
+    "statuses": {
+      "Draft": "Чернетка",
+      "InReview": "Перевіряється",
+      "Reviewed": "Перевірено"
+    },
+    "fields": {
+      "language": "Мова",
+      "level": "Рівень",
+      "taskType": "Тип тексту",
+      "exam": "Іспит",
+      "title": "Назва",
+      "task": "Завдання",
+      "material": "Матеріал"
+    },
+    "create": {
+      "title": "Нове есе",
+      "text": "Обери тему — і одразу пиши. Чистого аркуша не буде.",
+      "start": "Почати писати",
+      "general": "Загальні теми",
+      "anyLevel": "Будь-який рівень",
+      "sourceLabel": "Звідки тема",
+      "sources": {
+        "library": "Бібліотека",
+        "ai": "Згенерувати",
+        "own": "Своя тема"
+      },
+      "noTopics": "Для цієї мови й рівня тем поки немає. Згенеруй тему або напиши свою.",
+      "noExam": "Без іспиту",
+      "anotherTopic": "Інша тема",
+      "generate": "Згенерувати тему",
+      "taskHint": "Необов'язково: що саме треба написати.",
+      "materialHint": "Необов'язково: есе з'явиться й у цьому матеріалі.",
+      "noMaterial": "Без матеріалу",
+      "minWords_one": "від {{count}} слова",
+      "minWords_few": "від {{count}} слів",
+      "minWords_many": "від {{count}} слів",
+      "minWords_other": "від {{count}} слова"
+    },
+    "list": {
+      "subtitle": "Усі твої тексти в одному місці: пиши, отримуй перевірку, пиши наступну чернетку.",
+      "score": "{{score}} зі 100",
+      "unavailable": "Розділ есе поки недоступний.",
+      "allLanguages": "Усі мови",
+      "allStatuses": "Усі статуси",
+      "allTypes": "Усі типи",
+      "nothingFound": "Нічого не знайдено за цими фільтрами.",
+      "emptyTitle": "Ще жодного есе",
+      "emptyText": "Обери тему з бібліотеки або згенеруй нову — і напиши перший текст.",
+      "first": "Написати перше есе",
+      "words_one": "{{count}} слово",
+      "words_few": "{{count}} слова",
+      "words_many": "{{count}} слів",
+      "words_other": "{{count}} слова"
+    },
+    "editor": {
+      "restored": "Ми повернули текст, який не встиг зберегтися на сервері. Він збережеться за мить.",
+      "textLabel": "Текст есе",
+      "placeholder": "Почни писати тут…",
+      "submitted": "Ця чернетка надіслана на перевірку й більше не змінюється.",
+      "wordRange": "слів, ціль {{min}}–{{max}}",
+      "minimumReached": "Мінімум досягнуто",
+      "overMaximum": "Більше, ніж треба",
+      "wordsProgress": "Скільки слів написано",
+      "notFound": "Есе не знайдено.",
+      "loadError": "Не вдалося відкрити есе. Спробуй ще раз.",
+      "draftOf": "Чернетка {{number}} з {{count}}",
+      "chooseLanguage": "Якою мовою написане це есе? Від цього залежить перевірка.",
+      "newDraft": "Написати нову чернетку",
+      "ofWords_one": "з {{count}} слова",
+      "ofWords_few": "з {{count}} слів",
+      "ofWords_many": "з {{count}} слів",
+      "ofWords_other": "з {{count}} слова",
+      "minutes_one": "{{count}} хвилина",
+      "minutes_few": "{{count}} хвилини",
+      "minutes_many": "{{count}} хвилин",
+      "minutes_other": "{{count}} хвилини"
+    },
+    "result": {
+      "legacy": "Це остання перевірка, яку есе мало, коли ще було нотаткою.",
+      "outdated": "Текст змінювався після цієї перевірки, тож виправлення можуть не збігатися з ним."
+    },
+    "conflict": {
+      "title": "Есе змінили в іншій вкладці",
+      "text": "Поки ти писав тут, цю чернетку зберегли деінде. Обери, який текст залишити.",
+      "takeTheirs": "Взяти той текст",
+      "keepMine": "Залишити мій",
+      "theirs_one": "Там {{count}} слово:",
+      "theirs_few": "Там {{count}} слова:",
+      "theirs_many": "Там {{count}} слів:",
+      "theirs_other": "Там {{count}} слова:"
+    },
+    "save": {
+      "saved": "Збережено",
+      "unsaved": "Є незбережені зміни",
+      "saving": "Зберігаємо…",
+      "offline": "Немає зв'язку — текст збережено в цьому браузері",
+      "conflict": "Треба обрати версію",
+      "locked": "Час вийшов — текст зачинено"
+    },
+    "delete": {
+      "title": "Видалити есе?",
+      "text": "Есе зникне разом з усіма чернетками й перевірками. Це не можна скасувати."
+    },
+    "toasts": {
+      "createError": "Не вдалося створити есе",
+      "topicError": "Не вдалося згенерувати тему",
+      "updateError": "Не вдалося зберегти зміни",
+      "draftError": "Не вдалося почати нову чернетку",
+      "deleted": "Есе видалено",
+      "deleteError": "Не вдалося видалити есе"
+    },
+    "review": {
+      "submit": "Перевірити есе",
+      "pending": "Перевіряємо есе. Зазвичай це до хвилини — можна не чекати на сторінці.",
+      "done": "Есе перевірено",
+      "failed": "Не вдалося перевірити есе. Перевірку не списано — спробуй ще раз трохи згодом.",
+      "submitError": "Не вдалося надіслати есе на перевірку",
+      "notSaved": "Текст ще не зберігся. Перевір з'єднання й спробуй ще раз.",
+      "rejected": {
+        "TooShort": "Текст закороткий для перевірки.",
+        "WrongLanguage": "Схоже, текст написаний іншою мовою, ніж вибрана для есе. Зміни мову есе або текст і надішли ще раз.",
+        "NotAnEssay": "Це не схоже на текст за завданням. Напиши своє есе й надішли ще раз."
+      },
+      "markLabel": "Виправлення {{number}}, {{category}}: «{{original}}» → «{{suggestion}}»",
+      "categories": {
+        "Grammar": "Граматика",
+        "Spelling": "Правопис",
+        "Vocabulary": "Лексика",
+        "WordOrder": "Порядок слів",
+        "Punctuation": "Пунктуація",
+        "Style": "Стиль"
+      },
+      "major": "Важливо",
+      "previous": "Попереднє виправлення",
+      "next": "Наступне виправлення",
+      "becomes": "стає",
+      "textLabel": "Текст із виправленнями",
+      "noMistakes": "Помилок не знайдено — гарна робота!",
+      "pickMark": "Натисни на підкреслене слово, щоб побачити пояснення.",
+      "keyboardHint": "Стрілки ← → перемикають виправлення.",
+      "unmarked": "Виправлення, яких немає в тексті",
+      "missingWords_one": "Ще {{count}} слово до перевірки",
+      "missingWords_few": "Ще {{count}} слова до перевірки",
+      "missingWords_many": "Ще {{count}} слів до перевірки",
+      "missingWords_other": "Ще {{count}} слова до перевірки"
+    },
+    "learn": {
+      "addWord": "Додати в словник",
+      "addWordTitle": "Слово в словник",
+      "term": "Слово",
+      "translation": "Переклад",
+      "translating": "Підбираємо переклад…",
+      "dictionary": "Словник",
+      "goesTo": "Слово з'явиться в матеріалі «{{material}}».",
+      "createsMaterial": "Буде створено матеріал «{{material}}» — він рахується в ліміт матеріалів.",
+      "alreadyInDictionary": "Це слово вже є у твоєму словнику",
+      "existingWhere": "Словник «{{dictionary}}» у матеріалі «{{material}}».",
+      "openMaterial": "Відкрити матеріал",
+      "inDictionary": "У словнику",
+      "wordAdded": "Слово додано в «{{material}}»",
+      "makeCard": "Зробити картку",
+      "cardMade": "Картку зроблено",
+      "cardAdded": "Картку додано в «{{material}}» — вона з'явиться в «Сьогодні»",
+      "cardExists": "Картка вже є",
+      "error": "Не вдалося зберегти",
+      "recurringTitle": "Помилка, що повторюється",
+      "practise": "Тренувати на картках",
+      "cardsExist": "Картки вже є",
+      "recurringCount_one": "У {{count}} з останніх {{window}} есе",
+      "recurringCount_few": "У {{count}} з останніх {{window}} есе",
+      "recurringCount_many": "У {{count}} з останніх {{window}} есе",
+      "recurringCount_other": "У {{count}} з останніх {{window}} есе",
+      "again_one": "{{count}}-й раз: {{rule}}",
+      "again_few": "{{count}}-й раз: {{rule}}",
+      "again_many": "{{count}}-й раз: {{rule}}",
+      "again_other": "{{count}}-й раз: {{rule}}",
+      "cardsAdded_one": "Додано {{count}} картку",
+      "cardsAdded_few": "Додано {{count}} картки",
+      "cardsAdded_many": "Додано {{count}} карток",
+      "cardsAdded_other": "Додано {{count}} картки"
+    },
+    "rules": {
+      "de_word-order_verb-second": "Дієслово на другому місці",
+      "de_word-order_subordinate-clause": "Дієслово в кінці підрядного речення (weil, dass, wenn…)",
+      "de_word-order_separable-verb": "Відокремлюваний префікс у кінці",
+      "de_word-order_infinitive-end": "Інфінітив або дієприкметник у кінці речення",
+      "de_word-order_middle-field": "Порядок слів у середині речення, місце nicht",
+      "de_case_accusative": "Знахідний відмінок (Akkusativ)",
+      "de_case_dative": "Давальний відмінок (Dativ)",
+      "de_case_genitive": "Родовий відмінок (Genitiv)",
+      "de_case_preposition": "Відмінок після прийменника",
+      "de_article_gender": "Рід іменника (der, die, das)",
+      "de_article_use": "Вживання артикля",
+      "de_adjective_ending": "Закінчення прикметників",
+      "de_verb_conjugation": "Відмінювання дієслова",
+      "de_verb_tense": "Часи дієслова (Perfekt, Präteritum…)",
+      "de_verb_auxiliary": "haben чи sein у Perfekt",
+      "de_verb_konjunktiv": "Konjunktiv II",
+      "de_verb_passive": "Пасив",
+      "de_noun_plural": "Множина іменників",
+      "de_noun_capitalization": "Велика літера в іменниках і Sie",
+      "de_pronoun": "Займенники",
+      "de_preposition_choice": "Вибір прийменника",
+      "de_connector": "Сполучники та зв'язки",
+      "de_punctuation_comma": "Коми, особливо перед підрядними",
+      "de_spelling": "Правопис (ß/ss, умлаути)",
+      "de_register": "du чи Sie, звертання й прощання",
+      "de_vocabulary_word-choice": "Вибір слова",
+      "de_vocabulary_collocation": "Сталі словосполучення",
+      "nb_word-order_v2": "Дієслово на другому місці (V2)",
+      "nb_word-order_subordinate-adverb": "Місце ikke в підрядному реченні",
+      "nb_word-order_question": "Порядок слів у питаннях",
+      "nb_noun_gender": "Рід іменника (en, ei, et)",
+      "nb_noun_definite": "Означена й неозначена форма",
+      "nb_noun_double-definite": "Подвійна означеність (den store bilen)",
+      "nb_noun_plural": "Множина іменників",
+      "nb_adjective_agreement": "Узгодження прикметників",
+      "nb_verb_tense": "Часи дієслова",
+      "nb_verb_present": "Теперішній час",
+      "nb_verb_infinitive": "Інфінітив з å чи без",
+      "nb_verb_modal": "Модальні дієслова",
+      "nb_verb_passive": "Пасив",
+      "nb_pronoun_reflexive": "Зворотні sin/si/sitt/sine",
+      "nb_pronoun_form": "Форми займенників (jeg/meg…)",
+      "nb_preposition_choice": "Вибір прийменника",
+      "nb_connector": "Сполучники та зв'язки",
+      "nb_punctuation_comma": "Коми",
+      "nb_spelling": "Правопис",
+      "nb_spelling_compound": "Складні слова разом чи окремо",
+      "nb_register": "Тон листа, звертання й прощання",
+      "nb_vocabulary_word-choice": "Вибір слова",
+      "nb_vocabulary_collocation": "Сталі словосполучення",
+      "en_article_usage": "Артиклі a, an, the",
+      "en_verb_tense": "Часи дієслова",
+      "en_verb_agreement": "Узгодження підмета й присудка",
+      "en_verb_form": "Форми дієслова (герундій, інфінітив)",
+      "en_verb_modal": "Модальні дієслова",
+      "en_verb_passive": "Пасив",
+      "en_verb_conditional": "Умовні речення",
+      "en_word-order_question": "Порядок слів у питаннях",
+      "en_word-order_adverb": "Місце прислівника",
+      "en_noun_countable": "Злічувані й незлічувані іменники",
+      "en_noun_plural": "Множина іменників",
+      "en_pronoun": "Займенники",
+      "en_comparison": "Ступені порівняння",
+      "en_preposition_choice": "Вибір прийменника",
+      "en_connector": "Зв'язки між реченнями",
+      "en_sentence_run-on": "Злиті речення",
+      "en_sentence_fragment": "Незавершені речення",
+      "en_punctuation_comma": "Коми",
+      "en_punctuation_apostrophe": "Апостроф",
+      "en_capitalization": "Велика літера",
+      "en_spelling": "Правопис",
+      "en_register": "Тон листа, звертання й прощання",
+      "en_vocabulary_word-choice": "Вибір слова",
+      "en_vocabulary_collocation": "Сталі словосполучення",
+      "gen_agreement": "Узгодження",
+      "gen_verb_tense": "Часи дієслова",
+      "gen_verb_form": "Форми дієслова",
+      "gen_word-order": "Порядок слів",
+      "gen_article": "Артиклі",
+      "gen_gender": "Граматичний рід",
+      "gen_case": "Відмінки",
+      "gen_preposition": "Вибір прийменника",
+      "gen_pronoun": "Займенники",
+      "gen_connector": "Сполучники та зв'язки",
+      "gen_sentence-structure": "Будова речення",
+      "gen_punctuation": "Пунктуація",
+      "gen_capitalization": "Велика літера",
+      "gen_spelling": "Правопис",
+      "gen_register": "Тон тексту",
+      "gen_vocabulary_word-choice": "Вибір слова",
+      "gen_vocabulary_collocation": "Сталі словосполучення",
+      "other": "Інше"
+    },
+    "drafts": {
+      "hintsTitle": "Підказки з попередньої перевірки",
+      "hintDone": "виправлено",
+      "option": "Чернетка {{number}}",
+      "compareTitle": "Порівняння чернеток",
+      "overall": "Загалом",
+      "added": "додано:",
+      "removed": "прибрано:",
+      "same": "Тексти однакові.",
+      "hintsProgress_one": "Виправлено {{fixed}} з {{count}}",
+      "hintsProgress_few": "Виправлено {{fixed}} з {{count}}",
+      "hintsProgress_many": "Виправлено {{fixed}} з {{count}}",
+      "hintsProgress_other": "Виправлено {{fixed}} з {{count}}"
+    },
+    "exam": {
+      "startError": "Не вдалося почати режим іспиту",
+      "confirmTitle": "Почати режим іспиту?",
+      "confirm": "Почати",
+      "active": "Режим іспиту",
+      "remaining": "Залишилось часу",
+      "locks": "Коли час вийде, текст більше не можна буде змінити.",
+      "overtime": "Коли час вийде, можна дописати, але перевірка позначить, що текст написано понад час.",
+      "timeUpLocked": "Час вийшов. Текст зачинено — можна надіслати його на перевірку.",
+      "timeUpOvertime": "Час вийшов. Можна дописати, але перевірка позначить це як понад час.",
+      "overtimeNote": "Частину тексту написано вже після того, як вийшов час.",
+      "start_one": "Режим іспиту · {{count}} хвилина",
+      "start_few": "Режим іспиту · {{count}} хвилини",
+      "start_many": "Режим іспиту · {{count}} хвилин",
+      "start_other": "Режим іспиту · {{count}} хвилини",
+      "confirmText_one": "У тебе буде {{count}} хвилина. Таймер іде на сервері — оновлення сторінки чи інша вкладка його не зупинять. Підказки й фрази буде сховано.",
+      "confirmText_few": "У тебе буде {{count}} хвилини. Таймер іде на сервері — оновлення сторінки чи інша вкладка його не зупинять. Підказки й фрази буде сховано.",
+      "confirmText_many": "У тебе буде {{count}} хвилин. Таймер іде на сервері — оновлення сторінки чи інша вкладка його не зупинять. Підказки й фрази буде сховано.",
+      "confirmText_other": "У тебе буде {{count}} хвилини. Таймер іде на сервері — оновлення сторінки чи інша вкладка його не зупинять. Підказки й фрази буде сховано."
+    },
+    "helpers": {
+      "title": "Корисні фрази та зв'язки"
+    },
+    "challenge": {
+      "offer": "Челендж: використай 3 слова зі свого словника",
+      "take": "Прийняти челендж",
+      "error": "Не вдалося почати челендж",
+      "progress": "Челендж: використано {{count}} з {{total}}",
+      "confirmed": "Перевірка підтвердила {{count}} з {{total}} слів",
+      "used": "використано",
+      "notYet": "ще не використано"
+    },
+    "audio": {
+      "listen": "Прослухати виправлений текст",
+      "recording": "Записуємо…",
+      "title": "Твій текст із виправленнями",
+      "failed": "Не вдалося записати. Одиницю не списано — спробуй ще раз.",
+      "error": "Не вдалося почати озвучення"
+    },
+    "stats": {
+      "title": "Прогрес у есе",
+      "empty": "Тут з'являться бали твоїх есе за кожним критерієм, щойно перше есе буде перевірено.",
+      "estimate": "Бали — орієнтовна оцінка, а не офіційний результат іспиту.",
+      "topMistakes": "Найчастіші помилки за 90 днів",
+      "fewer": "рідше, ніж місяць тому",
+      "more": "частіше, ніж місяць тому",
+      "counts_one": "{{count}} есе, перевірено {{reviewed}}",
+      "counts_few": "{{count}} есе, перевірено {{reviewed}}",
+      "counts_many": "{{count}} есе, перевірено {{reviewed}}",
+      "counts_other": "{{count}} есе, перевірено {{reviewed}}",
+      "times_one": "{{count}} раз",
+      "times_few": "{{count}} рази",
+      "times_many": "{{count}} разів",
+      "times_other": "{{count}} рази"
     }
   },
   "dictionary": {
@@ -2342,7 +2733,9 @@
         "WordLookup": "Переклад слова прямо з тексту",
         "WordExplanation": "Приклади й пояснення слова",
         "PodcastGeneration": "Аудіорозбір матеріалу двома голосами",
-        "VideoTranscript": "Хвилини відео з YouTube: субтитри й квіз"
+        "VideoTranscript": "Хвилини відео з YouTube: субтитри й квіз",
+        "EssayTopicGeneration": "Нові теми для есе від AI",
+        "EssayReadAloud": "Озвучення виправленого тексту есе"
       },
       "once": "{{count}} разово",
       "credits": "Кредити AI понад квоту",
@@ -2356,7 +2749,8 @@
       "podcasts": "Підкасти",
       "video": "Відео, хв",
       "trial": "разова спроба",
-      "credits": "Кредитів: {{count}}"
+      "credits": "Кредитів: {{count}}",
+      "essayAudio": "Озвучення есе"
     },
     "tabs": {
       "usage": "Використання",
@@ -3240,7 +3634,8 @@
       "ThenVsNow": "Тоді й тепер",
       "Milestone": "Віха",
       "MonthlyRecap": "Місяць",
-      "YearRecap": "Рік"
+      "YearRecap": "Рік",
+      "EssayProgress": "Прогрес есе"
     },
     "formats": {
       "story": "Сторіс",
@@ -3295,6 +3690,19 @@
       "times_few": "{{value}} рази",
       "times_many": "{{value}} разів",
       "times_other": "{{value}} рази"
+    },
+    "essay": {
+      "title": "Поділитися прогресом есе",
+      "subtitle": "Картка показує лише бали — ні назви, ні тексту есе.",
+      "privacy": "На картці будуть мова, іспит і бали першої та останньої перевірки.",
+      "open": "Поділитися прогресом",
+      "heading": "Моє есе",
+      "band": "бал IELTS",
+      "score": "бал зі 100",
+      "drafts_one": "{{count}} чернетка · {{date}}",
+      "drafts_few": "{{count}} чернетки · {{date}}",
+      "drafts_many": "{{count}} чернеток · {{date}}",
+      "drafts_other": "{{count}} чернетки · {{date}}"
     }
   }
 }

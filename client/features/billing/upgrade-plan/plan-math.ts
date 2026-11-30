@@ -10,9 +10,10 @@ export const STUDY_FEATURES = [
   "EssayReview",
   "WordLookup",
   "WordExplanation",
+  "EssayTopicGeneration",
 ] as const;
 
-export const MEDIA_FEATURES = ["PodcastGeneration", "VideoTranscript"] as const;
+export const MEDIA_FEATURES = ["PodcastGeneration", "VideoTranscript", "EssayReadAloud"] as const;
 
 export const quotaOf = (plan: IBillingPlan | undefined, feature: string) => plan?.aiPerMonth[feature] ?? 0;
 

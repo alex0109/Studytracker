@@ -25,7 +25,8 @@ export const useShareCardPreview = (card: IShareCardCreate | null) => {
   const preview = useQuery({
     queryKey: shareCardKeys.preview(card ?? ({} as IShareCardCreate)),
     queryFn: () => previewShareCard(token, card!),
-    enabled: !!token && !!card && card.materialIds.length > 0,
+    // A card needs its materials, or the essay of an essay card
+    enabled: !!token && !!card && (card.materialIds.length > 0 || !!card.essayId),
     placeholderData: (previous) => previous,
     staleTime: 30_000,
   });

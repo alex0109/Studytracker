@@ -16,13 +16,15 @@
       "library": "Library",
       "today": "Today",
       "account": "Account",
-      "calendar": "Calendar"
+      "calendar": "Calendar",
+      "essays": "Essays"
     }
   },
   "nav": {
     "home": "Home",
     "auth": "Sign in",
     "materials": "Materials",
+    "essays": "Essays",
     "statistics": "Statistics",
     "limits": "Plan",
     "signOut": "Sign out",
@@ -675,6 +677,7 @@
     "quiz": {
       "badge": "Check yourself",
       "pickTranslation": "Pick the translation",
+      "pickTerm": "Pick the word",
       "pickSynonym": "Pick the synonym",
       "wrong": "Not quite, try again",
       "right": "Correct!",
@@ -1036,7 +1039,9 @@
       "EssayReview": "Essay checks",
       "WordExplanation": "Word explanations",
       "PodcastGeneration": "Podcasts",
-      "VideoTranscript": "Video subtitles"
+      "VideoTranscript": "Video subtitles",
+      "EssayTopicGeneration": "Essay topics",
+      "EssayReadAloud": "Essay reading"
     },
     "units": {
       "QuestionGeneration": "",
@@ -1048,7 +1053,9 @@
       "EssayReview": "",
       "WordExplanation": "",
       "PodcastGeneration": "",
-      "VideoTranscript": "min"
+      "VideoTranscript": "min",
+      "EssayTopicGeneration": "",
+      "EssayReadAloud": ""
     },
     "cost": {
       "quota": "{{left}} of {{limit}}{{unit}} left until {{date}}",
@@ -1312,6 +1319,10 @@
         "Dtb": {
           "Letter": "Work e-mail",
           "Essay": "Essay"
+        },
+        "Goethe": {
+          "Essay": "Forum post or essay",
+          "Letter": "Letter or e-mail"
         }
       },
       "minWords_one": "at least {{count}} word",
@@ -1338,7 +1349,15 @@
         "clear": "General check, no exam",
         "Dtb": {
           "about": "German B2 after the integration course (telc). A semi-formal work e-mail in about 30 minutes, to a colleague, a manager or a customer, with several points to cover. The result is B2 or B1."
+        },
+        "Goethe": {
+          "about": "The writing module of the Goethe-Zertifikat B1–C1: a forum post or essay and a letter or e-mail. The result is a level or \"below the level\". Studytracker is not affiliated with the Goethe-Institut."
         }
+      },
+      "moved": {
+        "title": "This essay moved to Essays",
+        "text": "It is written and checked there now, with drafts, checks and topics. The text is all there.",
+        "open": "Open in Essays"
       }
     },
     "delete": {
@@ -1351,6 +1370,350 @@
       },
       "warning": "“{{title}}” will be deleted for good, together with its questions and their progress.",
       "warningUntitled": "It will be deleted for good, together with its questions and their progress."
+    }
+  },
+  "essays": {
+    "new": "New essay",
+    "backToList": "All essays",
+    "languages": {
+      "de": "German",
+      "nb": "Norwegian (Bokmål)",
+      "en-GB": "English",
+      "fr": "French",
+      "es": "Spanish",
+      "it": "Italian",
+      "pl": "Polish",
+      "pt": "Portuguese",
+      "sv": "Swedish",
+      "da": "Danish",
+      "uk": "Ukrainian"
+    },
+    "kinds": {
+      "Essay": "Essay",
+      "Letter": "Letter or e-mail"
+    },
+    "taskTypes": {
+      "Essay": "Opinion essay",
+      "FormalLetter": "Formal letter",
+      "InformalLetter": "Informal letter",
+      "Description": "Description",
+      "Other": "Other"
+    },
+    "statuses": {
+      "Draft": "Draft",
+      "InReview": "Being checked",
+      "Reviewed": "Checked"
+    },
+    "fields": {
+      "language": "Language",
+      "level": "Level",
+      "taskType": "Kind of text",
+      "exam": "Exam",
+      "title": "Title",
+      "task": "Task",
+      "material": "Material"
+    },
+    "create": {
+      "title": "New essay",
+      "text": "Pick a topic and start writing. No blank page.",
+      "start": "Start writing",
+      "general": "General topics",
+      "anyLevel": "Any level",
+      "sourceLabel": "Where the topic comes from",
+      "sources": {
+        "library": "Library",
+        "ai": "Generate",
+        "own": "My own"
+      },
+      "noTopics": "No topics for this language and level yet. Generate one or write your own.",
+      "noExam": "No exam",
+      "anotherTopic": "Another topic",
+      "generate": "Generate a topic",
+      "taskHint": "Optional: what exactly to write.",
+      "materialHint": "Optional: the essay also shows up in this material.",
+      "noMaterial": "No material",
+      "minWords_one": "at least {{count}} word",
+      "minWords_other": "at least {{count}} words"
+    },
+    "list": {
+      "subtitle": "All your writing in one place: write, get it checked, write the next draft.",
+      "score": "{{score}} out of 100",
+      "unavailable": "The essays section is not available yet.",
+      "allLanguages": "All languages",
+      "allStatuses": "All statuses",
+      "allTypes": "All kinds",
+      "nothingFound": "Nothing matches these filters.",
+      "emptyTitle": "No essays yet",
+      "emptyText": "Pick a topic from the library or generate a new one, and write your first text.",
+      "first": "Write your first essay",
+      "words_one": "{{count}} word",
+      "words_other": "{{count}} words"
+    },
+    "editor": {
+      "restored": "We brought back text that had not reached the server yet. It will be saved in a moment.",
+      "textLabel": "Essay text",
+      "placeholder": "Start writing here…",
+      "submitted": "This draft was sent for a check and no longer changes.",
+      "wordRange": "words, aim for {{min}}–{{max}}",
+      "minimumReached": "Minimum reached",
+      "overMaximum": "More than needed",
+      "wordsProgress": "Words written",
+      "notFound": "Essay not found.",
+      "loadError": "The essay could not be opened. Please try again.",
+      "draftOf": "Draft {{number}} of {{count}}",
+      "chooseLanguage": "Which language is this essay written in? The check depends on it.",
+      "newDraft": "Write a new draft",
+      "ofWords_one": "of {{count}} word",
+      "ofWords_other": "of {{count}} words",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes"
+    },
+    "result": {
+      "legacy": "This is the last check the essay had while it was a note.",
+      "outdated": "The text changed after this check, so its corrections may not match it."
+    },
+    "conflict": {
+      "title": "The essay changed in another tab",
+      "text": "While you were writing here, this draft was saved somewhere else. Choose which text to keep.",
+      "takeTheirs": "Take that text",
+      "keepMine": "Keep mine",
+      "theirs_one": "That one has {{count}} word:",
+      "theirs_other": "That one has {{count}} words:"
+    },
+    "save": {
+      "saved": "Saved",
+      "unsaved": "Unsaved changes",
+      "saving": "Saving…",
+      "offline": "No connection — the text is kept in this browser",
+      "conflict": "Choose a version",
+      "locked": "Time is up — the text is closed"
+    },
+    "delete": {
+      "title": "Delete this essay?",
+      "text": "The essay goes with all its drafts and checks. This can't be undone."
+    },
+    "toasts": {
+      "createError": "The essay could not be created",
+      "topicError": "The topic could not be generated",
+      "updateError": "The change could not be saved",
+      "draftError": "The new draft could not be started",
+      "deleted": "Essay deleted",
+      "deleteError": "The essay could not be deleted"
+    },
+    "review": {
+      "submit": "Check essay",
+      "pending": "Checking your essay. It usually takes under a minute — you don't need to wait on this page.",
+      "done": "Essay checked",
+      "failed": "The essay could not be checked. The check was not used up — try again a little later.",
+      "submitError": "The essay could not be sent for a check",
+      "notSaved": "The text is not saved yet. Check your connection and try again.",
+      "rejected": {
+        "TooShort": "The text is too short to check.",
+        "WrongLanguage": "The text seems to be in another language than the one chosen for the essay. Change the essay's language or the text and send it again.",
+        "NotAnEssay": "This doesn't look like a text for the task. Write your essay and send it again."
+      },
+      "markLabel": "Correction {{number}}, {{category}}: \"{{original}}\" → \"{{suggestion}}\"",
+      "categories": {
+        "Grammar": "Grammar",
+        "Spelling": "Spelling",
+        "Vocabulary": "Vocabulary",
+        "WordOrder": "Word order",
+        "Punctuation": "Punctuation",
+        "Style": "Style"
+      },
+      "major": "Important",
+      "previous": "Previous correction",
+      "next": "Next correction",
+      "becomes": "becomes",
+      "textLabel": "Text with corrections",
+      "noMistakes": "No mistakes found — well done!",
+      "pickMark": "Tap an underlined word to see why.",
+      "keyboardHint": "Arrow keys ← → move between corrections.",
+      "unmarked": "Corrections not found in the text",
+      "missingWords_one": "{{count}} more word to check",
+      "missingWords_other": "{{count}} more words to check"
+    },
+    "learn": {
+      "addWord": "Add to dictionary",
+      "addWordTitle": "Word to the dictionary",
+      "term": "Word",
+      "translation": "Translation",
+      "translating": "Finding a translation…",
+      "dictionary": "Dictionary",
+      "goesTo": "The word goes to the material \"{{material}}\".",
+      "createsMaterial": "The material \"{{material}}\" will be created — it counts towards your materials.",
+      "alreadyInDictionary": "This word is already in your dictionary",
+      "existingWhere": "Dictionary \"{{dictionary}}\" in the material \"{{material}}\".",
+      "openMaterial": "Open the material",
+      "inDictionary": "In the dictionary",
+      "wordAdded": "Word added to \"{{material}}\"",
+      "makeCard": "Make a card",
+      "cardMade": "Card made",
+      "cardAdded": "Card added to \"{{material}}\" — it will show up in Today",
+      "cardExists": "The card already exists",
+      "error": "Could not save",
+      "recurringTitle": "A mistake that keeps coming back",
+      "practise": "Practise with cards",
+      "cardsExist": "The cards already exist",
+      "recurringCount_one": "In {{count}} of your last {{window}} essays",
+      "recurringCount_other": "In {{count}} of your last {{window}} essays",
+      "again_one": "Time {{count}}: {{rule}}",
+      "again_other": "Time {{count}}: {{rule}}",
+      "cardsAdded_one": "{{count}} card added",
+      "cardsAdded_other": "{{count}} cards added"
+    },
+    "rules": {
+      "de_word-order_verb-second": "Verb in second position",
+      "de_word-order_subordinate-clause": "Verb at the end of a subordinate clause (weil, dass, wenn…)",
+      "de_word-order_separable-verb": "Separable prefix at the end",
+      "de_word-order_infinitive-end": "Infinitive or participle at the end",
+      "de_word-order_middle-field": "Word order in the middle of the clause, position of nicht",
+      "de_case_accusative": "Accusative case",
+      "de_case_dative": "Dative case",
+      "de_case_genitive": "Genitive case",
+      "de_case_preposition": "Case after a preposition",
+      "de_article_gender": "Noun gender (der, die, das)",
+      "de_article_use": "Use of articles",
+      "de_adjective_ending": "Adjective endings",
+      "de_verb_conjugation": "Verb conjugation",
+      "de_verb_tense": "Tenses (Perfekt, Präteritum…)",
+      "de_verb_auxiliary": "haben or sein in the Perfekt",
+      "de_verb_konjunktiv": "Konjunktiv II",
+      "de_verb_passive": "Passive voice",
+      "de_noun_plural": "Plural of nouns",
+      "de_noun_capitalization": "Capital letters of nouns and Sie",
+      "de_pronoun": "Pronouns",
+      "de_preposition_choice": "Choice of preposition",
+      "de_connector": "Conjunctions and linking words",
+      "de_punctuation_comma": "Commas, especially before subordinate clauses",
+      "de_spelling": "Spelling (ß/ss, umlauts)",
+      "de_register": "du or Sie, greeting and closing",
+      "de_vocabulary_word-choice": "Word choice",
+      "de_vocabulary_collocation": "Collocations",
+      "nb_word-order_v2": "Verb in second position (V2)",
+      "nb_word-order_subordinate-adverb": "Position of ikke in a subordinate clause",
+      "nb_word-order_question": "Word order in questions",
+      "nb_noun_gender": "Noun gender (en, ei, et)",
+      "nb_noun_definite": "Definite and indefinite forms",
+      "nb_noun_double-definite": "Double definiteness (den store bilen)",
+      "nb_noun_plural": "Plural of nouns",
+      "nb_adjective_agreement": "Adjective agreement",
+      "nb_verb_tense": "Tenses",
+      "nb_verb_present": "Present tense",
+      "nb_verb_infinitive": "Infinitive with or without å",
+      "nb_verb_modal": "Modal verbs",
+      "nb_verb_passive": "Passive voice",
+      "nb_pronoun_reflexive": "Reflexive sin/si/sitt/sine",
+      "nb_pronoun_form": "Pronoun forms (jeg/meg…)",
+      "nb_preposition_choice": "Choice of preposition",
+      "nb_connector": "Conjunctions and linking words",
+      "nb_punctuation_comma": "Commas",
+      "nb_spelling": "Spelling",
+      "nb_spelling_compound": "Compound words together or apart",
+      "nb_register": "Tone, greeting and closing",
+      "nb_vocabulary_word-choice": "Word choice",
+      "nb_vocabulary_collocation": "Collocations",
+      "en_article_usage": "Articles a, an, the",
+      "en_verb_tense": "Verb tenses",
+      "en_verb_agreement": "Subject-verb agreement",
+      "en_verb_form": "Verb forms (gerund, infinitive)",
+      "en_verb_modal": "Modal verbs",
+      "en_verb_passive": "Passive voice",
+      "en_verb_conditional": "Conditionals",
+      "en_word-order_question": "Word order in questions",
+      "en_word-order_adverb": "Position of adverbs",
+      "en_noun_countable": "Countable and uncountable nouns",
+      "en_noun_plural": "Plural of nouns",
+      "en_pronoun": "Pronouns",
+      "en_comparison": "Comparatives and superlatives",
+      "en_preposition_choice": "Choice of preposition",
+      "en_connector": "Linking words",
+      "en_sentence_run-on": "Run-on sentences",
+      "en_sentence_fragment": "Sentence fragments",
+      "en_punctuation_comma": "Commas",
+      "en_punctuation_apostrophe": "Apostrophes",
+      "en_capitalization": "Capital letters",
+      "en_spelling": "Spelling",
+      "en_register": "Tone, opening and closing",
+      "en_vocabulary_word-choice": "Word choice",
+      "en_vocabulary_collocation": "Collocations",
+      "gen_agreement": "Agreement",
+      "gen_verb_tense": "Verb tenses",
+      "gen_verb_form": "Verb forms",
+      "gen_word-order": "Word order",
+      "gen_article": "Articles",
+      "gen_gender": "Grammatical gender",
+      "gen_case": "Cases",
+      "gen_preposition": "Choice of preposition",
+      "gen_pronoun": "Pronouns",
+      "gen_connector": "Conjunctions and linking words",
+      "gen_sentence-structure": "Sentence structure",
+      "gen_punctuation": "Punctuation",
+      "gen_capitalization": "Capital letters",
+      "gen_spelling": "Spelling",
+      "gen_register": "Register",
+      "gen_vocabulary_word-choice": "Word choice",
+      "gen_vocabulary_collocation": "Collocations",
+      "other": "Other"
+    },
+    "drafts": {
+      "hintsTitle": "Hints from the last check",
+      "hintDone": "fixed",
+      "option": "Draft {{number}}",
+      "compareTitle": "Compare drafts",
+      "overall": "Overall",
+      "added": "added:",
+      "removed": "removed:",
+      "same": "The texts are the same.",
+      "hintsProgress_one": "{{fixed}} of {{count}} fixed",
+      "hintsProgress_other": "{{fixed}} of {{count}} fixed"
+    },
+    "exam": {
+      "startError": "Exam mode could not be started",
+      "confirmTitle": "Start exam mode?",
+      "confirm": "Start",
+      "active": "Exam mode",
+      "remaining": "Time left",
+      "locks": "When the time is up, the text can no longer be changed.",
+      "overtime": "When the time is up, you can finish, but the check will note that the text was written in overtime.",
+      "timeUpLocked": "Time is up. The text is closed — you can send it for a check.",
+      "timeUpOvertime": "Time is up. You can finish, but the check will mark it as overtime.",
+      "overtimeNote": "Part of the text was written after the time was up.",
+      "start_one": "Exam mode · {{count}} minute",
+      "start_other": "Exam mode · {{count}} minutes",
+      "confirmText_one": "You'll have {{count}} minute. The timer runs on the server — refreshing or another tab won't stop it. Hints and phrases will be hidden.",
+      "confirmText_other": "You'll have {{count}} minutes. The timer runs on the server — refreshing or another tab won't stop it. Hints and phrases will be hidden."
+    },
+    "helpers": {
+      "title": "Useful phrases and linking words"
+    },
+    "challenge": {
+      "offer": "Challenge: use 3 words from your dictionary",
+      "take": "Take the challenge",
+      "error": "The challenge could not be started",
+      "progress": "Challenge: {{count}} of {{total}} used",
+      "confirmed": "The check confirmed {{count}} of {{total}} words",
+      "used": "used",
+      "notYet": "not used yet"
+    },
+    "audio": {
+      "listen": "Listen to the corrected text",
+      "recording": "Recording…",
+      "title": "Your text with the corrections",
+      "failed": "The recording failed. Nothing was used up — try again.",
+      "error": "The reading could not be started"
+    },
+    "stats": {
+      "title": "Essay progress",
+      "empty": "Your essay scores per criterion show up here once your first essay is checked.",
+      "estimate": "Scores are an estimate, not an official exam result.",
+      "topMistakes": "Most frequent mistakes in 90 days",
+      "fewer": "less often than a month ago",
+      "more": "more often than a month ago",
+      "counts_one": "{{count}} essay, {{reviewed}} checked",
+      "counts_other": "{{count}} essays, {{reviewed}} checked",
+      "times_one": "{{count}} time",
+      "times_other": "{{count}} times"
     }
   },
   "dictionary": {
@@ -2238,7 +2601,9 @@
         "WordLookup": "Translate a word right from the text",
         "WordExplanation": "Examples and an explanation of a word",
         "PodcastGeneration": "An audio walkthrough of a material",
-        "VideoTranscript": "Minutes of YouTube video: subtitles and a quiz"
+        "VideoTranscript": "Minutes of YouTube video: subtitles and a quiz",
+        "EssayTopicGeneration": "New essay topics written by AI",
+        "EssayReadAloud": "The corrected essay read aloud"
       },
       "once": "{{count}} once",
       "credits": "AI credits beyond the quota",
@@ -2252,7 +2617,8 @@
       "podcasts": "Podcasts",
       "video": "Video, min",
       "trial": "one-time trial",
-      "credits": "Credits: {{count}}"
+      "credits": "Credits: {{count}}",
+      "essayAudio": "Essay reading"
     },
     "tabs": {
       "usage": "Usage",
@@ -3106,7 +3472,8 @@
       "ThenVsNow": "Then and now",
       "Milestone": "Milestone",
       "MonthlyRecap": "Month",
-      "YearRecap": "Year"
+      "YearRecap": "Year",
+      "EssayProgress": "Essay progress"
     },
     "formats": {
       "story": "Story",
@@ -3159,6 +3526,17 @@
       "missed": "missed {{misses}} of {{answers}}",
       "times_one": "{{value}} time",
       "times_other": "{{value}} times"
+    },
+    "essay": {
+      "title": "Share essay progress",
+      "subtitle": "The card shows scores only — never the essay's title or text.",
+      "privacy": "The card shows the language, the exam and the scores of the first and latest check.",
+      "open": "Share progress",
+      "heading": "My essay",
+      "band": "IELTS band",
+      "score": "score out of 100",
+      "drafts_one": "{{count}} draft · {{date}}",
+      "drafts_other": "{{count}} drafts · {{date}}"
     }
   }
 }

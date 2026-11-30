@@ -1,6 +1,6 @@
 import type { IWreath, MilestoneType } from "@/entities/material-history/@x/share-card";
 
-export type ShareCardTemplate = "ThenVsNow" | "Milestone" | "MonthlyRecap" | "YearRecap";
+export type ShareCardTemplate = "ThenVsNow" | "Milestone" | "MonthlyRecap" | "YearRecap" | "EssayProgress";
 
 // What of a history may be shown on a card; nothing is shown unless listed
 export type HistoryMetric =
@@ -65,6 +65,19 @@ export interface IShareCardSnapshot {
   materials: ICardMaterial[];
   milestone?: { type: MilestoneType; threshold: number; achievedAt: string } | null;
   recap?: ICardRecap | null;
+  // Essay progress: scores only, never the essay's title or text
+  essay?: ICardEssay | null;
+}
+
+export interface ICardEssay {
+  language: string;
+  format?: string | null;
+  drafts: number;
+  latestScore: IMetricValue;
+  firstScore?: IMetricValue | null;
+  latestResult?: string | null;
+  firstResult?: string | null;
+  reviewedAt: string;
 }
 
 export interface IShareCardCreate {
@@ -76,6 +89,8 @@ export interface IShareCardCreate {
   milestoneId?: string;
   // The month ("2026-11") or year ("2026") of a recap
   period?: string;
+  // The essay of an essay progress card
+  essayId?: string;
 }
 
 export interface IShareCard {

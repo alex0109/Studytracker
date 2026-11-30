@@ -17,5 +17,5 @@ export const dictionaryKeys = {
 
   entry: (entryId: string) => [...dictionaryKeys.entries(), entryId] as const,
 
-  quiz: (entryId: string) => [...dictionaryKeys.entry(entryId), "quiz"] as const,
+  quiz: (entryId: string, reverse = false) => [...dictionaryKeys.entry(entryId), "quiz", reverse] as const,
 };
