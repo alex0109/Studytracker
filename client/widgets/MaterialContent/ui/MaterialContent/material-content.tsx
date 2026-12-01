@@ -9,12 +9,15 @@ import {
   materialInterface,
   MaterialInterfaceEnum,
   useMaterialExact,
+  LibraryCopyBadge,
 } from "@/entities/material";
 import { MaterialTextContent, MaterialTitle } from "@/features/material/update-material";
 import { Skeleton } from "@/shared/radix-ui";
 import { useActiveSectionContext } from "@/shared/context";
 import { SwitchInterface } from "@/shared/ui/SwitchInterface";
-import { LuDownload, LuLibrary } from "react-icons/lu";
+import { RichTextViewer } from "@/shared/ui";
+import { cn } from "@/shared/lib";
+import { LuDownload, LuInfo } from "react-icons/lu";
 import { AddFromSelection } from "@/features/dictionary/add-from-selection";
 import { IDictionaryResponse } from "@/entities/dictionary";
 import { MaterialActions } from "../MaterialActions/material-actions";
@@ -43,6 +46,10 @@ interface MaterialContentType {
   isImported?: boolean;
   isFromLibrary?: boolean;
   importedAt?: Date;
+  // A library copy that follows the library: its title, type, link and text are read-only
+  isLocked?: boolean;
+  // Its library material was removed, so no more updates come
+  sourceRemoved?: boolean;
   // Opens a dictionary of this material, e.g. after a word was added from the text
   onOpenDictionary?: (dictionary: IDictionaryResponse) => void;
   slots: IMaterialContentSlots;
@@ -58,6 +65,8 @@ export const MaterialContent: FC<MaterialContentType> = ({
   isImported,
   isFromLibrary,
   importedAt,
+  isLocked,
+  sourceRemoved,
   onOpenDictionary,
   slots,
 }) => {
@@ -80,30 +89,61 @@ export const MaterialContent: FC<MaterialContentType> = ({
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500 dark:text-neutral-400">
               <span>{t("materials.createdOn", { date: dateOf(createdAt) })}</span>
-              {isImported && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 font-medium text-sky-700 dark:bg-sky-950 dark:text-sky-300">
-                  {isFromLibrary ? <LuLibrary aria-hidden /> : <LuDownload aria-hidden />}
-                  {isFromLibrary ? t("library.fromLibrary") : t("materials.imported")}
-                  {importedAt && ` · ${dateOf(importedAt)}`}
+              {isFromLibrary ? (
+                <span title={isLocked ? t("library.copy.lockedHint") : undefined}>
+                  <LibraryCopyBadge isLocked={isLocked} />
+                  {importedAt && <span className="ml-1">{dateOf(importedAt)}</span>}
                 </span>
+              ) : (
+                isImported && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 font-medium text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+                    <LuDownload aria-hidden />
+                    {t("materials.imported")}
+                    {importedAt && ` · ${dateOf(importedAt)}`}
+                  </span>
+                )
               )}
             </p>
-            <MaterialTitle id={id} title={title} className="-ml-2 px-2 pr-8 text-left text-2xl sm:text-3xl" />
+            {isLocked ? (
+              <h1 className="text-left text-2xl font-semibold break-words text-neutral-900 sm:text-3xl dark:text-neutral-50">{title}</h1>
+            ) : (
+              <MaterialTitle id={id} title={title} className="-ml-2 px-2 pr-8 text-left text-2xl sm:text-3xl" />
+            )}
           </div>
           <MaterialActions
             materialId={id}
             isFromLibrary={isFromLibrary}
+            isLocked={isLocked}
             isPodcastOpen={podcastOpen}
             onTogglePodcast={() => setPodcastOpen((value) => !value)}
           />
         </div>
 
-        <MaterialProperties id={id} type={type} status={status} subjects={slots.subjects} deadline={slots.deadline} />
+        {isLocked && sourceRemoved && (
+          <p className="flex items-start gap-2 rounded-2xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+            <LuInfo aria-hidden className="mt-0.5 size-4 shrink-0" /> {t("library.copy.sourceRemoved")}
+          </p>
+        )}
+        <MaterialProperties
+          id={id}
+          type={type}
+          status={status}
+          isLocked={isLocked}
+          subjects={slots.subjects}
+          deadline={slots.deadline}
+        />
         {slots.deadlinePlan}
         {/* Stays open while switching tabs, so listening goes on next to the questions */}
         {podcastOpen && <MaterialPodcast materialId={id} title={title} />}
         {/* Above the tabs too: a question's moment plays the video without leaving the questions */}
-        <MaterialVideo materialId={id} title={title} type={type} link={link} onOpenDictionary={onOpenDictionary} />
+        <MaterialVideo
+          materialId={id}
+          title={title}
+          type={type}
+          link={link}
+          canChangeLink={!isLocked}
+          onOpenDictionary={onOpenDictionary}
+        />
       </header>
       <SwitchInterface switchInterface={slots.history ? [...materialInterface, materialHistoryTab] : materialInterface} />
       {activeSection === MaterialInterfaceEnum.Questions ? (
@@ -113,12 +153,22 @@ export const MaterialContent: FC<MaterialContentType> = ({
       ) : activeSection === MaterialInterfaceEnum.History && slots.history ? (
         slots.history
       ) : (
-        <div className="flex flex-col justify-center items-start gap-3 bg-transparent min-h-[500px] rounded-2xl p-0 sm:p-5">
+        <div
+          className={cn(
+            "flex flex-col items-start gap-3 bg-transparent min-h-[500px] rounded-2xl p-0 sm:p-5",
+            // The editor fills the space; read-only text starts at the top instead of floating in the middle
+            isLocked ? "justify-start" : "justify-center",
+          )}
+        >
           {/* The editor reads its text once, so it waits for the loaded one: an empty start
               would be saved over the real text */}
           {exactMaterialData ? (
             <div ref={textRef} className="w-full min-w-0">
-              <MaterialTextContent id={id} content={exactMaterialData.content} />
+              {isLocked ? (
+                exactMaterialData.content && <RichTextViewer content={exactMaterialData.content} />
+              ) : (
+                <MaterialTextContent id={id} content={exactMaterialData.content} />
+              )}
               <AddFromSelection materialId={id} containerRef={textRef} onOpenDictionary={onOpenDictionary} />
             </div>
           ) : exactMaterialError ? (

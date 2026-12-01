@@ -1,6 +1,8 @@
 import { FC, ReactNode, useRef, useState } from "react";
 import { LuTrash2 } from "react-icons/lu";
-import { NoteTypeEnum, useNoteExact, noteInterface, NoteInterfaceEnum } from "@/entities/note";
+import { DrawingViewer, NoteTypeEnum, useNoteExact, noteInterface, NoteInterfaceEnum } from "@/entities/note";
+import { isOwnRow, OwnMark, useMaterialLock } from "@/entities/material";
+import { RichTextViewer } from "@/shared/ui";
 import { Button, Skeleton } from "@/shared/radix-ui";
 import { useTranslation } from "@/shared/i18n";
 import { NoteDrawing, NoteText, NoteTitle } from "@/features/note/update-note";
@@ -41,6 +43,10 @@ export const NotesContent: FC<NotesContentProps> = ({
   const drawingContent = exactNoteData?.drawingContent ?? undefined;
   const textRef = useRef<HTMLDivElement>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  // A library note of a locked copy is read only; until the note is loaded, a locked copy's note is taken for one
+  const lock = useMaterialLock(materialId);
+  const isReadOnly = lock.isLocked && (exactNoteData ? !!exactNoteData.isSynced : true);
+  const isOwn = isOwnRow(lock, exactNoteData);
   return (
     <div
       key={noteId}
@@ -50,20 +56,29 @@ export const NotesContent: FC<NotesContentProps> = ({
       <header className="w-full mt-2 mb-2 flex flex-col gap-3 sm:mt-5">
         <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2">
           {type !== NoteTypeEnum.pdfAnnotation && (
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">{t(`notes.types.${type}`)}</p>
+            <p className="flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
+              {t(`notes.types.${type}`)}
+              {isOwn && <OwnMark />}
+            </p>
           )}
-          <Button
-            variant="ghost"
-            aria-label={t("common.delete")}
-            title={t("common.delete")}
-            className="ml-auto text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
-            onClick={() => setDeleteOpen(true)}
-          >
-            <LuTrash2 aria-hidden />
-            <span className="hidden sm:inline">{t("common.delete")}</span>
-          </Button>
+          {!isReadOnly && (
+            <Button
+              variant="ghost"
+              aria-label={t("common.delete")}
+              title={t("common.delete")}
+              className="ml-auto text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
+              onClick={() => setDeleteOpen(true)}
+            >
+              <LuTrash2 aria-hidden />
+              <span className="hidden sm:inline">{t("common.delete")}</span>
+            </Button>
+          )}
         </div>
-        <NoteTitle materialId={materialId} noteId={noteId} title={title} />
+        {isReadOnly ? (
+          <h1 className="w-full text-center text-2xl font-semibold break-words text-neutral-900 dark:text-neutral-50">{title}</h1>
+        ) : (
+          <NoteTitle materialId={materialId} noteId={noteId} title={title} />
+        )}
       </header>
       <NoteDeleteModal
         materialId={materialId}
@@ -89,6 +104,14 @@ export const NotesContent: FC<NotesContentProps> = ({
             ) : (
               <Skeleton className="h-[250px] w-full" />
             )
+          ) : isReadOnly && (type === NoteTypeEnum.text || type === NoteTypeEnum.summary) ? (
+            // Words can still go to a dictionary from the library's text
+            <div ref={textRef} className="w-full min-w-0">
+              {textContent && <RichTextViewer content={textContent} />}
+              <AddFromSelection materialId={materialId} containerRef={textRef} onOpenDictionary={onOpenDictionary} />
+            </div>
+          ) : isReadOnly && type === NoteTypeEnum.drawing ? (
+            drawingContent ? <DrawingViewer content={drawingContent} title={title} /> : null
           ) : type === NoteTypeEnum.text ||
             type === NoteTypeEnum.summary ||
             type === NoteTypeEnum.essay ? (

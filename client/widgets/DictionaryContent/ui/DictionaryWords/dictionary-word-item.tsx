@@ -15,6 +15,7 @@ import { DeleteEntryButton } from "@/features/dictionary/delete-dictionary-entry
 import { ResetProgressButton } from "@/features/dictionary/reset-entry-progress";
 import { ExplainWordButton } from "@/features/dictionary/explain-word";
 import { FlashcardProgressBadge } from "@/entities/flashcard";
+import { LibraryRowMark, OwnMark } from "@/entities/material";
 import { Button } from "@/shared/radix-ui";
 import { cn } from "@/shared/lib";
 
@@ -23,6 +24,10 @@ interface DictionaryWordItemProps {
   entry: IDictionaryEntryResponse;
   onEdit: (entry: IDictionaryEntryResponse) => void;
   onDragEnd: () => void;
+  // A library word of a locked copy: archiving and progress stay, editing and deleting don't
+  isReadOnly?: boolean;
+  isOwn?: boolean;
+  canReorder?: boolean;
 }
 
 // Up to a hundred rows with their own buttons: a row re-renders only when its word changes
@@ -31,6 +36,9 @@ export const DictionaryWordItem: FC<DictionaryWordItemProps> = memo(function Dic
   entry,
   onEdit,
   onDragEnd,
+  isReadOnly,
+  isOwn,
+  canReorder = true,
 }) {
   const { t } = useTranslation();
   const controls = useDragControls();
@@ -47,14 +55,16 @@ export const DictionaryWordItem: FC<DictionaryWordItemProps> = memo(function Dic
         entry.isArchived && "opacity-60",
       )}
     >
-      <button
-        type="button"
-        aria-label={t("dictionary.dragToReorder")}
-        onPointerDown={(e) => controls.start(e)}
-        className="p-1 cursor-grab active:cursor-grabbing touch-none text-neutral-400 hover:text-neutral-600"
-      >
-        <LuGripVertical />
-      </button>
+      {canReorder && (
+        <button
+          type="button"
+          aria-label={t("dictionary.dragToReorder")}
+          onPointerDown={(e) => controls.start(e)}
+          className="p-1 cursor-grab active:cursor-grabbing touch-none text-neutral-400 hover:text-neutral-600"
+        >
+          <LuGripVertical />
+        </button>
+      )}
 
       <div className="flex min-w-0 flex-1 basis-[calc(100%-3rem)] flex-col gap-1 sm:basis-0">
         <div className="flex flex-wrap items-center gap-2">
@@ -68,6 +78,7 @@ export const DictionaryWordItem: FC<DictionaryWordItemProps> = memo(function Dic
           {!entry.isArchived && (
             <FlashcardProgressBadge progress={entry.progress} />
           )}
+          {isOwn && <OwnMark />}
           {entry.isArchived && (
             <span className="rounded-xl bg-neutral-200 dark:bg-neutral-700 px-2 py-0.5 text-xs text-neutral-600 dark:text-neutral-300">
               {t("dictionary.archived")}
@@ -86,15 +97,19 @@ export const DictionaryWordItem: FC<DictionaryWordItemProps> = memo(function Dic
 
       <div className="ml-auto flex shrink-0 items-center gap-1">
         <ExplainWordButton entry={entry} />
-        <Button
-          variant="ghost"
-          size="icon"
-          title={t("dictionary.editWord")}
-          aria-label={t("dictionary.editWord")}
-          onClick={() => onEdit(entry)}
-        >
-          <LuPencil />
-        </Button>
+        {isReadOnly ? (
+          <LibraryRowMark className="px-2" />
+        ) : (
+          <Button
+            variant="ghost"
+            size="icon"
+            title={t("dictionary.editWord")}
+            aria-label={t("dictionary.editWord")}
+            onClick={() => onEdit(entry)}
+          >
+            <LuPencil />
+          </Button>
+        )}
         {entry.progress && (
           <ResetProgressButton
             dictionaryId={dictionaryId}
@@ -106,7 +121,7 @@ export const DictionaryWordItem: FC<DictionaryWordItemProps> = memo(function Dic
           entryId={entry.id}
           isArchived={entry.isArchived}
         />
-        <DeleteEntryButton dictionaryId={dictionaryId} entryId={entry.id} />
+        {!isReadOnly && <DeleteEntryButton dictionaryId={dictionaryId} entryId={entry.id} />}
       </div>
     </Reorder.Item>
   );

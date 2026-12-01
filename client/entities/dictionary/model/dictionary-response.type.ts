@@ -5,6 +5,8 @@ export interface IDictionaryResponse {
   materialId: string;
   title: string;
   description?: string;
+  // Came from the library material the copy follows; can't be changed while the copy is locked
+  isSynced?: boolean;
   entries?: IDictionaryEntryResponse[];
   createdAt: Date;
   updatedAt: Date;

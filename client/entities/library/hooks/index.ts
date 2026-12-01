@@ -12,7 +12,9 @@ export const useLibraryPage = (params: ILibraryPageParams, initialData?: ILibrar
   const { token, user } = useSession();
 
   const page = useQuery<ILibraryPage, Error>({
-    queryKey: libraryKeys.list(params),
+    // Who asks is part of the key: the page rendered on the server is a guest's, and once the session is known
+    // a new key fetches the signed-in page, with what is already the user's marked
+    queryKey: [...libraryKeys.list(params), user?.id ?? "guest"],
     queryFn: () => getLibraryPage(token, params),
     initialData: initialData ?? undefined,
     // The server's page is the same for everyone: with an account it is asked again for what is yours
@@ -38,7 +40,8 @@ export const useLibraryItem = (itemId: string, initialData?: ILibraryItem | null
   const hasAnonymousCopy = !!initialData && !!token;
 
   const item = useQuery<ILibraryItem, Error>({
-    queryKey: libraryKeys.detail(itemId),
+    // As with the page: a guest's copy first, the user's own once the session is known
+    queryKey: [...libraryKeys.detail(itemId), user?.id ?? "guest"],
     queryFn: () => getLibraryItem(token, itemId),
     enabled: !!itemId,
     initialData: initialData ?? undefined,

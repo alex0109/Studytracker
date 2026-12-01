@@ -24,4 +24,10 @@ export interface IMaterialResponse {
   // Copy of a library material
   isFromLibrary?: boolean;
   importedAt?: Date;
+  // A library copy that follows the library: its library parts are read-only and updates come in
+  isLocked?: boolean;
+  // The library material it was added from, kept after the copy was made the user's own
+  libraryItemId?: string | null;
+  // The library material was removed: the locked copy keeps what it has, no more updates
+  sourceRemoved?: boolean;
 }

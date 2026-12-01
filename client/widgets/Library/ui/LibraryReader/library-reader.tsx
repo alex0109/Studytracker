@@ -21,7 +21,7 @@ import { cn } from "@/shared/lib";
 import { ILibraryItem, useLibraryItem } from "@/entities/library";
 import { DrawingViewer, ESSAY_EXAMS, NoteTypeEnum, parseEssayFormat } from "@/entities/note";
 import { QuestionTypeEnum } from "@/entities/question";
-import { ImportLibraryButton } from "@/features/library/import-from-library";
+import { StartLearningButton } from "@/features/library/start-learning";
 import { LibraryAuthorActions } from "@/features/library/send-library-request";
 import { LibraryContents, LibraryContentsSection } from "./library-contents";
 import { LibraryDictionaries } from "./library-dictionaries";
@@ -164,7 +164,8 @@ export const LibraryReader: FC<{ itemId: string; initialItem?: ILibraryItem | nu
             </a>
           )}
 
-          <ImportLibraryButton itemId={item.id} isImported={item.isImported} />
+          {/* Adds it once and opens it in Materials; when the user already has it, opens it */}
+          <StartLearningButton itemId={item.id} isStarted={item.hasMaterial} size="lg" className="self-start" />
 
           {item.isMine && (
             <LibraryAuthorActions itemId={item.id} nickname={item.authorNickname} pendingRequest={item.pendingRequest} />
@@ -271,14 +272,14 @@ export const LibraryReader: FC<{ itemId: string; initialItem?: ILibraryItem | nu
             </LibrarySection>
           )}
 
-          {!item.isImported && (
+          {!item.hasMaterial && (
             <aside className="flex flex-col gap-4 rounded-3xl bg-gradient-to-br from-emerald-100/90 to-sky-100/80 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 dark:from-emerald-950/70 dark:to-sky-950/50">
               <div className="flex flex-col gap-1">
                 <h2 className="font-serif text-2xl text-neutral-900 dark:text-neutral-50">{t("library.reader.ctaTitle")}</h2>
                 <p className="text-neutral-700 dark:text-neutral-300">{t("library.reader.ctaText")}</p>
               </div>
               <div className="shrink-0">
-                <ImportLibraryButton itemId={item.id} isImported={item.isImported} />
+                <StartLearningButton itemId={item.id} size="lg" />
               </div>
             </aside>
           )}

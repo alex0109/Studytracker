@@ -1,5 +1,3 @@
-"use client";
-
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "@/shared/context";
 import { logExceptionError, getLimitErrorMessage } from "@/shared/lib";

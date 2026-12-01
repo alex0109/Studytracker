@@ -4,6 +4,8 @@ import { PartOfSpeechEnum } from "./part-of-speech.type";
 export interface IDictionaryEntryResponse {
   id: string;
   dictionaryId: string;
+  // Came from the library material the copy follows; can't be changed while the copy is locked
+  isSynced?: boolean;
   term: string;
   translation: string;
   transcription?: string;

@@ -7,6 +7,7 @@ import { logExceptionError } from "@/shared/lib";
 import { toast } from "@/shared/radix-ui";
 import { useTranslation } from "@/shared/i18n";
 import { reviewKeys } from "@/entities/review";
+import { libraryKeys } from "@/entities/library";
 
 export const useMaterialDelete = (id: string) => {
   const { t } = useTranslation();
@@ -30,6 +31,8 @@ export const useMaterialDelete = (id: string) => {
       // Its content and attempts are gone with it: drop them instead of refetching into a 404
       queryClient.removeQueries({ queryKey: materialKeys.detail(id) });
       queryClient.invalidateQueries({ queryKey: materialKeys.list() });
+      // The library offers "Start learning" again for what the deleted material came from
+      queryClient.invalidateQueries({ queryKey: libraryKeys.all });
 
       toast({
         title: `✅${t("toasts.materialDeleted")}`,

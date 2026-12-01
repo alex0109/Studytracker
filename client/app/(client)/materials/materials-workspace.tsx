@@ -47,9 +47,10 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
 
   return (
     <>
-      {features.shareCards && <MilestoneSharePrompt key={material.id} materialId={material.id} />}
+      {/* Siblings: each needs its own key, both start afresh for another material */}
+      {features.shareCards && <MilestoneSharePrompt key={`share:${material.id}`} materialId={material.id} />}
       <MaterialContent
-        key={material.id}
+        key={`content:${material.id}`}
         id={material.id}
         title={material.title}
         type={material.type}
@@ -59,6 +60,8 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
         isImported={material.isImported}
         isFromLibrary={material.isFromLibrary}
         importedAt={material.importedAt}
+        isLocked={material.isLocked}
+        sourceRemoved={material.sourceRemoved}
         onOpenDictionary={openDictionary}
         slots={{
           questions: <QuestionsContent materialId={material.id} assessmentId={material.assessmentId} />,

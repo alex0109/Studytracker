@@ -97,7 +97,19 @@ export const MaterialPodcast: FC<MaterialPodcastProps> = ({ materialId, title })
           </Button>
         </div>
       ) : (
-        <PodcastPlayer key={podcast.id + podcast.completedAt} podcast={podcast} title={title} onExpired={() => refetchPodcast()} />
+        <>
+          {/* Made before the library updated the material: it still plays, the learner decides on a new one */}
+          {podcast.staleAt && (
+            <div className="flex flex-col gap-3 rounded-2xl bg-amber-50 p-3 text-sm text-amber-900 sm:flex-row sm:items-center dark:bg-amber-950/40 dark:text-amber-200">
+              <LuTriangleAlert aria-hidden className="size-4 shrink-0" />
+              <p className="flex-1">{t("podcast.stale")}</p>
+              <Button variant="outline" size="sm" onClick={() => setModalOpen(true)}>
+                <LuRefreshCw aria-hidden /> {t("podcast.recreate")}
+              </Button>
+            </div>
+          )}
+          <PodcastPlayer key={podcast.id + podcast.completedAt} podcast={podcast} title={title} onExpired={() => refetchPodcast()} />
+        </>
       )}
 
       <GeneratePodcastModal

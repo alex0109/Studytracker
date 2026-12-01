@@ -14,17 +14,26 @@ interface MaterialVideoProps {
   title: string;
   type: MaterialTypeEnum;
   link?: string;
+  // False in a locked library copy: the link is the library's
+  canChangeLink?: boolean;
   onOpenDictionary?: (dictionary: IDictionaryResponse) => void;
 }
 
 // A material with a YouTube link plays the video with its subtitles beside it; a video material
 // without one asks for the link. Other materials without a video show nothing
-export const MaterialVideo: FC<MaterialVideoProps> = ({ materialId, title, type, link, onOpenDictionary }) => {
+export const MaterialVideo: FC<MaterialVideoProps> = ({
+  materialId,
+  title,
+  type,
+  link,
+  canChangeLink = true,
+  onOpenDictionary,
+}) => {
   const videoId = getYouTubeId(link);
   const [changingLink, setChangingLink] = useState(false);
 
   if (!videoId || changingLink) {
-    if (!changingLink && type !== "video") return null;
+    if (!canChangeLink || (!changingLink && type !== "video")) return null;
     return (
       <VideoLinkForm
         materialId={materialId}
@@ -41,7 +50,7 @@ export const MaterialVideo: FC<MaterialVideoProps> = ({ materialId, title, type,
       materialId={materialId}
       title={title}
       videoId={videoId}
-      onChangeLink={() => setChangingLink(true)}
+      onChangeLink={canChangeLink ? () => setChangingLink(true) : undefined}
       onOpenDictionary={onOpenDictionary}
     />
   );
@@ -51,7 +60,7 @@ interface VideoWithSubtitlesProps {
   materialId: string;
   title: string;
   videoId: string;
-  onChangeLink: () => void;
+  onChangeLink?: () => void;
   onOpenDictionary?: (dictionary: IDictionaryResponse) => void;
 }
 
@@ -83,13 +92,15 @@ const VideoWithSubtitles: FC<VideoWithSubtitlesProps> = ({ materialId, title, vi
           </div>
         </div>
       </div>
-      <button
-        type="button"
-        onClick={onChangeLink}
-        className="inline-flex items-center gap-1.5 self-start text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
-      >
-        <LuPencil aria-hidden className="size-3" /> {t("video.changeLink")}
-      </button>
+      {onChangeLink && (
+        <button
+          type="button"
+          onClick={onChangeLink}
+          className="inline-flex items-center gap-1.5 self-start text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
+        >
+          <LuPencil aria-hidden className="size-3" /> {t("video.changeLink")}
+        </button>
+      )}
     </section>
   );
 };

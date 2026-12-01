@@ -18,12 +18,15 @@ interface DictionaryWordsProps {
   dictionaryId: string;
   materialId: string;
   entries: IDictionaryEntryResponse[];
+  // A locked library copy: its library words can't be edited or moved, the learner's own can
+  isLocked?: boolean;
 }
 
 export const DictionaryWords: FC<DictionaryWordsProps> = ({
   dictionaryId,
   materialId,
   entries,
+  isLocked = false,
 }) => {
   const { t } = useTranslation();
   const [addOpen, setAddOpen] = useState(false);
@@ -37,6 +40,7 @@ export const DictionaryWords: FC<DictionaryWordsProps> = ({
   const orderedEntriesRef = useRef(entries);
 
   const { reorderEntries } = useDictionaryEntriesReorder(dictionaryId);
+  const hasSyncedWords = entries.some((entry) => entry.isSynced);
 
   // A new list from the server replaces the local order
   const [shownEntries, setShownEntries] = useState(entries);
@@ -100,6 +104,10 @@ export const DictionaryWords: FC<DictionaryWordsProps> = ({
               entry={entry}
               onEdit={onEditHandler}
               onDragEnd={commitOrder}
+              isReadOnly={isLocked && !!entry.isSynced}
+              isOwn={isLocked && !entry.isSynced}
+              // The library's order is kept, so a dictionary with library words isn't reordered
+              canReorder={!isLocked || !hasSyncedWords}
             />
           ))}
         </Reorder.Group>

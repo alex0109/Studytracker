@@ -7,7 +7,6 @@ import {
   ILibraryRequestCreate,
   ILibraryStart,
 } from "../model";
-import { IMaterialResponse } from "@/entities/material/@x/library";
 
 // The catalog and its materials are open to guests: no token, no header
 const auth = (token: string | undefined) =>
@@ -32,15 +31,6 @@ export const getLibraryItem = async (
   itemId: string,
 ): Promise<ILibraryItem> => {
   const res = await axios.get(`${process.env.NEXT_PUBLIC_API_HTTP}/library/${itemId}`, auth(token));
-
-  return res.data;
-};
-
-export const importLibraryItem = async (
-  token: string | undefined,
-  itemId: string,
-): Promise<IMaterialResponse> => {
-  const res = await axios.post(`${process.env.NEXT_PUBLIC_API_HTTP}/library/${itemId}/import`, null, auth(token));
 
   return res.data;
 };

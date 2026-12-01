@@ -1358,7 +1358,8 @@
         "title": "This essay moved to Essays",
         "text": "It is written and checked there now, with drafts, checks and topics. The text is all there.",
         "open": "Open in Essays"
-      }
+      },
+      "readOnly": "An essay from before the Essays section. It can only be read here; new essays are written in Essays."
     },
     "delete": {
       "title": {
@@ -2021,10 +2022,6 @@
       "title": "Nothing found",
       "text": "Try another word or another type."
     },
-    "import": "Add to my materials",
-    "importing": "Adding...",
-    "importAgain": "Add another copy",
-    "alreadyImported": "You already have a copy",
     "requests": {
       "title": "Your requests",
       "types": {
@@ -2132,7 +2129,21 @@
     "found_one": "{{count}} material found",
     "found_other": "{{count}} materials found",
     "startLearning": "Start learning",
-    "continueLearning": "Continue learning"
+    "continueLearning": "Continue learning",
+    "copy": {
+      "own": "Yours",
+      "readOnlyHint": "From the library: it only changes with the library",
+      "badge": "Library",
+      "basedOn": "Based on the library",
+      "lockedHint": "This material's content is updated together with the library. Add your own notes, words and questions freely.",
+      "sourceRemoved": "This material was removed from the library. You keep everything, but no more updates will come.",
+      "unlockMenu": "Make it my own copy",
+      "unlockTitle": "Make this material your own?",
+      "unlockText": "You will be able to change everything in it, and your progress stays. But fixes from the library will no longer reach it. This can't be undone.",
+      "unlockConfirm": "Make it mine",
+      "unlocked": "The material is yours now",
+      "unlockError": "Couldn't make the material yours"
+    }
   },
   "today": {
     "title": "Today",
@@ -3288,7 +3299,8 @@
       "material": "Material",
       "aiVoices": "Written and voiced by AI, so it may contain mistakes.",
       "error": "Couldn't play the audio. Check your connection and try again."
-    }
+    },
+    "stale": "The material was updated after this podcast was recorded. Create it again to match the new text."
   },
   "video": {
     "title": "Video",
@@ -3317,7 +3329,8 @@
     "errors": {
       "failed": "The video couldn't be processed. Make sure it's public and try again.",
       "noSpeech": "No speech was found in this video, so there are no subtitles."
-    }
+    },
+    "stale": "The video link has changed. Update the subtitles for the new video."
   },
   "credits": {
     "upsell": {

@@ -1,7 +1,6 @@
 import { RichTextDocument } from "@/shared/types";
 import { NoteTypeEnum } from "./note-type.type";
 import { IDrawingContent } from "./drawing-content.type";
-import { IEssayReview } from "./essay-review.type";
 
 export interface INoteResponse {
   id: string;
@@ -10,14 +9,11 @@ export interface INoteResponse {
   type: NoteTypeEnum;
   textContent?: RichTextDocument;
   drawingContent?: IDrawingContent;
-  // Essays only
-  essayTask?: string | null;
-  // The exam it is written for, like "Ielts/B2/Letter"; null is a general essay
-  essayFormat?: string | null;
-  essayReview?: IEssayReview | null;
-  // Set when the essays section is on and this essay moved there
+  // An essay note left from before the essays section: where its essay is now
   movedToEssayId?: string | null;
   order: number;
+  // Came from the library material the copy follows; can't be changed while the copy is locked
+  isSynced?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }

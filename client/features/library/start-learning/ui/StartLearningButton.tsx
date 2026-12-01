@@ -13,16 +13,18 @@ interface StartLearningButtonProps {
   itemId: string;
   // The user already has it: their copy or, for the author, the original
   isStarted?: boolean;
+  size?: "default" | "lg";
   className?: string;
 }
 
-export const StartLearningButton: FC<StartLearningButtonProps> = ({ itemId, isStarted, className }) => {
+export const StartLearningButton: FC<StartLearningButtonProps> = ({ itemId, isStarted, size, className }) => {
   const { t } = useTranslation();
   const { startLearning, startLearningIsPending } = useLibraryStart(itemId);
   const requireAuth = useRequireAuth();
 
   return (
     <Button
+      size={size}
       disabled={startLearningIsPending}
       onClick={() => requireAuth(startLearning)}
       className={cn(
