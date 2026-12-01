@@ -1358,7 +1358,8 @@
         "title": "This essay moved to Essays",
         "text": "It is written and checked there now, with drafts, checks and topics. The text is all there.",
         "open": "Open in Essays"
-      }
+      },
+      "readOnly": "An essay from before the Essays section. It can only be read here; new essays are written in Essays."
     },
     "delete": {
       "title": {

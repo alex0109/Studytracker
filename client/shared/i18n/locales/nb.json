@@ -1358,7 +1358,8 @@
         "title": "Dette essayet er flyttet til Essays",
         "text": "Det skrives og sjekkes der nå, med utkast, sjekker og temaer. All teksten er med.",
         "open": "Åpne i Essays"
-      }
+      },
+      "readOnly": "Et essay fra før Essay-delen. Det kan bare leses her; nye essay skrives i Essay-delen."
     },
     "delete": {
       "title": {

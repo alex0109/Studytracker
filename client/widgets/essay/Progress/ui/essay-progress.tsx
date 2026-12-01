@@ -6,7 +6,6 @@ import { LuFeather, LuTrendingDown, LuTrendingUp } from "react-icons/lu";
 import { FieldSelect, Spinner } from "@/shared/ui";
 import { cn } from "@/shared/lib";
 import { useTranslation } from "@/shared/i18n";
-import { useFeatures } from "@/entities/material-history";
 import { ESSAY_LANGUAGES, EssayCriterionName, ruleLabelKey, useEssayStats } from "@/entities/essay";
 
 const ALL = "all";
@@ -18,14 +17,12 @@ const CRITERIA: { key: EssayCriterionName; color: string }[] = [
 ];
 
 // Essays over time: every review's score per criterion, how many essays, the mistakes that come most and whether
-// they come less. Read from the reviews; shown only while the essays section is on
+// they come less. Read from the reviews
 export const EssayProgress: FC<{ compact?: boolean }> = ({ compact = false }) => {
   const { t, i18n } = useTranslation();
-  const { essays: on } = useFeatures();
   const [language, setLanguage] = useState<string>(ALL);
-  const { statsData, statsIsPending } = useEssayStats(language === ALL ? undefined : language, !!on);
+  const { statsData, statsIsPending } = useEssayStats(language === ALL ? undefined : language);
 
-  if (!on) return null;
   if (statsIsPending) {
     return (
       <div className="flex justify-center py-6">

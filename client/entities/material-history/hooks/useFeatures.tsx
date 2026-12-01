@@ -6,7 +6,7 @@ import { materialHistoryKeys } from "../lib/material-history-query-keys";
 import { getFeatures } from "../api";
 import { IFeatures } from "../model";
 
-const OFF: IFeatures = { materialHistory: false, shareCards: false, essays: false };
+const OFF: IFeatures = { materialHistory: false, shareCards: false };
 
 // Features behind a flag; off until the server says otherwise, and off if it can't be asked
 export const useFeatures = (): IFeatures => {

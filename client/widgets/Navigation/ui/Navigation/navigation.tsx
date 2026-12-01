@@ -13,7 +13,6 @@ import { AccountLink } from "../AccountLink/account-link";
 import { LogoLink } from "../LogoLink/logo-link";
 import { ProfileSync } from "@/features/profile";
 import { TodayCount } from "./today-count";
-import { useFeatures } from "@/entities/material-history";
 
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -24,11 +23,7 @@ export const Navigation: FC = () => {
   const pathname = usePathname() ?? "/";
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const features = useFeatures();
-  // Links of a section behind a flag show once the server says it is on
-  const mappedLinkList = (!user ? links : authorizedLinks).filter(
-    (link) => !("flag" in link) || features[link.flag] === true,
-  );
+  const mappedLinkList = !user ? links : authorizedLinks;
   const closeMobile = () => setMobileOpen(false);
 
   return (

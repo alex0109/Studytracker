@@ -10,10 +10,9 @@ import { cn } from "@/shared/lib";
 import { useTranslation } from "@/shared/i18n";
 import { NoteTypeEnum } from "@/entities/note";
 import { IDictionaryResponse } from "@/entities/dictionary";
-import { useNoteCreate } from "@/features/note/create-note";
+import { useNoteCreate } from "../../model/use-note-create";
 import { useDictionaryCreate } from "@/features/dictionary/create-dictionary";
 import { CreateEssayModal } from "@/features/essay/create-essay";
-import { useFeatures } from "@/entities/material-history";
 import { NOTE_TYPE_ICONS } from "../../lib/sidebar-icons";
 
 type Kind = "text" | "drawing" | "essay" | "dictionary" | "summary";
@@ -39,8 +38,7 @@ export const CreateInMaterial: FC<CreateInMaterialProps> = ({ materialId, hasSum
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<Kind | null>(null);
-  // With the essays section on, an essay is started there, already in this material
-  const { essays } = useFeatures();
+  // An essay is started in the essays section, already in this material
   const [essayOpen, setEssayOpen] = useState(false);
   const { createNote, createNoteIsPending } = useNoteCreate(materialId);
   const { createDictionary, createDictionaryIsPending } = useDictionaryCreate(materialId);
@@ -61,7 +59,7 @@ export const CreateInMaterial: FC<CreateInMaterialProps> = ({ materialId, hasSum
   };
 
   const pick = (next: Kind) => {
-    if (next === "essay" && essays) {
+    if (next === "essay") {
       close();
       setEssayOpen(true);
       return;
