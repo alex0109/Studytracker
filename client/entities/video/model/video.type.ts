@@ -12,4 +12,6 @@ export interface IMaterialVideo {
   // Only the first half hour of a longer video has subtitles
   isClipped: boolean;
   updatedAt: string;
+  // The material's link changed after the subtitles were made, by an update from the library
+  staleAt?: string | null;
 }

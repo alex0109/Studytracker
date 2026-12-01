@@ -52,7 +52,7 @@ export const LibraryCard: FC<{ item: ILibraryItemSummary }> = ({ item }) => {
         )}
       </div>
 
-      <StartLearningButton itemId={item.id} isStarted={item.isImported || item.isMine} className="relative z-10 w-full" />
+      <StartLearningButton itemId={item.id} isStarted={item.hasMaterial} className="relative z-10 w-full" />
 
       <div className="flex items-center justify-between border-t border-neutral-100 pt-3 text-xs text-neutral-400 dark:border-neutral-800">
         <span>

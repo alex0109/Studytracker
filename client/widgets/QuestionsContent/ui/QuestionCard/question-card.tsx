@@ -25,6 +25,7 @@ import {
 } from "@/features/question/update-question";
 import { DeleteQuestionButton } from "@/features/question/delete-question";
 import { VideoMoment } from "@/entities/video";
+import { LibraryRowMark, OwnMark } from "@/entities/material";
 
 const TYPE_ICONS: Partial<Record<QuestionTypeEnum, IconType>> = {
   [QuestionTypeEnum.Open]: LuCircleHelp,
@@ -45,11 +46,23 @@ interface QuestionCardProps {
   onToggle: () => void;
   // Shown on a material's list, where questions of its notes are mixed in
   showNoteMark?: boolean;
+  // A library question of a locked copy: nothing to edit, so no pencil
+  isReadOnly?: boolean;
+  // The learner's own question in a locked copy
+  isOwn?: boolean;
 }
 
 // Shows the question, its type and difficulty, never the answer: the list is for practising too.
 // The pencil opens a small form where everything saves by itself
-export const QuestionCard: FC<QuestionCardProps> = ({ question, index, isOpen, onToggle, showNoteMark }) => {
+export const QuestionCard: FC<QuestionCardProps> = ({
+  question,
+  index,
+  isOpen,
+  onToggle,
+  showNoteMark,
+  isReadOnly,
+  isOwn,
+}) => {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
   const TypeIcon = TYPE_ICONS[question.questionType] ?? LuCircleHelp;
@@ -86,29 +99,34 @@ export const QuestionCard: FC<QuestionCardProps> = ({ question, index, isOpen, o
               </span>
             )}
             <QuestionReviewBadge progress={question.progress} />
+            {isOwn && <OwnMark />}
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           {question.videoSeconds != null && (
             <VideoMoment materialId={question.materialId} seconds={question.videoSeconds} />
           )}
-          <Button
-            variant={isOpen ? "secondary" : "ghost"}
-            size="icon-sm"
-            onClick={onToggle}
-            aria-expanded={isOpen}
-            aria-controls={`question-editor-${question.id}`}
-            aria-label={t(isOpen ? "questions.editor.close" : "questions.editor.edit")}
-            title={t(isOpen ? "questions.editor.close" : "questions.editor.edit")}
-            className="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-          >
-            {isOpen ? <LuX /> : <LuPencil />}
-          </Button>
+          {isReadOnly ? (
+            <LibraryRowMark className="p-2" />
+          ) : (
+            <Button
+              variant={isOpen ? "secondary" : "ghost"}
+              size="icon-sm"
+              onClick={onToggle}
+              aria-expanded={isOpen}
+              aria-controls={`question-editor-${question.id}`}
+              aria-label={t(isOpen ? "questions.editor.close" : "questions.editor.edit")}
+              title={t(isOpen ? "questions.editor.close" : "questions.editor.edit")}
+              className="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+            >
+              {isOpen ? <LuX /> : <LuPencil />}
+            </Button>
+          )}
         </div>
       </div>
 
       <AnimatePresence initial={false}>
-        {isOpen && (
+        {isOpen && !isReadOnly && (
           <motion.div
             id={`question-editor-${question.id}`}
             initial={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}

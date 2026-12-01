@@ -2022,10 +2022,6 @@
       "title": "Ingenting funnet",
       "text": "Prøv et annet ord eller en annen type."
     },
-    "import": "Legg til i materialene mine",
-    "importing": "Legger til...",
-    "importAgain": "Legg til en kopi til",
-    "alreadyImported": "Du har allerede en kopi",
     "requests": {
       "title": "Forespørslene dine",
       "types": {
@@ -2133,7 +2129,21 @@
     "found_one": "{{count}} materiale funnet",
     "found_other": "{{count}} materialer funnet",
     "startLearning": "Begynn å lære",
-    "continueLearning": "Fortsett å lære"
+    "continueLearning": "Fortsett å lære",
+    "copy": {
+      "own": "Ditt",
+      "readOnlyHint": "Fra biblioteket: endres bare sammen med biblioteket",
+      "badge": "Bibliotek",
+      "basedOn": "Basert på biblioteket",
+      "lockedHint": "Innholdet i dette materialet oppdateres sammen med biblioteket. Legg gjerne til egne notater, ord og spørsmål.",
+      "sourceRemoved": "Dette materialet er fjernet fra biblioteket. Du beholder alt, men det kommer ingen flere oppdateringer.",
+      "unlockMenu": "Gjør det til min egen kopi",
+      "unlockTitle": "Gjøre materialet til ditt eget?",
+      "unlockText": "Du kan endre alt i det, og fremgangen din blir værende. Men rettelser fra biblioteket kommer ikke lenger hit. Dette kan ikke angres.",
+      "unlockConfirm": "Gjør det til mitt",
+      "unlocked": "Materialet er ditt nå",
+      "unlockError": "Kunne ikke gjøre materialet til ditt"
+    }
   },
   "today": {
     "title": "I dag",
@@ -3289,7 +3299,8 @@
       "material": "Materiale",
       "aiVoices": "Skrevet og lest inn av KI, så det kan inneholde feil.",
       "error": "Kunne ikke spille av lyden. Sjekk tilkoblingen og prøv igjen."
-    }
+    },
+    "stale": "Materialet ble oppdatert etter at podkasten ble spilt inn. Lag den på nytt så den passer til den nye teksten."
   },
   "video": {
     "title": "Video",
@@ -3318,7 +3329,8 @@
     "errors": {
       "failed": "Videoen kunne ikke behandles. Sjekk at den er offentlig, og prøv igjen.",
       "noSpeech": "Det ble ikke funnet tale i denne videoen, så det finnes ingen undertekster."
-    }
+    },
+    "stale": "Videolenken er endret. Oppdater undertekstene for den nye videoen."
   },
   "credits": {
     "upsell": {

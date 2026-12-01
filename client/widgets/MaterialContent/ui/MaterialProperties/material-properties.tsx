@@ -21,19 +21,25 @@ interface MaterialPropertiesProps {
   id: string;
   type: MaterialTypeEnum;
   status: MaterialStatusEnum;
+  // A locked library copy keeps the library's type
+  isLocked?: boolean;
   // The subjects and the deadline, put in by the page
   subjects: ReactNode;
   deadline: ReactNode;
 }
 
 // Everything about a material that is set rather than written, named and in one place
-export const MaterialProperties: FC<MaterialPropertiesProps> = ({ id, type, status, subjects, deadline }) => {
+export const MaterialProperties: FC<MaterialPropertiesProps> = ({ id, type, status, isLocked, subjects, deadline }) => {
   const { t } = useTranslation();
 
   return (
     <dl className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
       <Property icon={LuShapes} label={t("materials.typeLabel")}>
-        <MaterialType id={id} type={type} />
+        {isLocked ? (
+          <span className="text-sm font-medium text-neutral-700 dark:text-neutral-200">{t(`materials.types.${type}`)}</span>
+        ) : (
+          <MaterialType id={id} type={type} />
+        )}
       </Property>
       <Property icon={LuCircleDashed} label={t("materials.statusLabel")}>
         <MaterialStatus id={id} materialStatus={status} showLabel={false} />

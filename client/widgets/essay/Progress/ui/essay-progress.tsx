@@ -78,7 +78,31 @@ export const EssayProgress: FC<{ compact?: boolean }> = ({ compact = false }) =>
             <CartesianGrid strokeDasharray="3 3" stroke="currentColor" strokeOpacity={0.1} />
             <XAxis dataKey="date" tick={{ fontSize: 12 }} />
             <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} />
-            <Tooltip />
+            <Tooltip
+              cursor={{ stroke: "currentColor", strokeOpacity: 0.2 }}
+              content={({ active, payload, label }) =>
+                active && payload?.length ? (
+                  // Dark in both themes, so the light text always reads on it, like the material history chart
+                  <div className="rounded-xl bg-neutral-900 px-3 py-2 text-xs text-white shadow-lg ring-1 ring-white/10">
+                    <p className="mb-1 text-neutral-400">{label}</p>
+                    <ul className="flex flex-col gap-0.5">
+                      {payload.map((item) => (
+                        <li key={String(item.dataKey)} className="flex items-center gap-2">
+                          <span
+                            aria-hidden
+                            className="size-2 shrink-0 rounded-full"
+                            // The overall line takes the text colour, so on the dark box it is white
+                            style={{ backgroundColor: item.dataKey === "overall" ? "#fafafa" : item.color }}
+                          />
+                          <span className={cn("flex-1", item.dataKey === "overall" ? "font-medium" : "text-neutral-300")}>{item.name}</span>
+                          <span className="font-medium tabular-nums">{item.value}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null
+              }
+            />
             {!compact && <Legend />}
             <Line type="monotone" dataKey="overall" name={t("essays.drafts.overall")} stroke="currentColor" strokeWidth={3} dot />
             {!compact &&

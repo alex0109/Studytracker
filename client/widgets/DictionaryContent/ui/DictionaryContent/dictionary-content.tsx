@@ -4,6 +4,7 @@ import { useTranslation } from "@/shared/i18n";
 
 import { FC, useState } from "react";
 import { useDictionaryExact } from "@/entities/dictionary";
+import { isOwnRow, isReadOnlyRow, OwnMark, useMaterialLock } from "@/entities/material";
 import {
   DictionaryDescription,
   DictionaryTitle,
@@ -35,6 +36,7 @@ export const DictionaryContent: FC<DictionaryContentProps> = ({
 
   const { exactDictionaryData, exactDictionaryIsPending } =
     useDictionaryExact(dictionaryId);
+  const lock = useMaterialLock(materialId);
 
   if (exactDictionaryIsPending) {
     return <LoadingDictionary />;
@@ -52,6 +54,8 @@ export const DictionaryContent: FC<DictionaryContentProps> = ({
   }
 
   const entries = exactDictionaryData.entries ?? [];
+  // A library dictionary of a locked copy: its name stays the library's, and it can't be deleted
+  const isReadOnly = isReadOnlyRow(lock, exactDictionaryData);
   const activeEntries = entries.filter((entry) => !entry.isArchived);
 
   return (
@@ -62,27 +66,43 @@ export const DictionaryContent: FC<DictionaryContentProps> = ({
           <p className="text-sm text-neutral-500 dark:text-neutral-400">
             {t("dictionary.wordsCount", { count: entries.length })} ·{" "}
             {t("dictionary.inFlashcards", { count: activeEntries.length })}
+            {isOwnRow(lock, exactDictionaryData) && <OwnMark className="ml-2" />}
           </p>
-          <Button
-            variant="ghost"
-            aria-label={t("common.delete")}
-            title={t("common.delete")}
-            className="ml-auto text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
-            onClick={() => setOpen(true)}
-          >
-            <LuTrash2 aria-hidden />
-            <span className="hidden sm:inline">{t("common.delete")}</span>
-          </Button>
+          {!isReadOnly && (
+            <Button
+              variant="ghost"
+              aria-label={t("common.delete")}
+              title={t("common.delete")}
+              className="ml-auto text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
+              onClick={() => setOpen(true)}
+            >
+              <LuTrash2 aria-hidden />
+              <span className="hidden sm:inline">{t("common.delete")}</span>
+            </Button>
+          )}
         </div>
         <div className="flex w-full flex-col items-center gap-2">
-          <DictionaryTitle
-            dictionaryId={dictionaryId}
-            title={exactDictionaryData.title}
-          />
-          <DictionaryDescription
-            dictionaryId={dictionaryId}
-            description={exactDictionaryData.description}
-          />
+          {isReadOnly ? (
+            <>
+              <h1 className="text-center text-2xl font-semibold break-words text-neutral-900 dark:text-neutral-50">
+                {exactDictionaryData.title}
+              </h1>
+              {exactDictionaryData.description && (
+                <p className="text-center text-sm text-neutral-500 dark:text-neutral-400">{exactDictionaryData.description}</p>
+              )}
+            </>
+          ) : (
+            <>
+              <DictionaryTitle
+                dictionaryId={dictionaryId}
+                title={exactDictionaryData.title}
+              />
+              <DictionaryDescription
+                dictionaryId={dictionaryId}
+                description={exactDictionaryData.description}
+              />
+            </>
+          )}
         </div>
       </header>
       {/* One section: practice on top, then the words it practises */}
@@ -94,16 +114,19 @@ export const DictionaryContent: FC<DictionaryContentProps> = ({
             dictionaryId={dictionaryId}
             materialId={materialId}
             entries={entries}
+            isLocked={lock.isLocked}
           />
         </>
       )}
-      <DictionaryDeleteModal
-        materialId={materialId}
-        dictionaryId={dictionaryId}
-        open={open}
-        setOpen={setOpen}
-        onDeleted={onDeleted}
-      />
+      {!isReadOnly && (
+        <DictionaryDeleteModal
+          materialId={materialId}
+          dictionaryId={dictionaryId}
+          open={open}
+          setOpen={setOpen}
+          onDeleted={onDeleted}
+        />
+      )}
     </div>
   );
 };

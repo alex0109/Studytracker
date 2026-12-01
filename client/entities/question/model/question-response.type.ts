@@ -17,6 +17,8 @@ export interface IQuestionResponse {
   videoSeconds?: number | null;
   version: number;
   isActive: boolean;
+  // Came from the library material the copy follows; can't be changed while the copy is locked
+  isSynced?: boolean;
   createdAt: Date;
   finishedAt: Date;
   progress?: IQuestionProgress | null;

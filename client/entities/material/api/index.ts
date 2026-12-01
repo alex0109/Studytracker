@@ -3,6 +3,7 @@ export { deleteMaterial } from "./deleteMaterial";
 export { getAllMaterials } from "./getAllMaterials";
 export { getMaterial } from "./getMaterial";
 export { updateMaterial } from "./updateMaterial";
+export { unlockMaterial } from "./unlockMaterial";
 export { addTagToMaterial } from "./addTagToMaterial";
 export { deleteTagFromMaterial } from "./deleteTagFromMaterial";
 export { importMaterial } from "./importMaterial";

@@ -4,6 +4,7 @@ import { FC, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LuSearch } from "react-icons/lu";
 import { useQuestionAll } from "@/entities/question";
+import { isOwnRow, isReadOnlyRow, useMaterialLock } from "@/entities/material";
 import { usePendingNavigation } from "@/shared/lib/use-pending-navigation";
 import { QuestionCreateModal } from "@/features/question/create-question";
 import { GenerateQuestionsModal } from "@/features/question/generate-questions";
@@ -34,6 +35,7 @@ export const QuestionsContent: FC<QuestionsType> = ({ materialId, noteId, assess
   const { navigate, isNavigating } = usePendingNavigation();
   const path = usePathname();
   const { questionsData, questionsIsPending } = useQuestionAll(materialId);
+  const lock = useMaterialLock(materialId);
 
   // A note shows its own questions; the material shows all of them
   const questions = useMemo(
@@ -99,6 +101,8 @@ export const QuestionsContent: FC<QuestionsType> = ({ materialId, noteId, assess
               isOpen={openId === question.id}
               onToggle={() => setOpenId((current) => (current === question.id ? null : question.id))}
               showNoteMark={!noteId}
+              isReadOnly={isReadOnlyRow(lock, question)}
+              isOwn={isOwnRow(lock, question)}
             />
           ))}
         </ul>

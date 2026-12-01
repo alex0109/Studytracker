@@ -40,6 +40,8 @@ export interface ILibraryItemSummary {
   updatedAt: string;
   isMine: boolean;
   isImported: boolean;
+  // "Start learning" opens what the user already has: a copy, or for the author their original
+  hasMaterial: boolean;
 }
 
 // Where "Start learning" leads: a material among the user's own

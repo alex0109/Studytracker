@@ -1,7 +1,7 @@
 "use client";
 
 import { FC, useEffect, useRef, useState } from "react";
-import { LuCaptions, LuRefreshCw, LuSparkles } from "react-icons/lu";
+import { LuCaptions, LuRefreshCw, LuSparkles, LuTriangleAlert } from "react-icons/lu";
 import { Button, Skeleton } from "@/shared/radix-ui";
 import { ConfirmModal, Spinner } from "@/shared/ui";
 import { cn, formatPlayTime } from "@/shared/lib";
@@ -108,6 +108,17 @@ export const VideoSubtitles: FC<VideoSubtitlesProps> = ({ materialId, time, onSe
           </Button>
         </div>
       </div>
+
+      {/* The library changed the video after these were made: the learner decides when to redo them */}
+      {videoData.staleAt && (
+        <button
+          type="button"
+          onClick={() => setRedoOpen(true)}
+          className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-3 py-2 text-left text-xs text-amber-900 hover:bg-amber-100 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"
+        >
+          <LuTriangleAlert aria-hidden className="size-3.5 shrink-0" /> {t("video.stale")}
+        </button>
+      )}
 
       {/* Words can be selected here and added to the material's dictionary, like in the text */}
       <div ref={textRef} className="min-h-0 flex-1">

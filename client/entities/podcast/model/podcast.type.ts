@@ -27,4 +27,6 @@ export interface IPodcast {
   isContentTruncated: boolean;
   createdAt: string;
   completedAt?: string | null;
+  // The material's text or notes changed after it was made, by an update from the library
+  staleAt?: string | null;
 }
