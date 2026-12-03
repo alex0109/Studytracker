@@ -4,8 +4,7 @@ import { FC, useMemo, useState } from "react";
 import { LuCopy, LuDownload, LuShare2 } from "react-icons/lu";
 import { useTranslation } from "@/shared/i18n";
 import { Button, toast } from "@/shared/radix-ui";
-import { Modal } from "@/shared/ui";
-import { cn } from "@/shared/lib";
+import { Modal, SegmentedControl } from "@/shared/ui";
 import { useDebounce } from "@/shared/hooks";
 import {
   cardPagePath,
@@ -101,21 +100,15 @@ const ShareEssayCardModal: FC<{ essayId: string; onClose: () => void }> = ({ ess
         <div className="flex flex-col items-center gap-3">
           <CardPreview snapshot={created?.card.snapshot ?? previewData} format={format} width={format === "story" ? 180 : 220} />
           {!created && (
-            <div className="flex gap-1 rounded-full bg-neutral-100 p-1 text-xs dark:bg-neutral-800">
-              {(["story", "post"] as const).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setFormat(value)}
-                  className={cn(
-                    "rounded-full px-3 py-1",
-                    format === value ? "bg-white text-neutral-900 shadow-sm dark:bg-neutral-700 dark:text-white" : "text-neutral-500",
-                  )}
-                >
-                  {t(`shareCards.formats.${value}`)}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              label={t("shareCards.formatLabel")}
+              showLabel={false}
+              value={format}
+              onChange={setFormat}
+              size="sm"
+              fit
+              options={(["story", "post"] as const).map((value) => ({ value, label: t(`shareCards.formats.${value}`) }))}
+            />
           )}
         </div>
         {created ? (

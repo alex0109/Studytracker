@@ -2,7 +2,7 @@
 
 import { useTranslation } from "@/shared/i18n";
 
-import { Spinner, Subtitle, Title } from "@/shared/ui";
+import { Spinner, Subtitle, Title, InfoTooltip } from "@/shared/ui";
 import { FC } from "react";
 import { motion } from "framer-motion";
 import { LuArrowLeft, LuRepeat, LuArrowRight } from "react-icons/lu";
@@ -66,11 +66,9 @@ export const FlashcardsSummary: FC<FlashcardsSummaryProps> = ({
       </div>
 
       <div className="flex flex-col items-center gap-1">
-        <p className="text-neutral-500">
+        <p className="flex items-center gap-1 text-neutral-500">
           {t("flashcards.summary.known", { percent: knownPercent })}
-        </p>
-        <p className="text-xs text-neutral-400">
-          {t("flashcards.summary.saved")}
+          <InfoTooltip label={t("flashcards.summary.savedLabel")} text={t("flashcards.summary.saved")} />
         </p>
       </div>
 

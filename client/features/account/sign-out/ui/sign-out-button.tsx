@@ -15,10 +15,10 @@ interface SignOutButtonProps {
   className?: string;
 }
 
-export const SignOutButton: FC<SignOutButtonProps> = ({ variant = "button", className }) => {
+// "Are you sure?" before signing out: opened by the button below or by the user menu of the top bar
+export const SignOutDialog: FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
   const { t } = useTranslation();
   const { user } = useSession();
-  const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
   // The dialog stays with a spinner until the redirect: there is nothing to press twice
@@ -26,6 +26,24 @@ export const SignOutButton: FC<SignOutButtonProps> = ({ variant = "button", clas
     startTransition(async () => {
       await signOut();
     });
+
+  return (
+    <ConfirmModal
+      open={open}
+      onClose={() => !pending && onClose()}
+      onConfirm={confirm}
+      pending={pending}
+      icon={<LuLogOut />}
+      title={t("nav.signOutConfirm")}
+      description={user?.email}
+      confirmText={t("nav.signOut")}
+    />
+  );
+};
+
+export const SignOutButton: FC<SignOutButtonProps> = ({ variant = "button", className }) => {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
 
   return (
     <>
@@ -63,16 +81,7 @@ export const SignOutButton: FC<SignOutButtonProps> = ({ variant = "button", clas
         </Button>
       )}
 
-      <ConfirmModal
-        open={open}
-        onClose={() => !pending && setOpen(false)}
-        onConfirm={confirm}
-        pending={pending}
-        icon={<LuLogOut />}
-        title={t("nav.signOutConfirm")}
-        description={user?.email}
-        confirmText={t("nav.signOut")}
-      />
+      <SignOutDialog open={open} onClose={() => setOpen(false)} />
     </>
   );
 };

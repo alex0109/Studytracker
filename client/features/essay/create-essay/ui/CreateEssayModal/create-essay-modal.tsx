@@ -222,13 +222,13 @@ export const CreateEssayModal: FC<CreateEssayModalProps> = ({ open, onClose, mat
               aria-selected={source === value}
               onClick={() => setSource(value)}
               className={cn(
-                "flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-sm font-medium transition",
+                "flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-center text-sm font-medium leading-tight transition [overflow-wrap:anywhere] sm:flex-row sm:gap-1.5",
                 source === value
                   ? "bg-white text-neutral-900 shadow-sm dark:bg-neutral-950 dark:text-white"
                   : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white",
               )}
             >
-              <Icon aria-hidden className="shrink-0" /> {label}
+              <Icon aria-hidden className="shrink-0" /> <span>{label}</span>
             </button>
           ))}
         </div>

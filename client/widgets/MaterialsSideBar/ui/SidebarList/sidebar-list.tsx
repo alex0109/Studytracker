@@ -7,7 +7,7 @@ import { LuFolderPlus, LuSearch, LuSearchX, LuX } from "react-icons/lu";
 import { Skeleton } from "@/shared/radix-ui";
 import { cn } from "@/shared/lib";
 import { useTranslation } from "@/shared/i18n";
-import { IMaterialResponse } from "@/entities/material";
+import { ICreatedMaterial, IMaterialResponse } from "@/entities/material";
 import { IDictionaryResponse } from "@/entities/dictionary";
 import { ITagResponse } from "@/entities/tag";
 import { AddMaterialModal } from "@/features/material/create-material";
@@ -25,7 +25,7 @@ interface SidebarListProps {
   onOpenMaterial: (materialId: string) => void;
   onOpenNote: (materialId: string, noteId: string) => void;
   onOpenDictionary: (dictionary: IDictionaryResponse) => void;
-  onCreated: (materialId: string) => void;
+  onCreated: (created: ICreatedMaterial) => void;
   // Extra buttons next to "add", like folding the list
   headerActions?: ReactNode;
   // Closing the list on a phone: the last button of the header, after "add"

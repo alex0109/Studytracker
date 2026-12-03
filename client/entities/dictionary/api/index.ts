@@ -2,6 +2,7 @@ export { getAllDictionaries } from "./getAllDictionaries";
 export { getDictionary } from "./getDictionary";
 export { createDictionary } from "./createDictionary";
 export { updateDictionary } from "./updateDictionary";
+export { setDictionaryLanguage } from "./setDictionaryLanguage";
 export { deleteDictionary } from "./deleteDictionary";
 export { createDictionaryEntry } from "./createDictionaryEntry";
 export { updateDictionaryEntry } from "./updateDictionaryEntry";

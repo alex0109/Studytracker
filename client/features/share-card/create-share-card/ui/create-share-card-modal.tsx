@@ -4,8 +4,7 @@ import { FC, useMemo, useState } from "react";
 import { LuCopy, LuDownload, LuShare2 } from "react-icons/lu";
 import { useTranslation } from "@/shared/i18n";
 import { Button, toast } from "@/shared/radix-ui";
-import { Modal } from "@/shared/ui";
-import { cn } from "@/shared/lib";
+import { Modal, SegmentedControl } from "@/shared/ui";
 import { useDebounce } from "@/shared/hooks";
 import { useMaterialAll } from "@/entities/material";
 import { milestoneLabel, type IMilestone } from "@/entities/material-history";
@@ -165,21 +164,15 @@ export const CreateShareCardModal: FC<CreateShareCardModalProps> = ({ open, onCl
         <div className="flex flex-col items-center gap-3">
           <CardPreview snapshot={created?.card.snapshot ?? previewData} format={format} width={format === "story" ? 180 : 220} />
           {!created && (
-            <div className="flex gap-1 rounded-full bg-neutral-100 p-1 text-xs dark:bg-neutral-800">
-              {(["story", "post"] as const).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setFormat(value)}
-                  className={cn(
-                    "rounded-full px-3 py-1",
-                    format === value ? "bg-white text-neutral-900 shadow-sm dark:bg-neutral-700 dark:text-white" : "text-neutral-500",
-                  )}
-                >
-                  {t(`shareCards.formats.${value}`)}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              label={t("shareCards.formatLabel")}
+              showLabel={false}
+              value={format}
+              onChange={setFormat}
+              size="sm"
+              fit
+              options={(["story", "post"] as const).map((value) => ({ value, label: t(`shareCards.formats.${value}`) }))}
+            />
           )}
         </div>
 
@@ -195,23 +188,14 @@ export const CreateShareCardModal: FC<CreateShareCardModalProps> = ({ open, onCl
           <div className="flex min-w-0 flex-1 flex-col gap-4">
             {!isMilestone && (
               <div className="flex flex-col gap-2 px-3">
-                <div className="flex flex-wrap gap-1 rounded-full bg-neutral-100 p-1 text-xs dark:bg-neutral-800" role="radiogroup">
-                  {CHOOSABLE.map((value) => (
-                    <button
-                      key={value}
-                      type="button"
-                      role="radio"
-                      aria-checked={template === value}
-                      onClick={() => setTemplate(value)}
-                      className={cn(
-                        "flex-1 rounded-full px-3 py-1",
-                        template === value ? "bg-white text-neutral-900 shadow-sm dark:bg-neutral-700 dark:text-white" : "text-neutral-500",
-                      )}
-                    >
-                      {t(`shareCards.templates.${value}`)}
-                    </button>
-                  ))}
-                </div>
+                <SegmentedControl
+                  label={t("shareCards.templateLabel")}
+                  showLabel={false}
+                  value={template}
+                  onChange={setTemplate}
+                  size="sm"
+                  options={CHOOSABLE.map((value) => ({ value, label: t(`shareCards.templates.${value}`) }))}
+                />
                 {template === "MonthlyRecap" && (
                   <label className="flex items-center justify-between gap-3 text-sm text-neutral-700 dark:text-neutral-200">
                     {t("shareCards.creator.month")}

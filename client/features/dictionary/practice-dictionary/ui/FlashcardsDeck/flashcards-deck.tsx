@@ -3,11 +3,12 @@
 import { useTranslation } from "@/shared/i18n";
 
 import { FC, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { LuUndo2 } from "react-icons/lu";
 import { Button } from "@/shared/radix-ui";
 import { cn } from "@/shared/lib";
 import { useLatest } from "@/shared/hooks";
-import { IFlashcardSessionResponse } from "@/entities/flashcard";
+import { AnswerLanguageEnum, FlashcardExerciseEnum, IFlashcardSessionResponse } from "@/entities/flashcard";
 import { IDictionaryEntryResponse } from "@/entities/dictionary";
 import {
   FlashcardAnswerEnum,
@@ -20,6 +21,8 @@ import { SwipeableCard } from "../SwipeableCard/swipeable-card";
 import { FlashcardsSummary } from "../FlashcardsSummary/flashcards-summary";
 import { WordQuiz } from "../WordQuiz/word-quiz";
 import { LetterChallenge } from "../LetterChallenge/letter-challenge";
+import { TypingCard } from "../TypingCard/typing-card";
+import { AiExerciseCard } from "../AiExerciseCard/ai-exercise-card";
 import { canMakeLetterPuzzle } from "../../lib/letter-puzzle";
 import { FlashcardsProgress } from "./flashcards-progress";
 import { AnswerButtons } from "./answer-buttons";
@@ -29,6 +32,8 @@ import { Spinner } from "@/shared/ui";
 
 interface FlashcardsDeckProps {
   session: IFlashcardSessionResponse;
+  // The words' language, for the letters of "type the word"
+  language?: string | null;
   isRepeatPending: boolean;
   onRepeat: (entryIds: string[]) => void;
   onRestart: () => void;
@@ -55,6 +60,7 @@ const KEY_ANSWERS: Record<string, FlashcardAnswerEnum> = {
 
 export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
   session,
+  language,
   isRepeatPending,
   onRepeat,
   onRestart,
@@ -83,9 +89,25 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
   // Set when each card shows up, see the effect on index below
   const shownAt = useRef(0);
 
-  const { saveReview, removeReview, finish } = useFlashcardReviewSync(session);
+  const { saveReview, checkTyping, checkAi, takeBack, removeReview, finish } = useFlashcardReviewSync(session);
+  // AI units ran out mid-session: the words left for AI are typed instead
+  const [aiOff, setAiOff] = useState(false);
 
   const current = queue[index];
+  const exerciseOf = (entryId: string) => {
+    const planned = session.exercises?.[entryId] ?? FlashcardExerciseEnum.Card;
+    const isAi = planned === FlashcardExerciseEnum.Sentence || planned === FlashcardExerciseEnum.Definition;
+    return isAi && aiOff ? FlashcardExerciseEnum.Typing : planned;
+  };
+  const exercise = current ? exerciseOf(current.id) : FlashcardExerciseEnum.Card;
+  // This card is typed, not swiped
+  const typing = exercise === FlashcardExerciseEnum.Typing;
+  // Written and checked by AI
+  const aiExercise = exercise === FlashcardExerciseEnum.Sentence || exercise === FlashcardExerciseEnum.Definition;
+  // Cards with an input of their own: no swiping, no flip keys
+  const ownInput = typing || aiExercise;
+  // A typed card is answered before it is left: undo waits until the next one shows
+  const currentAnswered = !!current && !!answers[current.id];
   const isFinished = index >= queue.length;
   const remaining = queue.length - index;
 
@@ -129,6 +151,11 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
     setIndex((prev) => prev + 1);
   };
 
+  const handleTyped = (answer: FlashcardAnswerEnum, reviewId: string) => {
+    if (!current) return;
+    setAnswers((prev) => ({ ...prev, [current.id]: { answer, reviewId } }));
+  };
+
   const handleSpellDone = () => {
     setSpellEntry(null);
     setIndex((prev) => prev + 1);
@@ -170,8 +197,8 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
   }, [isFinished, finishRef, onFinishedRef, onCompleteRef, countsRef]);
 
   useEffect(() => {
-    // The quiz and the letters have keys of their own
-    if (!current || quizEntry || spellEntry) return;
+    // The quiz, the letters and typing have keys of their own
+    if (!current || quizEntry || spellEntry || ownInput) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -196,7 +223,7 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [current, quizEntry, spellEntry]);
+  }, [current, quizEntry, spellEntry, ownInput]);
 
   if (isFinished && onFinished) {
     return (
@@ -232,13 +259,26 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
         counts={counts}
       />
 
-      <DirectionSwitch value={direction} onChange={setDirection} />
+      {/* Said once, never in the way: the session simply goes on without AI */}
+      {aiOff && (
+        <p role="status" className="w-full max-w-[460px] rounded-xl bg-violet-50 px-3 py-2 text-sm text-violet-900 dark:bg-violet-950/40 dark:text-violet-200">
+          {t("flashcards.ai.outOfUnits")}{" "}
+          <Link href="/limits" className="font-medium underline underline-offset-2">
+            {t("flashcards.ai.plusLink")}
+          </Link>
+        </p>
+      )}
+
+      {/* A typed word always shows its translation; the switch is for cards */}
+      {Object.values(session.exercises ?? {}).some((x) => x === FlashcardExerciseEnum.Card) && (
+        <DirectionSwitch value={direction} onChange={setDirection} />
+      )}
 
       {/* A swiped card needs a fixed stage; a quiz or a long word to spell grows it instead of scrolling */}
       <div
         className={cn(
           "relative w-full max-w-[460px]",
-          quizEntry || spellEntry ? "min-h-[340px] md:min-h-[380px]" : "h-[340px] md:h-[380px]",
+          quizEntry || spellEntry || ownInput ? "min-h-[340px] md:min-h-[380px]" : "h-[340px] md:h-[380px]",
         )}
       >
         {remaining > 2 && (
@@ -251,6 +291,30 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
           <WordQuiz key={quizEntry.id} entry={quizEntry} reversed={practiceReversed} onDone={handleQuizDone} />
         ) : spellEntry ? (
           <LetterChallenge key={spellEntry.id} entry={spellEntry} reversed={practiceReversed} onDone={handleSpellDone} />
+        ) : aiExercise ? (
+          <AiExerciseCard
+            key={current.id}
+            entry={current}
+            exercise={exercise}
+            language={language}
+            definitionLanguage={session.definitionLanguage ?? AnswerLanguageEnum.Native}
+            onCheck={checkAi}
+            onAnswered={handleTyped}
+            onOutOfUnits={() => setAiOff(true)}
+            onNext={() => setIndex((prev) => prev + 1)}
+          />
+        ) : typing ? (
+          <TypingCard
+            key={current.id}
+            entry={current}
+            language={language}
+            onCheck={(reviewId, answer, durationMs) =>
+              checkTyping({ reviewId, entryId: current.id, answer, durationMs })
+            }
+            onTakeBack={(reviewId) => takeBack(current.id, reviewId)}
+            onAnswered={handleTyped}
+            onNext={() => setIndex((prev) => prev + 1)}
+          />
         ) : (
           <SwipeableCard
             key={current.id}
@@ -265,17 +329,25 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
       </div>
 
       {/* Only the right choice in the quiz lets the next word come */}
-      {!quizEntry && !spellEntry && <AnswerButtons onAnswer={(answer) => cardRef.current?.swipe(answer)} />}
+      {!quizEntry && !spellEntry && !ownInput && <AnswerButtons onAnswer={(answer) => cardRef.current?.swipe(answer)} />}
 
       <div className="flex w-full max-w-[460px] justify-between items-center gap-3">
         <p className="text-xs text-neutral-400">
-          {quizEntry ? t("flashcards.quiz.keysHint") : spellEntry ? t("flashcards.spell.keysHint") : t("flashcards.keysHint")}
+          {quizEntry
+            ? t("flashcards.quiz.keysHint")
+            : spellEntry
+              ? t("flashcards.spell.keysHint")
+              : aiExercise
+                ? t("flashcards.ai.keysHint")
+                : typing
+                ? t("flashcards.typing.keysHint")
+                : t("flashcards.keysHint")}
         </p>
         {canUndo && (
           <Button
             variant="ghost"
             size="sm"
-            disabled={index === 0 || !!quizEntry || !!spellEntry}
+            disabled={index === 0 || !!quizEntry || !!spellEntry || currentAnswered}
             onClick={(e) => {
               e.currentTarget.blur();
               handleUndo();

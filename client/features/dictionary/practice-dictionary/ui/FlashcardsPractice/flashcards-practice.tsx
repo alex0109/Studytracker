@@ -12,22 +12,27 @@ import {
   IFlashcardSessionResponse,
 } from "@/entities/flashcard";
 import { dictionaryKeys } from "@/entities/dictionary";
+import { useProfile } from "@/entities/profile";
 import { useFlashcardSessionStart } from "../../hooks/useFlashcardSessionStart";
 import { FlashcardsStart } from "../FlashcardsStart/flashcards-start";
 import { FlashcardsDeck } from "../FlashcardsDeck/flashcards-deck";
 
 interface FlashcardsPracticeProps {
   dictionaryId: string;
+  // The dictionary's own language; without one, the profile's
+  language?: string | null;
   // On while cards are being answered, so the page can make room for them; off again once the last one is done
   onPracticingChange?: (practicing: boolean) => void;
 }
 
 export const FlashcardsPractice: FC<FlashcardsPracticeProps> = ({
   dictionaryId,
+  language,
   onPracticingChange,
 }) => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const { profileData } = useProfile();
   const [session, setSession] = useState<IFlashcardSessionResponse>();
   const [completedId, setCompletedId] = useState<string>();
   const practicing = !!session && completedId !== session.id;
@@ -76,9 +81,10 @@ export const FlashcardsPractice: FC<FlashcardsPracticeProps> = ({
       <FlashcardsDeck
         key={session.id}
         session={session}
+        language={language ?? profileData?.studyLanguage}
         isRepeatPending={startSessionIsPending}
         onRepeat={(entryIds) =>
-          onStartHandler({ mode: FlashcardSessionModeEnum.Custom, entryIds })
+          onStartHandler({ mode: FlashcardSessionModeEnum.Custom, entryIds, exercise: session.exercise })
         }
         onRestart={() => setSession(undefined)}
         onComplete={() => setCompletedId(session.id)}

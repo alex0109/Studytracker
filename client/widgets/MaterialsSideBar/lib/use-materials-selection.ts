@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useMaterialAll } from "@/entities/material";
+import { ICreatedMaterial, MaterialFirstScreenEnum, useMaterialAll } from "@/entities/material";
 import { IDictionaryResponse } from "@/entities/dictionary";
 import { MaterialsSidebarSectionEnum } from "./materials-sidebar-enum";
 
@@ -59,6 +59,17 @@ export const useMaterialsSelection = () => {
     setOpenValue(id);
   };
 
+  // Where a material just made starts: its first note or dictionary, or a step on its own page.
+  // The step is said once: going back to the material later opens it as usual
+  const [start, setStart] = useState<{ materialId: string; screen: MaterialFirstScreenEnum }>();
+  const openCreated = ({ materialId: id, firstScreen, noteId: note, dictionaryId: dictionary }: ICreatedMaterial) => {
+    open({ material: id, note: note ?? undefined, dictionary: dictionary ?? undefined });
+    setOpenValue(id);
+    setStart(firstScreen ? { materialId: id, screen: firstScreen } : undefined);
+  };
+  const startScreen = start && start.materialId === materialId ? start.screen : undefined;
+  const clearStart = () => setStart(undefined);
+
   // From the "added to dictionary" toast or the list: the dictionary opens next to its material
   const openDictionary = (dictionary: IDictionaryResponse) => {
     open({ material: dictionary.materialId, dictionary: dictionary.id });
@@ -76,6 +87,9 @@ export const useMaterialsSelection = () => {
     setOpenValue,
     open,
     openMaterial,
+    openCreated,
+    startScreen,
+    clearStart,
     openDictionary,
   };
 };

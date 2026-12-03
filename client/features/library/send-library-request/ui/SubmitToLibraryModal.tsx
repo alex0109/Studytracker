@@ -7,8 +7,9 @@ import { Field, FieldInput, FieldSelect, FieldTextArea, Modal, Spinner } from "@
 import { Button } from "@/shared/radix-ui";
 import { useTranslation } from "@/shared/i18n";
 import { useMaterialAll } from "@/entities/material";
-import { LibraryRequestTypeEnum } from "@/entities/library";
-import { useProfile } from "@/entities/profile";
+import { LIBRARY_LEVELS, LibraryRequestTypeEnum } from "@/entities/library";
+import { EXPLANATION_LANGUAGES, OTHER_LANGUAGE, useProfile } from "@/entities/profile";
+import { ESSAY_EXAMS } from "@/entities/note";
 import { useLibraryRequestCreate } from "../hooks/useLibraryRequests";
 import { isValidNickname, readSavedNickname, saveNickname } from "../lib/nickname";
 
@@ -26,6 +27,10 @@ interface SubmitForm {
   materialId: string;
   nickname: string;
   comment: string;
+  // Suggested labels, "" for none
+  language: string;
+  level: string;
+  examFormat: string;
 }
 
 export const SubmitToLibraryModal: FC<SubmitToLibraryModalProps> = ({
@@ -65,9 +70,13 @@ export const SubmitToLibraryModal: FC<SubmitToLibraryModalProps> = ({
         // The profile keeps it across devices; this browser's copy is for profiles from before
         nickname: defaultNickname ?? profileData?.nickname ?? readSavedNickname(),
         comment: "",
+        // The language learnt is the likeliest guess
+        language: profileData?.studyLanguage ?? "",
+        level: "",
+        examFormat: "",
       });
     }
-  }, [open, materialId, defaultNickname, profileData?.nickname, reset]);
+  }, [open, materialId, defaultNickname, profileData?.nickname, profileData?.studyLanguage, reset]);
 
   const onSubmit = async (values: SubmitForm) => {
     const nickname = values.nickname.trim().replace(/\s+/g, " ");
@@ -79,6 +88,9 @@ export const SubmitToLibraryModal: FC<SubmitToLibraryModalProps> = ({
         libraryItemId,
         authorNickname: nickname,
         comment: values.comment.trim() || undefined,
+        language: values.language || undefined,
+        level: values.level || undefined,
+        examFormat: values.examFormat || undefined,
       });
       saveNickname(nickname);
       setOpen(false);
@@ -148,6 +160,59 @@ export const SubmitToLibraryModal: FC<SubmitToLibraryModalProps> = ({
             })}
           />
         </Field>
+
+        {/* What it is in and for whom: the library owner confirms it */}
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Field label={t("library.labels.language")}>
+            <Controller
+              control={control}
+              name="language"
+              render={({ field }) => (
+                <FieldSelect
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  options={[
+                    { value: "", label: t("library.labels.notSet") },
+                    ...EXPLANATION_LANGUAGES.map(({ code, name }) => ({ value: code, label: name, lang: code })),
+                    { value: OTHER_LANGUAGE, label: t("profile.languageOther") },
+                  ]}
+                />
+              )}
+            />
+          </Field>
+          <Field label={t("library.labels.level")}>
+            <Controller
+              control={control}
+              name="level"
+              render={({ field }) => (
+                <FieldSelect
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  options={[
+                    { value: "", label: t("library.labels.notSet") },
+                    ...LIBRARY_LEVELS.map((level) => ({ value: level, label: level })),
+                  ]}
+                />
+              )}
+            />
+          </Field>
+          <Field label={t("library.labels.exam")}>
+            <Controller
+              control={control}
+              name="examFormat"
+              render={({ field }) => (
+                <FieldSelect
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  options={[
+                    { value: "", label: t("library.labels.noExam") },
+                    ...Object.entries(ESSAY_EXAMS).map(([code, exam]) => ({ value: code, label: exam.short })),
+                  ]}
+                />
+              )}
+            />
+          </Field>
+        </div>
 
         <Field label={t("library.submit.comment")}>
           <FieldTextArea

@@ -1,4 +1,5 @@
 export { createMaterial } from "./createMaterial";
+export { getMaterialTypes } from "./getMaterialTypes";
 export { deleteMaterial } from "./deleteMaterial";
 export { getAllMaterials } from "./getAllMaterials";
 export { getMaterial } from "./getMaterial";

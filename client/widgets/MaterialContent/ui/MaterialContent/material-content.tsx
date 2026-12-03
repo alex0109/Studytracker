@@ -1,13 +1,14 @@
 "use client";
 
 import { useTranslation } from "@/shared/i18n";
-import { FC, ReactNode, useRef, useState } from "react";
+import { FC, ReactNode, useEffect, useRef, useState } from "react";
 import {
   MaterialStatusEnum,
   MaterialTypeEnum,
   materialHistoryTab,
   materialInterface,
   MaterialInterfaceEnum,
+  MaterialFirstScreenEnum,
   useMaterialExact,
   LibraryCopyBadge,
 } from "@/entities/material";
@@ -17,7 +18,7 @@ import { useActiveSectionContext } from "@/shared/context";
 import { SwitchInterface } from "@/shared/ui/SwitchInterface";
 import { RichTextViewer } from "@/shared/ui";
 import { cn } from "@/shared/lib";
-import { LuDownload, LuInfo } from "react-icons/lu";
+import { LuDownload, LuInfo, LuUsers } from "react-icons/lu";
 import { AddFromSelection } from "@/features/dictionary/add-from-selection";
 import { IDictionaryResponse } from "@/entities/dictionary";
 import { MaterialActions } from "../MaterialActions/material-actions";
@@ -34,6 +35,8 @@ export interface IMaterialContentSlots {
   deadline: ReactNode;
   // The History tab; left out while material history is off for the user
   history?: ReactNode;
+  // Study groups of the material, under its properties
+  groups?: ReactNode;
 }
 
 interface MaterialContentType {
@@ -50,8 +53,12 @@ interface MaterialContentType {
   isLocked?: boolean;
   // Its library material was removed, so no more updates come
   sourceRemoved?: boolean;
+  // A copy following a study group owner's material instead of the library
+  isFromGroup?: boolean;
   // Opens a dictionary of this material, e.g. after a word was added from the text
   onOpenDictionary?: (dictionary: IDictionaryResponse) => void;
+  // Right after the material was made: its text with the cursor in it, or its questions
+  startScreen?: MaterialFirstScreenEnum;
   slots: IMaterialContentSlots;
 }
 
@@ -65,13 +72,23 @@ export const MaterialContent: FC<MaterialContentType> = ({
   isImported,
   isFromLibrary,
   importedAt,
+  isFromGroup,
   isLocked,
   sourceRemoved,
   onOpenDictionary,
+  startScreen,
   slots,
 }) => {
   const { t, i18n } = useTranslation();
-  const { activeSection } = useActiveSectionContext();
+  const { activeSection, setActiveSection } = useActiveSectionContext();
+  // Taken once: the text is loaded after this, and the editor focuses when it shows
+  const [startWith] = useState(startScreen);
+
+  useEffect(() => {
+    if (startWith === MaterialFirstScreenEnum.Questions || startWith === MaterialFirstScreenEnum.CreateQuestion)
+      setActiveSection(MaterialInterfaceEnum.Questions);
+    else if (startWith === MaterialFirstScreenEnum.Text) setActiveSection(MaterialInterfaceEnum.Material);
+  }, [startWith, setActiveSection]);
   const textRef = useRef<HTMLDivElement>(null);
   const [podcastOpen, setPodcastOpen] = useState(false);
   // The list has no content: the text is loaded for the opened material only
@@ -89,7 +106,14 @@ export const MaterialContent: FC<MaterialContentType> = ({
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500 dark:text-neutral-400">
               <span>{t("materials.createdOn", { date: dateOf(createdAt) })}</span>
-              {isFromLibrary ? (
+              {isFromGroup ? (
+                <span
+                  title={isLocked ? t("groups.copy.lockedHint") : undefined}
+                  className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                >
+                  <LuUsers aria-hidden /> {t(isLocked ? "groups.copy.badge" : "groups.copy.basedOn")}
+                </span>
+              ) : isFromLibrary ? (
                 <span title={isLocked ? t("library.copy.lockedHint") : undefined}>
                   <LibraryCopyBadge isLocked={isLocked} />
                   {importedAt && <span className="ml-1">{dateOf(importedAt)}</span>}
@@ -121,7 +145,7 @@ export const MaterialContent: FC<MaterialContentType> = ({
 
         {isLocked && sourceRemoved && (
           <p className="flex items-start gap-2 rounded-2xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
-            <LuInfo aria-hidden className="mt-0.5 size-4 shrink-0" /> {t("library.copy.sourceRemoved")}
+            <LuInfo aria-hidden className="mt-0.5 size-4 shrink-0" /> {t(isFromGroup ? "groups.copy.sourceRemoved" : "library.copy.sourceRemoved")}
           </p>
         )}
         <MaterialProperties
@@ -133,6 +157,7 @@ export const MaterialContent: FC<MaterialContentType> = ({
           deadline={slots.deadline}
         />
         {slots.deadlinePlan}
+        {slots.groups}
         {/* Stays open while switching tabs, so listening goes on next to the questions */}
         {podcastOpen && <MaterialPodcast materialId={id} title={title} />}
         {/* Above the tabs too: a question's moment plays the video without leaving the questions */}
@@ -167,7 +192,11 @@ export const MaterialContent: FC<MaterialContentType> = ({
               {isLocked ? (
                 exactMaterialData.content && <RichTextViewer content={exactMaterialData.content} />
               ) : (
-                <MaterialTextContent id={id} content={exactMaterialData.content} />
+                <MaterialTextContent
+                  id={id}
+                  content={exactMaterialData.content}
+                  autoFocus={startWith === MaterialFirstScreenEnum.Text}
+                />
               )}
               <AddFromSelection materialId={id} containerRef={textRef} onOpenDictionary={onOpenDictionary} />
             </div>

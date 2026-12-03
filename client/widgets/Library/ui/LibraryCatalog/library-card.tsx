@@ -4,6 +4,8 @@ import { LuBookA, LuCheck, LuCircleHelp, LuDownload, LuNotebookPen } from "react
 import { ILibraryItemSummary } from "@/entities/library";
 import { StartLearningButton } from "@/features/library/start-learning";
 import { useTranslation } from "@/shared/i18n";
+import { ESSAY_EXAMS, EssayExam } from "@/entities/note";
+import { libraryLanguageName } from "../../lib/library-language";
 
 // The whole card opens the material; "Start learning" sits above that link, so a button is never inside one
 export const LibraryCard: FC<{ item: ILibraryItemSummary }> = ({ item }) => {
@@ -33,6 +35,27 @@ export const LibraryCard: FC<{ item: ILibraryItemSummary }> = ({ item }) => {
         </Link>
       </h3>
       <p className="text-sm text-neutral-500">{t("library.by", { name: item.authorNickname })}</p>
+
+      {/* What it is in and for whom, at a glance */}
+      {(item.language || item.level || item.examFormat) && (
+        <div className="flex flex-wrap gap-1.5 text-xs">
+          {item.language && (
+            <span className="rounded-full bg-sky-50 px-2 py-0.5 font-medium text-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
+              {libraryLanguageName(item.language, t("profile.languageOther")) ?? item.language}
+            </span>
+          )}
+          {item.level && (
+            <span className="rounded-full bg-amber-50 px-2 py-0.5 font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+              {item.level}
+            </span>
+          )}
+          {item.examFormat && (
+            <span className="rounded-full bg-violet-50 px-2 py-0.5 font-medium text-violet-800 dark:bg-violet-950/60 dark:text-violet-300">
+              {ESSAY_EXAMS[item.examFormat as EssayExam]?.short ?? item.examFormat}
+            </span>
+          )}
+        </div>
+      )}
 
       <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm text-neutral-600 dark:text-neutral-400">
         {item.notesCount > 0 && (

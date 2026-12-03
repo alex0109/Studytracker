@@ -83,6 +83,8 @@ interface ContentEditorType {
     content: RichTextDocument,
     noteId?: string,
   ) => void;
+  // The cursor waits at the end of the text, e.g. right after a material was made
+  autoFocus?: boolean;
 }
 
 const ContentEditor: FC<ContentEditorType> = ({
@@ -90,6 +92,7 @@ const ContentEditor: FC<ContentEditorType> = ({
   initialContent,
   noteId,
   updateContentHandler,
+  autoFocus = false,
 }) => {
   const { t } = useTranslation();
   const [spokenInterim, setSpokenInterim] = useState("");
@@ -157,6 +160,7 @@ const ContentEditor: FC<ContentEditorType> = ({
       save(editor);
     },
     immediatelyRender: false,
+    autofocus: autoFocus ? "end" : false,
     editorProps: {
       attributes: {
         // Page translators must not write into the text: the editor took their words for edits,

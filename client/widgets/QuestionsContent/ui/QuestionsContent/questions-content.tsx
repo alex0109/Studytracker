@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, useMemo, useState } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LuSearch } from "react-icons/lu";
 import { useQuestionAll } from "@/entities/question";
@@ -19,14 +19,21 @@ interface QuestionsType {
   materialId: string;
   noteId?: string;
   assessmentId: string;
+  // A practice material just made: the first question is written at once
+  startCreating?: boolean;
+  onStarted?: () => void;
 }
 
 // From this many questions on, a search helps to find one to edit
 const SEARCH_FROM = 7;
 
-export const QuestionsContent: FC<QuestionsType> = ({ materialId, noteId, assessmentId }) => {
+export const QuestionsContent: FC<QuestionsType> = ({ materialId, noteId, assessmentId, startCreating = false, onStarted }) => {
   const { t } = useTranslation();
-  const [createOpen, setCreateOpen] = useState(false);
+  const [createOpen, setCreateOpen] = useState(startCreating);
+  // Said once: coming back to the tab doesn't open it again
+  useEffect(() => {
+    if (startCreating) onStarted?.();
+  }, [startCreating, onStarted]);
   const [generateOpen, setGenerateOpen] = useState(false);
   const [startOpen, setStartOpen] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);

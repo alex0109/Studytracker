@@ -1,7 +1,10 @@
 "use client";
 
 import { FC, Suspense } from "react";
-import { LuDatabase, LuGraduationCap, LuKeyRound, LuShare2, LuTriangleAlert, LuUserRound } from "react-icons/lu";
+import Link from "next/link";
+import { LuDatabase, LuGraduationCap, LuKeyRound, LuShare2, LuSparkles, LuTriangleAlert, LuUserRound } from "react-icons/lu";
+import { Button } from "@/shared/radix-ui";
+import { useOnboarding } from "@/entities/onboarding";
 import { useTranslation } from "@/shared/i18n";
 import { LearningForm, ProfileForm } from "@/features/profile";
 import { ExportAccountButton } from "@/features/account/export-account";
@@ -16,6 +19,7 @@ export const AccountSettings: FC = () => {
   const { t } = useTranslation();
   const { user } = useSession();
   const features = useFeatures();
+  const { onboardingData } = useOnboarding();
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
@@ -46,6 +50,21 @@ export const AccountSettings: FC = () => {
       >
         <LearningForm />
       </AccountSection>
+
+      {/* The questions again; the materials made the first time stay as they are */}
+      {onboardingData?.enabled && (
+        <AccountSection
+          id="setup"
+          title={t("onboarding.settings.title")}
+          subtitle={t("onboarding.settings.subtitle")}
+          icon={<LuSparkles />}
+          className="md:col-span-2"
+        >
+          <Button asChild variant="outline" className="self-start">
+            <Link href="/onboarding">{t("onboarding.settings.start")}</Link>
+          </Button>
+        </AccountSection>
+      )}
 
       {features.shareCards && (
         <AccountSection

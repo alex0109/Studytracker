@@ -16,11 +16,11 @@ export const LIBRARY_PAGE_SIZE = 24;
 
 export const getLibraryPage = async (
   token: string | undefined,
-  { search, type, page }: ILibraryPageParams,
+  { search, type, language, page }: ILibraryPageParams,
 ): Promise<ILibraryPage> => {
   const res = await axios.get(`${process.env.NEXT_PUBLIC_API_HTTP}/library`, {
     ...auth(token),
-    params: { search: search || undefined, type, page, pageSize: LIBRARY_PAGE_SIZE },
+    params: { search: search || undefined, type, language: language || undefined, page, pageSize: LIBRARY_PAGE_SIZE },
   });
 
   return res.data;

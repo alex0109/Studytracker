@@ -20,6 +20,9 @@ interface DictionaryWordsProps {
   entries: IDictionaryEntryResponse[];
   // A locked library copy: its library words can't be edited or moved, the learner's own can
   isLocked?: boolean;
+  // A course just made: its first word is added at once
+  startAdding?: boolean;
+  onStarted?: () => void;
 }
 
 export const DictionaryWords: FC<DictionaryWordsProps> = ({
@@ -27,9 +30,15 @@ export const DictionaryWords: FC<DictionaryWordsProps> = ({
   materialId,
   entries,
   isLocked = false,
+  startAdding = false,
+  onStarted,
 }) => {
   const { t } = useTranslation();
-  const [addOpen, setAddOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(startAdding);
+  // Said once: the words come back after practice without opening it again
+  useEffect(() => {
+    if (startAdding) onStarted?.();
+  }, [startAdding, onStarted]);
   const [generateOpen, setGenerateOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [editingEntry, setEditingEntry] = useState<

@@ -14,6 +14,7 @@ import {
 import {
   browserTimeZone,
   EXPLANATION_LANGUAGES,
+  OTHER_LANGUAGE,
   IProfileUpdate,
   QUESTION_LANGUAGE,
   useProfile,
@@ -30,7 +31,7 @@ export const ProfileForm: FC = () => {
   const { profileData } = useProfile();
   const { updateProfile, updateProfileIsPending, updateProfileIsError } = useProfileUpdate();
   const [savingField, setSavingField] = useState<FieldName | null>(null);
-  const [draft, setDraft] = useState({ nativeLanguage: "", studyLanguage: "", nickname: "" });
+  const [draft, setDraft] = useState({ nickname: "" });
 
   const timeZones = useMemo(() => {
     try {
@@ -45,11 +46,7 @@ export const ProfileForm: FC = () => {
   const [syncedProfile, setSyncedProfile] = useState<typeof profileData>();
   if (profileData && profileData !== syncedProfile) {
     setSyncedProfile(profileData);
-    setDraft({
-      nativeLanguage: profileData.nativeLanguage ?? "",
-      studyLanguage: profileData.studyLanguage ?? "",
-      nickname: profileData.nickname ?? "",
-    });
+    setDraft({ nickname: profileData.nickname ?? "" });
   }
 
   if (!profileData) {
@@ -74,10 +71,16 @@ export const ProfileForm: FC = () => {
     />
   );
 
-  const saveText = (field: "nativeLanguage" | "studyLanguage" | "nickname") => {
+  const saveText = (field: "nickname") => {
     const value = draft[field].trim().replace(/\s+/g, " ");
     if (value !== (profileData[field] ?? "")) save(field, { [field]: value });
   };
+
+  const languageOptions = [
+    { value: "", label: t("profile.languageNotSet") },
+    ...EXPLANATION_LANGUAGES.map(({ code, name }) => ({ value: code, label: name, lang: code })),
+    { value: OTHER_LANGUAGE, label: t("profile.languageOther") },
+  ];
 
   const interfaceName = isLanguage(profileData.interfaceLanguage)
     ? LANGUAGE_LABELS[profileData.interfaceLanguage].name
@@ -145,24 +148,25 @@ export const ProfileForm: FC = () => {
       </Field>
 
       <Field label={t("profile.nativeLanguage")} status={status("nativeLanguage")}>
-        <input
-          className={control}
-          value={draft.nativeLanguage}
-          maxLength={40}
-          placeholder={t("profile.nativeLanguagePlaceholder")}
-          onChange={(event) => setDraft((prev) => ({ ...prev, nativeLanguage: event.target.value }))}
-          onBlur={() => saveText("nativeLanguage")}
+        <FieldSelect
+          aria-label={t("profile.nativeLanguage")}
+          value={profileData.nativeLanguage ?? ""}
+          onValueChange={(next) => save("nativeLanguage", { nativeLanguage: next })}
+          options={languageOptions}
         />
       </Field>
 
-      <Field label={t("profile.studyLanguage")} status={status("studyLanguage")}>
-        <input
-          className={control}
-          value={draft.studyLanguage}
-          maxLength={40}
-          placeholder={t("profile.studyLanguagePlaceholder")}
-          onChange={(event) => setDraft((prev) => ({ ...prev, studyLanguage: event.target.value }))}
-          onBlur={() => saveText("studyLanguage")}
+      {/* Asked for when missing: word exercises use it for special letters and the language's own rules */}
+      <Field
+        label={t("profile.studyLanguage")}
+        status={status("studyLanguage")}
+        hint={profileData.studyLanguage ? undefined : t("profile.studyLanguageMissing")}
+      >
+        <FieldSelect
+          aria-label={t("profile.studyLanguage")}
+          value={profileData.studyLanguage ?? ""}
+          onValueChange={(next) => save("studyLanguage", { studyLanguage: next })}
+          options={languageOptions}
         />
       </Field>
 

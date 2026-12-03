@@ -3,7 +3,7 @@
 import { FC, useEffect, useRef, useState } from "react";
 import { LuCaptions, LuRefreshCw, LuSparkles, LuTriangleAlert } from "react-icons/lu";
 import { Button, Skeleton } from "@/shared/radix-ui";
-import { ConfirmModal, Spinner } from "@/shared/ui";
+import { ConfirmModal, Spinner, InfoTooltip } from "@/shared/ui";
 import { cn, formatPlayTime } from "@/shared/lib";
 import { useTranslation } from "@/shared/i18n";
 import { AiFeatureEnum, AiUsageHint, getFeatureUsage, useAiUsage } from "@/entities/ai";
@@ -158,10 +158,11 @@ export const VideoSubtitles: FC<VideoSubtitlesProps> = ({ materialId, time, onSe
         </ol>
       </div>
 
-      <p className="border-t border-neutral-200 px-3 py-2 text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
-        {t("video.selectHint")}
-        {videoData.isClipped && ` ${t("video.clipped")}`}
-      </p>
+      {/* How to add a word is a tip; that the subtitles stop at 30 minutes is a fact everyone must see */}
+      <div className="flex items-center justify-between gap-2 border-t border-neutral-200 px-3 py-1 text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+        <span>{videoData.isClipped ? t("video.clipped") : ""}</span>
+        <InfoTooltip label={t("video.selectHintLabel")} text={t("video.selectHint")} />
+      </div>
 
       <AddFromSelection materialId={materialId} containerRef={textRef} onOpenDictionary={onOpenDictionary} />
       <GenerateQuestionsModal materialId={materialId} fromVideo open={quizOpen} setOpen={setQuizOpen} />

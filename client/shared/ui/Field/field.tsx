@@ -1,6 +1,7 @@
 // SHARED-UI
 import { ComponentProps, FC, ReactNode } from "react";
 import { cn } from "@/shared/lib";
+import { SegmentedControl } from "../SegmentedControl/segmented-control";
 
 // One look for every text field, select and textarea in dialogs and forms
 export const fieldControl =
@@ -80,30 +81,8 @@ export const ChoiceGroup = <T extends string | number | boolean | null>({
   hint,
   className,
 }: ChoiceGroupProps<T>) => (
-  <div role="group" aria-label={label} className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-    <span aria-hidden className={labelText}>
-      {label}
-    </span>
-    <div className="flex gap-1 rounded-xl bg-neutral-100 p-1 dark:bg-neutral-800">
-      {options.map((option) => (
-        <button
-          key={String(option.value)}
-          type="button"
-          aria-pressed={option.value === value}
-          disabled={option.disabled}
-          onClick={() => onChange(option.value)}
-          className={cn(
-            "min-w-0 flex-1 truncate rounded-lg px-2 py-1.5 text-sm font-medium transition max-sm:min-h-11 max-sm:text-base",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-40",
-            option.value === value
-              ? "bg-white text-neutral-900 shadow-sm dark:bg-neutral-600 dark:text-white"
-              : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100",
-          )}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
+  <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
+    <SegmentedControl label={label} options={options} value={value} onChange={onChange} size="sm" />
     {hint && <span className="text-xs text-neutral-500 dark:text-neutral-400">{hint}</span>}
   </div>
 );

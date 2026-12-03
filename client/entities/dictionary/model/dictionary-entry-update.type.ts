@@ -12,5 +12,6 @@ export interface IDictionaryEntryUpdate {
   exampleTranslation?: string;
   note?: string;
   synonyms?: string[];
+  alternatives?: string[];
   isArchived?: boolean;
 }

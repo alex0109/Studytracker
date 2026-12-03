@@ -1,10 +1,9 @@
 "use client";
 
 import { FC } from "react";
-import { motion } from "framer-motion";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import { useTranslation } from "@/shared/i18n";
-import { cn } from "@/shared/lib";
+import { SegmentedControl } from "@/shared/ui";
 import { CalendarView, VIEWS } from "../lib/calendar";
 
 const ARROW =
@@ -43,29 +42,15 @@ export const CalendarHeader: FC<CalendarHeaderProps> = ({ title, view, onViewCha
         </button>
       </div>
 
-      <div role="group" aria-label={t("calendar.viewLabel")} className="flex rounded-xl bg-neutral-100 p-1 dark:bg-neutral-800">
-        {VIEWS.map((item) => (
-          <button
-            key={item}
-            type="button"
-            aria-pressed={view === item}
-            onClick={() => onViewChange(item)}
-            className={cn(
-              "relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
-              view === item ? "text-neutral-900 dark:text-white" : "text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100",
-            )}
-          >
-            {view === item && (
-              <motion.span
-                layoutId="calendar-view"
-                className="absolute inset-0 rounded-lg bg-white shadow-sm dark:bg-neutral-600"
-                transition={{ type: "spring", stiffness: 500, damping: 35 }}
-              />
-            )}
-            <span className="relative">{t(`calendar.view.${item}`)}</span>
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        label={t("calendar.viewLabel")}
+        showLabel={false}
+        value={view}
+        onChange={onViewChange}
+        size="sm"
+        fit
+        options={VIEWS.map((item) => ({ value: item, label: t(`calendar.view.${item}`) }))}
+      />
     </header>
   );
 };

@@ -17,7 +17,9 @@
       "today": "I dag",
       "account": "Konto",
       "calendar": "Kalender",
-      "essays": "Essays"
+      "essays": "Essays",
+      "join": "Gruppeinvitasjon",
+      "group": "Gruppe"
     }
   },
   "nav": {
@@ -36,7 +38,9 @@
     "account": "Konto",
     "calendar": "Kalender",
     "landing": "Studytracker: forsiden",
-    "guide": "Veiledning"
+    "guide": "Veiledning",
+    "settings": "Innstillinger",
+    "plan": "Plan"
   },
   "preferences": {
     "language": "Språk",
@@ -68,7 +72,8 @@
     "saved": "Lagret",
     "required": "Påkrevd",
     "add": "Legg til",
-    "customNumber": "Egen"
+    "customNumber": "Egen",
+    "done": "Ferdig"
   },
   "landing": {
     "hero": {
@@ -661,7 +666,8 @@
       "toPractice": "Ord å øve på",
       "repeat_one": "Repeter {{count}} ord",
       "repeat_other": "Repeter {{count}} ord",
-      "back": "Tilbake til start"
+      "back": "Tilbake til start",
+      "savedLabel": "Hva som skjer med svarene"
     },
     "state": {
       "New": "ny",
@@ -711,7 +717,88 @@
       "translation": "Oversettelse",
       "mixed": "Blandet"
     },
-    "backToWords": "Tilbake til ordene"
+    "backToWords": "Tilbake til ordene",
+    "exercise": {
+      "label": "Øvelse",
+      "Cards": "Kort",
+      "Typing": "Skriv ordet",
+      "Mixed": "Blandet",
+      "CardsHint": "Bla gjennom kortene og avgjør selv om du kan ordet",
+      "TypingHint": "Du ser oversettelsen og skriver ordet. Appen sjekker, og en liten feil teller som «nesten»",
+      "MixedHint": "Nye ord som kort, kjente skriver du, og de du kan godt som setning eller definisjon sjekket av AI",
+      "Ai": "Med AI",
+      "AiHint": "Skriv en setning med ordet eller forklar det med egne ord; AI sjekker og markerer feilene. Bruker «Ord med AI»"
+    },
+    "typing": {
+      "badge": "Skriv ordet",
+      "prompt": "Skriv ordet",
+      "promptWithArticle": "Skriv ordet med artikkel",
+      "inputLabel": "Ditt svar",
+      "placeholder": "Skriv ordet…",
+      "letters": "Spesielle bokstaver",
+      "capitals": "Store bokstaver",
+      "check": "Sjekk",
+      "next": "Neste",
+      "yours": "Ditt svar:",
+      "iWasRight": "Svaret mitt er også riktig",
+      "takenBack": "Godtatt",
+      "takenBackNote": "Ordet går inn i planen din som kjent. Det teller ikke for gruppepoeng",
+      "keysHint": "Enter for å sjekke, Enter igjen for neste",
+      "verdict": {
+        "Correct": "Riktig!",
+        "Almost": "Nesten!",
+        "Wrong": "Ikke helt"
+      },
+      "reason": {
+        "Exact": "",
+        "Equivalent": "Det går også",
+        "Casing": "Pass på store og små bokstaver",
+        "Diacritics": "Pass på de merkede bokstavene",
+        "WrongArticle": "Ordet er riktig, men artikkelen er en annen",
+        "MissingArticle": "Ordet er riktig, men artikkelen mangler",
+        "Typo": "En liten feil i de merkede bokstavene",
+        "Different": "Riktig svar:",
+        "Empty": "Ingen svar. Riktig svar:"
+      },
+      "hint": {
+        "nouns_capitalized": "På tysk skrives alle substantiver med stor forbokstav"
+      }
+    },
+    "ai": {
+      "sentenceBadge": "Setning med ordet",
+      "definitionBadge": "Forklar ordet",
+      "sentencePrompt": "Skriv en setning med dette ordet",
+      "definitionPrompt": "Forklar med egne ord hva dette betyr",
+      "sentenceLabel": "Setningen din",
+      "definitionLabel": "Forklaringen din",
+      "sentencePlaceholder": "Alle former av ordet går",
+      "definitionPlaceholder": "Hva det er, når og hvorfor man sier det",
+      "answerLanguage": "Språket du forklarer på",
+      "native": "Morsmålet",
+      "nativeLanguage": "på morsmålet ditt",
+      "wordLanguage": "Ordets språk",
+      "writeIn": "Skriv det på {{language}}, så sjekker vi igjen.",
+      "checking": "Sjekker…",
+      "tryAgain": "Sjekken mislyktes og kostet ingenting. Prøv igjen",
+      "verdict": {
+        "Correct": "Riktig!",
+        "Partly": "Nesten!",
+        "Incorrect": "Ikke helt",
+        "WrongLanguage": "Et annet språk"
+      },
+      "tapMark": "Trykk på det understrekede for å se rettelsen",
+      "makeCard": "Lag et kort",
+      "cardDone": "Kort laget",
+      "cardMade": "Kortet er lagt til spørsmålene i materialet",
+      "cardExists": "Det kortet finnes allerede",
+      "cardError": "Kunne ikke lage kortet",
+      "missing": "Hva som mangler:",
+      "modelDefinition": "Slik kan det forklares",
+      "example": "Et eksempel til:",
+      "keysHint": "Enter for å sjekke, Shift+Enter for ny linje",
+      "outOfUnits": "«Ord med AI» er brukt opp denne måneden, så videre skriver du ordene.",
+      "plusLink": "Mer med Plus"
+    }
   },
   "feedback": {
     "title": "Si hva du synes",
@@ -938,6 +1025,38 @@
           "placeholder": "f.eks. Det viktigste fra forelesningen"
         }
       }
+    },
+    "typeInfo": {
+      "article": "En tekst du leser og jobber med.",
+      "video": "En video fra en lenke, med spilleren ved siden av spørsmålene.",
+      "practice": "Spørsmål å øve med.",
+      "test": "Test deg selv på tid.",
+      "lecture": "En forelesning eller time du tar notater fra.",
+      "book": "En bok du leser kapittel for kapittel.",
+      "course": "Et kurs du samler ord og spørsmål fra.",
+      "podcast": "En podkast eller lyd, med notatene dine.",
+      "document": "Et dokument eller en PDF du jobber med.",
+      "topic": "Et tema eller eksamensspørsmål fra flere kilder."
+    },
+    "typeDetails": {
+      "article": "Teksten åpnes: lim inn artikkelen eller skriv med egne ord. Ord fra teksten kan legges rett i en ordbok.",
+      "video": "Lim inn en videolenke: spilleren og undertekstene står ved siden av spørsmålene.",
+      "practice": "Det første spørsmålet åpnes med en gang. Svar på dem, så minner appen deg på å repetere i tide.",
+      "test": "Testen går på tid. Legg til spørsmål og ta den så ofte du trenger.",
+      "lecture": "Et notat i tre deler holder hovedpunktene samlet, og spørsmålene repeterer du senere.",
+      "book": "Hvert kapittel er et eget notat. Det neste legger du til med én knapp.",
+      "course": "En ordbok for kursets ord åpnes med en gang, så du kan legge inn det første ordet. Lær dem så med kort eller ved å skrive.",
+      "podcast": "Skriv det du hørte i teksten og lag spørsmål til det.",
+      "document": "Lim inn teksten eller oppsummer hovedpunktene, og lag så spørsmål til den.",
+      "topic": "En svarplan hjelper deg å legge opp temaet: innledning, hovedpunkter, avslutning."
+    },
+    "template": {
+      "Test": "Tiden er 30 minutter.",
+      "LectureNotes": "Du starter med notater: hovedpunkter, begreper, spørsmål.",
+      "BookChapter": "Du starter med notatet «Kapittel 1».",
+      "CourseDictionary": "Du starter med ordboken «Ord».",
+      "TopicPlan": "Du starter med en svarplan.",
+      "None": ""
     }
   },
   "limits": {
@@ -1013,7 +1132,8 @@
     "tagDeleteError": "Kunne ikke slette faget",
     "attemptNotStarted": "Forsøket startet ikke, prøv igjen",
     "essayChecked": "Essayet er sjekket",
-    "essayCheckError": "Kunne ikke sjekke essayet"
+    "essayCheckError": "Kunne ikke sjekke essayet",
+    "answerNotChecked": "Kunne ikke sjekke svaret. Prøv igjen"
   },
   "ai": {
     "errors": {
@@ -1037,11 +1157,12 @@
       "MistakeExplanation": "Forklaring av feil",
       "WordLookup": "Ord fra teksten",
       "EssayReview": "Essaysjekker",
-      "WordExplanation": "Ordforklaringer",
+      "WordExplanation": "Ord med AI",
       "PodcastGeneration": "Podkaster",
       "VideoTranscript": "Videoundertekster",
       "EssayTopicGeneration": "Essaytemaer",
-      "EssayReadAloud": "Opplesning av essay"
+      "EssayReadAloud": "Opplesning av essay",
+      "WordCheck": "Sjekk av setninger og definisjoner"
     },
     "units": {
       "QuestionGeneration": "",
@@ -1055,7 +1176,8 @@
       "PodcastGeneration": "",
       "VideoTranscript": "min",
       "EssayTopicGeneration": "",
-      "EssayReadAloud": ""
+      "EssayReadAloud": "",
+      "WordCheck": "sjekker"
     },
     "cost": {
       "quota": "{{left}} av {{limit}}{{unit}} igjen til {{date}}",
@@ -1371,7 +1493,9 @@
       },
       "warning": "«{{title}}» slettes for godt, sammen med spørsmålene og fremgangen deres.",
       "warningUntitled": "Dette slettes for godt, sammen med spørsmålene og fremgangen deres."
-    }
+    },
+    "addChapter": "Legg til kapittel",
+    "chapterTitle": "Kapittel {{number}}"
   },
   "essays": {
     "new": "Nytt essay",
@@ -1768,7 +1892,9 @@
       "articleHint": "Valgfritt. Vises foran ordet",
       "articlePlaceholder": "der, la, en…",
       "autoTranslated": "Automatisk oversatt: trykk for å endre eller slette",
-      "autoTranslatePlus": "Automatisk ordoversettelse er en del av Plus"
+      "autoTranslatePlus": "Automatisk ordoversettelse er en del av Plus",
+      "alternatives": "Andre riktige svar",
+      "alternativesHint": "Skill med komma. De godtas når du skriver ordet"
     },
     "partOfSpeech": {
       "Noun": "substantiv",
@@ -1821,7 +1947,14 @@
       "disclaimer": "Eksemplene og formene er laget av KI og lagres ikke.",
       "forms": "Ordformer"
     },
-    "term": "Ord"
+    "term": "Ord",
+    "language": {
+      "label": "Ordenes språk",
+      "asProfile": "Som i profilen: {{language}}",
+      "notSet": "Språk ikke valgt",
+      "hint": "Språket bestemmer spesialtegnene under svarfeltet og reglene for retting, som store bokstaver i tyske substantiv.",
+      "missing": "Velg språket her eller i profilen for å få spesialtegn og regler"
+    }
   },
   "attempts": {
     "title": "Forsøk {{id}}",
@@ -1962,18 +2095,25 @@
       "delete": "Slett varselet",
       "clearAll": "Fjern alle",
       "clearConfirm": "Fjerne alle?",
-      "deleteError": "Kunne ikke slette, prøv igjen"
+      "deleteError": "Kunne ikke slette, prøv igjen",
+      "groupWaiting": "Gruppen «{{name}}» ventet på deg",
+      "groupDigest_one": "Nytt fra «{{name}}»",
+      "groupDigest_other": "Nytt fra {{count}} grupper",
+      "weeklyRankingOne": "«{{name}}»: plass {{rank}} av {{members}} forrige uke",
+      "weeklyRanking_one": "Plassene forrige uke i {{count}} gruppe",
+      "weeklyRanking_other": "Plassene forrige uke i {{count}} grupper",
+      "nudge": "{{from}} («{{group}}»): {{phrase}}"
     },
     "settings": {
       "title": "Påminnelser på e-post",
       "text": "Av som standard. Slå på bare det du vil motta — du kan slå det av når som helst.",
       "daily": {
         "title": "Daglig repetisjon",
-        "text": "Kl. 9.00 din tid, når ord venter på repetisjon"
+        "text": "Kl. 9.00 din tid, når ord venter og du ikke har studert ennå"
       },
       "streak": {
         "title": "Rekka i fare",
-        "text": "Kl. 20.00 din tid, bare hvis du ikke har studert den dagen"
+        "text": "Kl. 20.00 din tid, hvis du ikke har studert den dagen eller gruppen venter på deg"
       },
       "weekly": {
         "title": "Ukesammendrag",
@@ -1982,7 +2122,28 @@
       "consent": "E-postene sendes til {{email}}. Ved å slå på en bryter godtar du å motta disse e-postene.",
       "noEmail": "Kontoen din har ingen e-postadresse, så påminnelser vises bare på denne siden.",
       "saved": "Innstillingene for påminnelser er lagret",
-      "error": "Kunne ikke lagre innstillingene for påminnelser"
+      "error": "Kunne ikke lagre innstillingene for påminnelser",
+      "titleChannels": "Påminnelser",
+      "groups": {
+        "title": "Grupper",
+        "text": "Morgen: hva som skjedde i gruppene i går; mandager: plassene forrige uke"
+      },
+      "nudges": {
+        "title": "Dytt",
+        "text": "Korte fraser fra medlemmer i gruppene dine, på nettstedet og i Telegram, høyst én om dagen fra hver"
+      }
+    },
+    "telegram": {
+      "text": "Påminnelser der du faktisk ser dem",
+      "connect": "Koble til",
+      "reopen": "Åpne boten",
+      "connected": "Koblet til",
+      "disconnect": "Koble fra",
+      "disconnected": "Telegram er koblet fra",
+      "blocked": "Boten er blokkert i Telegram, så påminnelser kommer ikke frem. Åpne boten og send den hva som helst.",
+      "waiting": "Trykk Start i boten, og kom tilbake hit. Åpnet den seg ikke?",
+      "openBot": "Åpne boten",
+      "error": "Kunne ikke koble til Telegram. Prøv igjen"
     }
   },
   "library": {
@@ -1994,7 +2155,9 @@
     "fromLibrary": "Fra biblioteket",
     "searchPlaceholder": "Søk etter tittel eller forfatter",
     "filters": {
-      "all": "Alle"
+      "all": "Alle",
+      "language": "Språket i materialet",
+      "allLanguages": "Alle språk"
     },
     "by": "av {{name}}",
     "yours": "Ditt",
@@ -2143,6 +2306,13 @@
       "unlockConfirm": "Gjør det til mitt",
       "unlocked": "Materialet er ditt nå",
       "unlockError": "Kunne ikke gjøre materialet til ditt"
+    },
+    "labels": {
+      "language": "Språk",
+      "level": "Nivå",
+      "exam": "Eksamen",
+      "notSet": "Ikke valgt",
+      "noExam": "Ingen eksamen"
     }
   },
   "today": {
@@ -2217,6 +2387,10 @@
       "material": "Materiale",
       "start": "Begynn å skrive",
       "noMaterials": "Et essay lagres i et materiale. Legg til minst ett materiale først."
+    },
+    "statistics": {
+      "title": "Hvordan går det?",
+      "text": "Treffsikkerhet, rekke og temaer som trenger mer øving"
     }
   },
   "account": {
@@ -2272,15 +2446,16 @@
     "explanationAsInterface": "Nettstedets språk ({{language}})",
     "explanationAsQuestion": "Spørsmålets språk",
     "nativeLanguage": "Morsmål",
-    "nativeLanguagePlaceholder": "f.eks. Ukrainian",
     "studyLanguage": "Språket du lærer",
-    "studyLanguagePlaceholder": "f.eks. Norwegian",
     "nickname": "Kallenavn",
     "nicknameHint": "Vises på materialer du publiserer i biblioteket.",
     "dailyGoal": "Dagsmål",
     "dailyGoalHint": "Repetisjoner om dagen; tomt betyr ingen mål.",
     "invalid": "Denne verdien kan ikke lagres, sjekk den",
-    "error": "Kunne ikke lagre profilen"
+    "error": "Kunne ikke lagre profilen",
+    "languageNotSet": "Ikke valgt",
+    "languageOther": "Et annet språk",
+    "studyLanguageMissing": "Velg det: ordøvelser viser da spesialtegn og regler"
   },
   "learning": {
     "title": "Læring",
@@ -2610,7 +2785,7 @@
         "SummaryGeneration": "Et sammendrag av et materiale",
         "EssayReview": "Vurdering og rettelser av teksten din",
         "WordLookup": "Oversett et ord rett fra teksten",
-        "WordExplanation": "Eksempler og forklaring av et ord",
+        "WordExplanation": "Ord med AI: forklaringer, sjekk av setninger og definisjoner",
         "PodcastGeneration": "En lydgjennomgang av et materiale",
         "VideoTranscript": "Minutter YouTube-video: undertekster og quiz",
         "EssayTopicGeneration": "Nye essaytemaer laget av AI",
@@ -3330,7 +3505,8 @@
       "failed": "Videoen kunne ikke behandles. Sjekk at den er offentlig, og prøv igjen.",
       "noSpeech": "Det ble ikke funnet tale i denne videoen, så det finnes ingen undertekster."
     },
-    "stale": "Videolenken er endret. Oppdater undertekstene for den nye videoen."
+    "stale": "Videolenken er endret. Oppdater undertekstene for den nye videoen.",
+    "selectHintLabel": "Slik legger du til et ord fra undertekstene"
   },
   "credits": {
     "upsell": {
@@ -3550,6 +3726,279 @@
       "score": "poeng av 100",
       "drafts_one": "{{count}} utkast · {{date}}",
       "drafts_other": "{{count}} utkast · {{date}}"
+    },
+    "formatLabel": "Kortformat",
+    "templateLabel": "Hva som vises"
+  },
+  "groups": {
+    "title": "Grupper",
+    "together": "Studer sammen",
+    "togetherText": "Lag en gruppe og inviter venner med en lenke",
+    "members_one": "{{count}} medlem",
+    "members_other": "{{count}} medlemmer",
+    "memberFallback": "Medlem",
+    "owner": "eier",
+    "you": "deg",
+    "create": {
+      "button": "Lag en gruppe",
+      "title": "Studer sammen",
+      "text": "Medlemmene får en kopi av dette materialet og ser hverandres rekker og statistikk. Det finnes ingen chat.",
+      "name": "Gruppenavn",
+      "submit": "Lag",
+      "doneTitle": "Gruppen er laget",
+      "doneText": "Send lenken til dem du vil studere med. Det er den eneste veien inn."
+    },
+    "mode": {
+      "label": "Rekke",
+      "Individual": {
+        "title": "Hver sin rekke",
+        "text": "Alle holder sin egen rekke",
+        "short": "egne rekker"
+      },
+      "Collective": {
+        "title": "Felles rekke",
+        "text": "Gruppens rekke fortsetter bare hvis alle studerer den dagen",
+        "short": "felles rekke"
+      },
+      "startsOn": "Fra {{date}}: {{mode}}",
+      "nextDay": "En endring gjelder fra gruppens neste dag, så ingen mister dagen i dag"
+    },
+    "nickname": {
+      "label": "Kallenavnet ditt",
+      "hint": "Gruppemedlemmer ser det i stedet for navn og e-post",
+      "invalid": "2–40 bokstaver, tall, mellomrom eller _ . ' -, ingen lenker"
+    },
+    "invite": {
+      "link": "Invitasjonslenke",
+      "copy": "Kopier",
+      "copied": "Kopiert",
+      "shareText": "La oss studere sammen i Studytracker: {{name}}",
+      "button": "Inviter",
+      "title": "Inviter til gruppen",
+      "text": "Den som åpner lenken, kan bli med i «{{name}}»."
+    },
+    "join": {
+      "invited": "Du er invitert til en gruppe",
+      "errorTitle": "Kunne ikke åpne invitasjonen",
+      "errorText": "Prøv igjen litt senere.",
+      "inactiveTitle": "Denne lenken virker ikke lenger",
+      "inactiveText": "Eieren kan ha laget en ny, eller gruppen er avsluttet. Be om en ny lenke.",
+      "removed": "Eieren har fjernet deg fra gruppen, så lenken virker ikke for deg.",
+      "full": "Gruppen er full.",
+      "submit": "Bli med",
+      "signIn": "Logg inn og bli med",
+      "consent": "Gruppemedlemmene ser kallenavnet, rekken og statistikken din for dette materialet."
+    },
+    "settings": {
+      "title": "Gruppeinnstillinger",
+      "saved": "Lagret",
+      "newLink": "Lag en ny lenke",
+      "newLinkText": "Den gamle slutter å virke med en gang. Medlemmene blir i gruppen.",
+      "newLinkDone": "Den nye lenken er klar",
+      "remove": "Fjern",
+      "removeTitle": "Fjerne {{name}}?",
+      "removeText": "De kan ikke komme tilbake via lenken før du tillater det. Kopien og fremgangen deres beholder de.",
+      "removedTitle": "Fjernet",
+      "restore": "Slipp inn igjen",
+      "restoreText": "De kan da bli med igjen via lenken.",
+      "delete": "Slett gruppen",
+      "deleteTitle": "Slette gruppen?",
+      "deleteText": "Gruppen forsvinner for alle. Medlemmene beholder kopiene og fremgangen, men de oppdateres ikke lenger.",
+      "deleted": "Gruppen er slettet"
+    },
+    "leave": {
+      "button": "Forlat gruppen",
+      "title": "Forlate gruppen?",
+      "done": "Du har forlatt gruppen",
+      "ownerOwn": "Det er ditt materiale, så gruppen avsluttes for alle. Medlemmene beholder kopiene, men de oppdateres ikke lenger.",
+      "ownerLibrary": "Medlemmet som har vært lengst i gruppen, blir eier. Du beholder materialet.",
+      "memberOwn": "Du beholder kopien og fremgangen, men den oppdateres ikke lenger.",
+      "memberLibrary": "Du beholder materialet og fremgangen."
+    },
+    "errors": {
+      "too_many_groups": "For mange grupper: avslutt en av dine først",
+      "not_own_material": "En gruppe kan lages av ditt eget materiale eller et fra biblioteket, ikke av en kopi av andres",
+      "too_big_for_collective": "Felles rekke er for grupper på opptil 10",
+      "generic": "Det gikk ikke. Prøv igjen",
+      "already_nudged": "Du har allerede dyttet dem i dag",
+      "already_studied": "De har allerede studert i dag 🎉",
+      "nudges_off": "De har slått av dytt",
+      "too_many_nudges": "Nok dytt for i dag"
+    },
+    "copy": {
+      "badge": "Fra en gruppe",
+      "basedOn": "Basert på et gruppemateriale",
+      "lockedHint": "Gruppeeierens materiale oppdateres av seg selv. Bare egne notater, spørsmål og ord kan endres.",
+      "sourceRemoved": "Gruppen er avsluttet eller du har forlatt den, så materialet oppdateres ikke lenger. Alt her og fremgangen din er fortsatt ditt."
+    },
+    "yours": "Gruppene dine",
+    "page": {
+      "week": "Denne uken",
+      "weekSince": "Telles fra mandag {{date}}. Hver mandag begynner på nytt",
+      "place": "Plass {{rank}}",
+      "points_one": "{{count}} poeng",
+      "points_other": "{{count}} poeng",
+      "studiedToday": "Studert i dag",
+      "notYetToday": "Ikke ennå i dag",
+      "streak_one": "Rekke på {{count}} dag",
+      "streak_other": "Rekke på {{count}} dager",
+      "weekDays": "Dager denne uken: {{count}} av 7",
+      "accuracy": "Treffsikkerheten din: {{value}} %",
+      "progressLabel": "Lært av materialet",
+      "progress": "{{value}} % lært",
+      "pointsRule": "Poeng: 10 for en studiedag og 1 til for hvert svar som er riktig på første forsøk, opptil 20 per dag. Bare du ser treffsikkerheten din.",
+      "groupStreak_one": "Felles rekke: {{count}} dag",
+      "groupStreak_other": "Felles rekke: {{count}} dager",
+      "studiedOf": "{{active}} av {{expected}} har studert i dag",
+      "countsFromTomorrow": "Nye medlemmer telles fra neste dag",
+      "alone": "Foreløpig er det bare deg. Send lenken til dem du vil studere med.",
+      "goneTitle": "Fant ikke gruppen",
+      "goneText": "Den kan være avsluttet, eller du er ikke med lenger.",
+      "toMaterials": "Til materialene",
+      "noStreak": "Ingen rekke ennå",
+      "howPoints": "Slik telles poengene",
+      "pointsShort": "p.",
+      "modeChanges": "Rekkemodusen endres",
+      "tileGroupStreak": "felles rekke",
+      "tileMyStreak": "rekken din",
+      "tileToday": "studerte i dag",
+      "tilePlace": "plassen din"
+    },
+    "today": {
+      "groupStreak_one": "felles rekke {{count}} dag",
+      "groupStreak_other": "felles rekke {{count}} dager",
+      "myStreak_one": "rekken din {{count}} dag",
+      "myStreak_other": "rekken din {{count}} dager",
+      "rank": "plass {{rank}} av {{count}}"
+    },
+    "nudge": {
+      "button": "Dytt",
+      "label": "Dytt {{name}}",
+      "sent": "Sendt",
+      "phrases": {
+        "NotYet": "Ikke studert i dag ennå? 👀",
+        "GroupWaits": "Gruppen venter på deg 🔥",
+        "FiveMinutes": "Fem minutter, så teller dagen 💪"
+      }
+    },
+    "study": {
+      "button": "Studer",
+      "empty": "Materialet har ingen spørsmål eller ord ennå",
+      "title": "Hva skal vi studere?",
+      "text": "Velg hvor du vil begynne",
+      "pickDictionary": "Velg en ordliste",
+      "back": "Tilbake",
+      "questions": "Spørsmål",
+      "questionsText": "Deretter: nivå, antall og tidtaker",
+      "wordsTitle": "Ord",
+      "wordsText": "Ordkort med repetisjon over tid",
+      "questionsCount_one": "{{count}} spørsmål",
+      "questionsCount_other": "{{count}} spørsmål",
+      "words_one": "{{count}} ord",
+      "words_other": "{{count}} ord"
+    }
+  },
+  "streakLine": {
+    "days_one": "{{count}} dag på rad",
+    "days_other": "{{count}} dager på rad",
+    "none": "Start en rekke i dag",
+    "week": "De siste 7 dagene",
+    "todayDone": "I dag teller",
+    "todayOpen": "I dag gjenstår"
+  },
+  "onboarding": {
+    "metaTitle": "Tilpass for deg",
+    "unavailable": "Dette oppsettet er ikke tilgjengelig nå.",
+    "progress": "Steg {{step}} av {{total}}",
+    "skip": "Hopp over",
+    "next": "Neste",
+    "toToday": "Til «I dag»",
+    "subject": {
+      "title": "Hva lærer du?",
+      "subtitle": "Vi finner et sted å starte. Du kan endre svarene når som helst."
+    },
+    "subjects": {
+      "Language": "Et språk",
+      "LanguageHint": "Ord, grammatikk, brev og tekster",
+      "Exam": "Et fag til eksamen",
+      "ExamHint": "Tester på tid og spørsmål å repetere",
+      "School": "Et skole- eller universitetsfag",
+      "SchoolHint": "Forelesningsnotater og spørsmål fra dem",
+      "Programming": "Programmering",
+      "ProgrammingHint": "Øving med spørsmål",
+      "Other": "Noe annet",
+      "OtherHint": "Artikler, bøker, hva som helst"
+    },
+    "targetLanguage": "Hvilket språk?",
+    "otherLanguage": "Et annet språk fra listen",
+    "nativeLanguage": "Morsmålet ditt",
+    "goal": {
+      "title": "Hva er det til?",
+      "subtitle": "Slik vet vi hva som passer deg."
+    },
+    "goals": {
+      "Exam": "En eksamen",
+      "Work": "Jobb",
+      "Study": "Studier",
+      "Personal": "For meg selv"
+    },
+    "whichExam": "Hvilken eksamen?",
+    "examNotSure": "Vet ikke ennå",
+    "examDate": "Eksamensdato",
+    "examDateHint": "Valgfritt. Den blir fristen for materialet.",
+    "examDatePast": "Denne datoen har passert — velg i dag eller senere.",
+    "level": {
+      "title": "Hvilket nivå har du?",
+      "subtitle": "Er du i tvil, velg «Vet ikke»."
+    },
+    "levels": {
+      "A1": "Begynner akkurat",
+      "A2": "Enkle fraser",
+      "B1": "Snakker om kjente temaer",
+      "B2": "Flytende i de fleste situasjoner",
+      "C1": "Sikker og fleksibel",
+      "C2": "Nesten som morsmål",
+      "unknown": "Vet ikke"
+    },
+    "setup": {
+      "title": "Oppsettet ditt",
+      "subtitle": "Dette passer deg. Velg ett å starte den første økten med.",
+      "subtitleTemplate": "Vi lager et materiale som er lett å starte med.",
+      "ownMaterial": "Lag mitt eget materiale",
+      "start": "Start den første økten",
+      "finishWithout": "Fullfør uten materiale",
+      "haveMaterialsTitle": "Du har allerede materialer",
+      "haveMaterialsText": "Svarene er lagret. Fortsett med det du har."
+    },
+    "templateTitle": {
+      "Language": "Mitt språk",
+      "Exam": "Eksamensforberedelse",
+      "School": "Faget mitt",
+      "Programming": "Programmering",
+      "Other": "Mitt første materiale"
+    },
+    "session": {
+      "hint": "Noen kort for å få en følelse av det."
+    },
+    "celebrate": {
+      "title": "Første økt er ferdig!",
+      "text": "Disse ordene kommer tilbake akkurat når det er tid for å repetere. Neste: «I dag»."
+    },
+    "card": {
+      "title": "Tilpass Studytracker for deg",
+      "text": "Tre korte spørsmål, så finner vi materialer som passer deg.",
+      "start": "Sett opp",
+      "close": "Lukk"
+    },
+    "settings": {
+      "title": "Tilpass for deg",
+      "subtitle": "Gå gjennom spørsmålene igjen. Materialene dine forblir som de er.",
+      "start": "Gå gjennom igjen"
+    },
+    "errors": {
+      "save": "Kunne ikke lagre. Prøv igjen",
+      "setup": "Kunne ikke klargjøre materialet. Prøv igjen",
+      "checkAnswer": "Sjekk svaret: noe stemmer ikke"
     }
   }
 }

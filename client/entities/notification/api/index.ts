@@ -3,6 +3,8 @@ import {
   INotificationFeed,
   INotificationSettings,
   INotificationSettingsUpdate,
+  ITelegramLink,
+  ITelegramStatus,
 } from "../model";
 
 const base = () => `${process.env.NEXT_PUBLIC_API_HTTP}/notifications`;
@@ -46,4 +48,17 @@ export const dismissNotification = async (token: string | undefined, notificatio
 
 export const dismissAllNotifications = async (token: string | undefined): Promise<void> => {
   await axios.delete(base(), auth(token));
+};
+
+// Telegram, the other channel of the reminders
+const telegramBase = () => `${process.env.NEXT_PUBLIC_API_HTTP}/telegram`;
+
+export const getTelegramStatus = async (token: string | undefined): Promise<ITelegramStatus> =>
+  (await axios.get(telegramBase(), auth(token))).data;
+
+export const createTelegramLink = async (token: string | undefined): Promise<ITelegramLink> =>
+  (await axios.post(`${telegramBase()}/link`, {}, auth(token))).data;
+
+export const unlinkTelegram = async (token: string | undefined): Promise<void> => {
+  await axios.delete(telegramBase(), auth(token));
 };

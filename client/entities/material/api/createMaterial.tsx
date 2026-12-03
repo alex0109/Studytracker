@@ -1,10 +1,10 @@
 import axios from "axios";
-import { IMaterialCreate, IMaterialResponse } from "../model";
+import { IMaterialCreate, IMaterialCreateResponse } from "../model";
 
 export const createMaterial = async (
   token: string | undefined,
   body: IMaterialCreate,
-): Promise<IMaterialResponse> => {
+): Promise<IMaterialCreateResponse> => {
   const res = await axios.post(
     `${process.env.NEXT_PUBLIC_API_HTTP}/materials`,
     {

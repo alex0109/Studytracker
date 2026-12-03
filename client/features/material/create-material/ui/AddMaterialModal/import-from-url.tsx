@@ -6,6 +6,7 @@ import { LuCheck, LuDownload, LuFileText, LuLink, LuSparkles } from "react-icons
 import { cn } from "@/shared/lib";
 import { useTranslation } from "@/shared/i18n";
 import { AiFeatureEnum, AiUsageHint } from "@/entities/ai";
+import { InfoTooltip } from "@/shared/ui";
 import { useMaterialImport } from "../../hooks/useMaterialImport";
 
 type MaterialImport = ReturnType<typeof useMaterialImport>;
@@ -66,7 +67,10 @@ export const ImportFromUrl: FC<ImportFromUrlProps> = ({ id, importMaterial, impo
   return (
     <form id={id} onSubmit={submit} className="flex w-full flex-col gap-4">
       <label htmlFor={`${ids}-url`} className="flex flex-col gap-1.5 text-sm font-medium text-neutral-700 dark:text-neutral-300">
-        {t("materials.import.url")}
+        <span className="flex items-center gap-1">
+          {t("materials.import.url")}
+          <InfoTooltip label={t("materials.import.url")} text={t("materials.import.privateNote")} className="-my-2" />
+        </span>
         <span className="relative">
           <LuLink aria-hidden className="absolute top-1/2 left-3 -translate-y-1/2 text-neutral-400" />
           <input
@@ -82,7 +86,6 @@ export const ImportFromUrl: FC<ImportFromUrlProps> = ({ id, importMaterial, impo
             className="h-10 w-full rounded-xl border border-neutral-200 bg-white pr-3 pl-9 text-[15px] font-normal text-neutral-900 outline-none transition placeholder:text-neutral-400 hover:border-neutral-300 focus-visible:border-neutral-400 focus-visible:ring-4 focus-visible:ring-neutral-900/5 disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-800/60 dark:text-neutral-100"
           />
         </span>
-        <span className="text-xs font-normal text-neutral-500 dark:text-neutral-400">{t("materials.import.privateNote")}</span>
       </label>
 
       <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-neutral-200 p-3 text-sm dark:border-neutral-800">

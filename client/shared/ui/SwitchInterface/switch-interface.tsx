@@ -29,7 +29,7 @@ export const SwitchInterface: FC<SwitchInterfaceProps> = ({
   return (
     <div className="flex flex-col w-full justify-center items-start my-3 sm:my-4">
       <LayoutGroup id={group}>
-        <div className="flex w-full flex-nowrap items-stretch justify-center gap-1 px-1 sm:gap-5 sm:px-5">
+        <div className="flex w-full flex-nowrap items-stretch justify-center gap-0.5 sm:gap-5 sm:px-5">
           {switchInterface.map((item, index) => {
             const isActive = current === item.name;
 
@@ -45,7 +45,11 @@ export const SwitchInterface: FC<SwitchInterfaceProps> = ({
                   size="lg"
                   aria-pressed={isActive}
                   className={cn(
-                    "relative w-full min-w-0 px-2 text-sm hover:bg-transparent has-[>svg]:px-2 sm:w-auto sm:px-3 sm:text-lg sm:has-[>svg]:px-3",
+                    // On a phone the icon goes above the word, so four tabs fit without cutting their names
+                    // The button's own phone sizes (taller, bigger text) are replaced here, so they are named with max-sm too
+                    "relative h-auto min-h-12 w-full min-w-0 flex-col gap-0.5 whitespace-normal px-0.5 py-1.5 text-xs leading-tight hover:bg-transparent has-[>svg]:px-0.5",
+                    "max-sm:h-auto max-sm:min-h-12 max-sm:px-0.5 max-sm:text-xs max-[359px]:text-[11px]",
+                    "sm:h-10 sm:w-auto sm:flex-row sm:gap-2 sm:whitespace-nowrap sm:px-3 sm:py-0 sm:text-lg sm:has-[>svg]:px-3",
                     item.tone === "emerald"
                       ? isActive
                         ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-200 dark:hover:bg-emerald-950/60"
@@ -61,7 +65,7 @@ export const SwitchInterface: FC<SwitchInterfaceProps> = ({
                   }}
                 >
                   {item.icon}
-                  <span className="truncate">
+                  <span className="max-w-full text-center break-words [hyphens:auto] sm:truncate">
                     {t(`sections.${item.name as SectionName}`)}
                   </span>
                   {isActive && (

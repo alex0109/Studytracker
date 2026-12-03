@@ -1,6 +1,6 @@
 "use client";
 
-import { FC } from "react";
+import { FC, useEffect, useState } from "react";
 import { IMaterialsView, MaterialsSideBar, MaterialsSidebarSectionEnum } from "@/widgets/MaterialsSideBar";
 import { MaterialContent } from "@/widgets/MaterialContent";
 import { NotesContent } from "@/widgets/NotesContent";
@@ -11,14 +11,26 @@ import { MaterialTags } from "@/widgets/MaterialTags";
 import { DeadlinePlanCard, DeadlineProperty } from "@/widgets/Deadlines";
 import { TodayReminder } from "@/widgets/TodayReview";
 import { MaterialHistory } from "@/widgets/MaterialHistory";
+import { MaterialGroups } from "@/widgets/study-group/material-groups";
 import { useFeatures } from "@/entities/material-history";
+import { StreakLine } from "@/entities/statistics";
 import { MilestoneSharePrompt } from "@/features/share-card/create-share-card";
+import { AddChapterButton } from "@/features/note/add-chapter";
+import { MaterialFirstScreenEnum } from "@/entities/material";
+import { NoteTypeEnum } from "@/entities/note";
 
 // The page puts the widgets together: the list, and next to it the open material, note or
 // dictionary with the blocks they show inside
 const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
-  const { section, material, note, dictionaryId, openMaterial, openDictionary } = view;
+  const { section, material, note, dictionaryId, openMaterial, openNote, openDictionary, startScreen, clearStart } = view;
   const features = useFeatures();
+  // Right after the material was made: taken here, so it waits for whatever opens later
+  const [start, setStart] = useState(startScreen);
+  useEffect(() => {
+    if (startScreen) clearStart();
+  }, [startScreen, clearStart]);
+  const started = () => setStart(undefined);
+  const chapters = (material.notes ?? []).filter((item) => item.type === NoteTypeEnum.text).length;
 
   if (section === MaterialsSidebarSectionEnum.Notes) {
     return note ? (
@@ -30,6 +42,11 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
         onOpenDictionary={openDictionary}
         onDeleted={() => openMaterial(material.id)}
         questions={<QuestionsContent materialId={material.id} noteId={note.id} assessmentId={material.assessmentId} />}
+        actions={
+          material.type === "book" && !material.isLocked ? (
+            <AddChapterButton materialId={material.id} next={chapters + 1} onAdded={openNote} />
+          ) : undefined
+        }
       />
     ) : null;
   }
@@ -41,6 +58,7 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
         materialId={material.id}
         dictionaryId={dictionaryId}
         onDeleted={() => openMaterial(material.id)}
+        startAdding={start === MaterialFirstScreenEnum.Dictionary}
       />
     ) : null;
   }
@@ -62,14 +80,24 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
         importedAt={material.importedAt}
         isLocked={material.isLocked}
         sourceRemoved={material.sourceRemoved}
+        isFromGroup={material.isFromGroup}
         onOpenDictionary={openDictionary}
+        startScreen={start}
         slots={{
-          questions: <QuestionsContent materialId={material.id} assessmentId={material.assessmentId} />,
+          questions: (
+            <QuestionsContent
+              materialId={material.id}
+              assessmentId={material.assessmentId}
+              startCreating={start === MaterialFirstScreenEnum.CreateQuestion}
+              onStarted={started}
+            />
+          ),
           attempts: <AttemptsContent materialId={material.id} />,
           deadlinePlan: <DeadlinePlanCard materialId={material.id} compact />,
           subjects: <MaterialTags materialId={material.id} materialTags={material.materialTags} compact />,
           deadline: <DeadlineProperty materialId={material.id} />,
           history: features.materialHistory ? <MaterialHistory materialId={material.id} /> : undefined,
+          groups: <MaterialGroups materialId={material.id} title={material.title} isFromGroup={material.isFromGroup} />,
         }}
       />
     </>
@@ -79,6 +107,7 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
 // What "Today" waits for sits above the list, as wide as it
 export const MaterialsWorkspace: FC = () => (
   <>
+    <StreakLine className="mt-3 lg:w-[94%] xl:w-[90%]" />
     <TodayReminder className="mt-3 lg:w-[94%] xl:w-[90%]" />
     <MaterialsSideBar renderContent={(view) => <OpenContent view={view} />} />
   </>

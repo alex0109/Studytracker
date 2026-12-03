@@ -17,7 +17,9 @@
       "today": "Today",
       "account": "Account",
       "calendar": "Calendar",
-      "essays": "Essays"
+      "essays": "Essays",
+      "join": "Group invite",
+      "group": "Group"
     }
   },
   "nav": {
@@ -36,7 +38,9 @@
     "account": "Account",
     "calendar": "Calendar",
     "landing": "Studytracker home page",
-    "guide": "Guide"
+    "guide": "Guide",
+    "settings": "Settings",
+    "plan": "Plan"
   },
   "preferences": {
     "language": "Language",
@@ -68,7 +72,8 @@
     "saved": "Saved",
     "required": "Required",
     "add": "Add",
-    "customNumber": "Custom"
+    "customNumber": "Custom",
+    "done": "Done"
   },
   "landing": {
     "hero": {
@@ -661,7 +666,8 @@
       "toPractice": "Words to practise",
       "repeat_one": "Repeat {{count}} word",
       "repeat_other": "Repeat {{count}} words",
-      "back": "Back to start"
+      "back": "Back to start",
+      "savedLabel": "What happens to your answers"
     },
     "state": {
       "New": "new",
@@ -711,7 +717,88 @@
       "translation": "Translation",
       "mixed": "Mixed"
     },
-    "backToWords": "Back to words"
+    "backToWords": "Back to words",
+    "exercise": {
+      "label": "Exercise",
+      "Cards": "Cards",
+      "Typing": "Type the word",
+      "Mixed": "Mixed",
+      "CardsHint": "Flip the cards and decide yourself if you know the word",
+      "TypingHint": "See the translation and type the word. The app checks it, and a small slip counts as \"almost\"",
+      "MixedHint": "New words as cards, known ones typed, and the ones you know well as a sentence or definition checked by AI",
+      "Ai": "With AI",
+      "AiHint": "Write a sentence with the word or explain it in your own words; AI checks it and marks the mistakes. Uses your \"Words with AI\" units"
+    },
+    "typing": {
+      "badge": "Type the word",
+      "prompt": "Write the word",
+      "promptWithArticle": "Write the word with its article",
+      "inputLabel": "Your answer",
+      "placeholder": "Type the word…",
+      "letters": "Special letters",
+      "capitals": "Capital letters",
+      "check": "Check",
+      "next": "Next",
+      "yours": "Your answer:",
+      "iWasRight": "My answer is right too",
+      "takenBack": "Counted",
+      "takenBackNote": "The word goes into your schedule as known. It doesn't count for group points",
+      "keysHint": "Enter to check, Enter again for the next one",
+      "verdict": {
+        "Correct": "Correct!",
+        "Almost": "Almost!",
+        "Wrong": "Not quite"
+      },
+      "reason": {
+        "Exact": "",
+        "Equivalent": "That works too",
+        "Casing": "Mind the capital letters",
+        "Diacritics": "Mind the marked letters",
+        "WrongArticle": "The word is right, the article is different",
+        "MissingArticle": "The word is right, but the article is missing",
+        "Typo": "A small slip in the marked letters",
+        "Different": "The right answer:",
+        "Empty": "No answer. The right one:"
+      },
+      "hint": {
+        "nouns_capitalized": "In German, every noun starts with a capital letter"
+      }
+    },
+    "ai": {
+      "sentenceBadge": "Sentence with the word",
+      "definitionBadge": "Explain the word",
+      "sentencePrompt": "Write a sentence with this word",
+      "definitionPrompt": "Explain in your own words what this means",
+      "sentenceLabel": "Your sentence",
+      "definitionLabel": "Your explanation",
+      "sentencePlaceholder": "Any form of the word works",
+      "definitionPlaceholder": "What it is, when and why people say it",
+      "answerLanguage": "Language of your explanation",
+      "native": "My language",
+      "nativeLanguage": "your own language",
+      "wordLanguage": "The word's language",
+      "writeIn": "Write it in {{language}}, then we'll check again.",
+      "checking": "Checking…",
+      "tryAgain": "The check didn't work and cost nothing. Try again",
+      "verdict": {
+        "Correct": "Correct!",
+        "Partly": "Almost!",
+        "Incorrect": "Not quite",
+        "WrongLanguage": "Another language"
+      },
+      "tapMark": "Tap an underlined part to see the fix",
+      "makeCard": "Make a card",
+      "cardDone": "Card made",
+      "cardMade": "Card added to the material's questions",
+      "cardExists": "That card is there already",
+      "cardError": "Couldn't make the card",
+      "missing": "What's missing:",
+      "modelDefinition": "One way to explain it",
+      "example": "Another example:",
+      "keysHint": "Enter to check, Shift+Enter for a new line",
+      "outOfUnits": "Your \"Words with AI\" units are used up this month, so words are typed from here.",
+      "plusLink": "More with Plus"
+    }
   },
   "feedback": {
     "title": "Tell me what you think",
@@ -938,6 +1025,38 @@
           "placeholder": "e.g. The main points of the lecture"
         }
       }
+    },
+    "typeInfo": {
+      "article": "A text you read and work through.",
+      "video": "A video from a link, with the player next to your questions.",
+      "practice": "Questions to practise with.",
+      "test": "Testing yourself against the clock.",
+      "lecture": "A lecture or lesson you take notes on.",
+      "book": "A book you read chapter by chapter.",
+      "course": "A course you collect words and questions from.",
+      "podcast": "A podcast or audio, with your notes on it.",
+      "document": "A document or PDF you work with.",
+      "topic": "A topic or exam question from several sources."
+    },
+    "typeDetails": {
+      "article": "The material's text opens: paste the article or write in your own words. Words from the text go straight to a dictionary.",
+      "video": "Paste a video link: the player and subtitles stay next to your questions.",
+      "practice": "Your first question opens straight away. Answer them, and the app reminds you to repeat in time.",
+      "test": "The test runs on a timer. Add questions, then take it as often as you need.",
+      "lecture": "A three-part note keeps the main points together, and you repeat its questions later.",
+      "book": "Each chapter is a note of its own. Add the next one with one button.",
+      "course": "A dictionary for the course's words opens right away for your first word. Then learn them with cards or by typing.",
+      "podcast": "Write what you heard in the material's text and add questions about it.",
+      "document": "Paste the document's text or sum up the main points, then add questions about it.",
+      "topic": "An answer plan helps you lay out the topic: introduction, key points, conclusion."
+    },
+    "template": {
+      "Test": "The timer is 30 minutes.",
+      "LectureNotes": "You start with notes: main points, terms, questions.",
+      "BookChapter": "You start with a \"Chapter 1\" note.",
+      "CourseDictionary": "You start with a \"Words\" dictionary.",
+      "TopicPlan": "You start with an answer plan.",
+      "None": ""
     }
   },
   "limits": {
@@ -1013,7 +1132,8 @@
     "tagDeleteError": "Couldn't delete the subject",
     "attemptNotStarted": "The attempt didn't start, try again",
     "essayChecked": "Essay checked",
-    "essayCheckError": "Couldn't check the essay"
+    "essayCheckError": "Couldn't check the essay",
+    "answerNotChecked": "Couldn't check the answer. Try again"
   },
   "ai": {
     "errors": {
@@ -1037,11 +1157,12 @@
       "MistakeExplanation": "Mistake explanations",
       "WordLookup": "Words from the text",
       "EssayReview": "Essay checks",
-      "WordExplanation": "Word explanations",
+      "WordExplanation": "Words with AI",
       "PodcastGeneration": "Podcasts",
       "VideoTranscript": "Video subtitles",
       "EssayTopicGeneration": "Essay topics",
-      "EssayReadAloud": "Essay reading"
+      "EssayReadAloud": "Essay reading",
+      "WordCheck": "Sentence and definition checks"
     },
     "units": {
       "QuestionGeneration": "",
@@ -1055,7 +1176,8 @@
       "PodcastGeneration": "",
       "VideoTranscript": "min",
       "EssayTopicGeneration": "",
-      "EssayReadAloud": ""
+      "EssayReadAloud": "",
+      "WordCheck": "checks"
     },
     "cost": {
       "quota": "{{left}} of {{limit}}{{unit}} left until {{date}}",
@@ -1371,7 +1493,9 @@
       },
       "warning": "“{{title}}” will be deleted for good, together with its questions and their progress.",
       "warningUntitled": "It will be deleted for good, together with its questions and their progress."
-    }
+    },
+    "addChapter": "Add chapter",
+    "chapterTitle": "Chapter {{number}}"
   },
   "essays": {
     "new": "New essay",
@@ -1768,7 +1892,9 @@
       "articleHint": "Optional. Shown before the word",
       "articlePlaceholder": "der, la, en…",
       "autoTranslated": "Auto-translated: tap to change or delete",
-      "autoTranslatePlus": "Automatic word translation is part of Plus"
+      "autoTranslatePlus": "Automatic word translation is part of Plus",
+      "alternatives": "Other right answers",
+      "alternativesHint": "Comma separated. They count when you type the word"
     },
     "partOfSpeech": {
       "Noun": "noun",
@@ -1821,7 +1947,14 @@
       "disclaimer": "The examples and forms were written by AI and are not saved.",
       "forms": "Word forms"
     },
-    "term": "Word"
+    "term": "Word",
+    "language": {
+      "label": "Language of the words",
+      "asProfile": "As in your profile: {{language}}",
+      "notSet": "No language chosen",
+      "hint": "The language decides the special letters under the answer field and the checking rules, like capitals in German nouns.",
+      "missing": "Choose the language here or in your profile to get its special letters and rules"
+    }
   },
   "attempts": {
     "title": "Attempt {{id}}",
@@ -1962,18 +2095,25 @@
       "delete": "Delete notification",
       "clearAll": "Clear all",
       "clearConfirm": "Clear them all?",
-      "deleteError": "Couldn't delete, please try again"
+      "deleteError": "Couldn't delete, please try again",
+      "groupWaiting": "The group \"{{name}}\" was waiting for you",
+      "groupDigest_one": "News from \"{{name}}\"",
+      "groupDigest_other": "News from {{count}} groups",
+      "weeklyRankingOne": "\"{{name}}\": place {{rank}} of {{members}} last week",
+      "weeklyRanking_one": "Last week's places in {{count}} group",
+      "weeklyRanking_other": "Last week's places in {{count}} groups",
+      "nudge": "{{from}} (\"{{group}}\"): {{phrase}}"
     },
     "settings": {
       "title": "Email reminders",
       "text": "Off by default. Switch on only what you want to receive — you can turn it off any time.",
       "daily": {
         "title": "Daily review",
-        "text": "At 9:00 your time, when words are due"
+        "text": "At 9:00 your time, when words are due and you haven't studied yet"
       },
       "streak": {
         "title": "Streak at risk",
-        "text": "At 20:00 your time, only if you haven't studied that day"
+        "text": "At 20:00 your time, if you haven't studied that day or your group is waiting"
       },
       "weekly": {
         "title": "Weekly digest",
@@ -1982,7 +2122,28 @@
       "consent": "Emails go to {{email}}. Turning a switch on means you agree to receive these emails.",
       "noEmail": "Your account has no email address, so reminders are shown only on this page.",
       "saved": "Reminder settings saved",
-      "error": "Couldn't save reminder settings"
+      "error": "Couldn't save reminder settings",
+      "titleChannels": "Reminders",
+      "groups": {
+        "title": "Groups",
+        "text": "Mornings: what happened in your groups yesterday; Mondays: last week's places"
+      },
+      "nudges": {
+        "title": "Nudges",
+        "text": "Short phrases from members of your groups, on the site and in Telegram, at most once a day from each"
+      }
+    },
+    "telegram": {
+      "text": "Reminders where you'll actually see them",
+      "connect": "Connect",
+      "reopen": "Open the bot",
+      "connected": "Connected",
+      "disconnect": "Disconnect",
+      "disconnected": "Telegram disconnected",
+      "blocked": "The bot is blocked in Telegram, so reminders don't arrive. Open the bot and send it anything.",
+      "waiting": "Press Start in the bot, then come back here. Didn't open?",
+      "openBot": "Open the bot",
+      "error": "Couldn't connect Telegram. Please try again"
     }
   },
   "library": {
@@ -1994,7 +2155,9 @@
     "fromLibrary": "From the library",
     "searchPlaceholder": "Search by title or author",
     "filters": {
-      "all": "All"
+      "all": "All",
+      "language": "Material language",
+      "allLanguages": "All languages"
     },
     "by": "by {{name}}",
     "yours": "Yours",
@@ -2143,6 +2306,13 @@
       "unlockConfirm": "Make it mine",
       "unlocked": "The material is yours now",
       "unlockError": "Couldn't make the material yours"
+    },
+    "labels": {
+      "language": "Language",
+      "level": "Level",
+      "exam": "Exam",
+      "notSet": "Not set",
+      "noExam": "No exam"
     }
   },
   "today": {
@@ -2217,6 +2387,10 @@
       "material": "Material",
       "start": "Start writing",
       "noMaterials": "An essay is kept in a material. Add at least one material first."
+    },
+    "statistics": {
+      "title": "How is it going?",
+      "text": "Accuracy, streak and the topics worth more practice"
     }
   },
   "account": {
@@ -2272,15 +2446,16 @@
     "explanationAsInterface": "Site language ({{language}})",
     "explanationAsQuestion": "The language of the question",
     "nativeLanguage": "Native language",
-    "nativeLanguagePlaceholder": "e.g. Ukrainian",
     "studyLanguage": "Language you study",
-    "studyLanguagePlaceholder": "e.g. Norwegian",
     "nickname": "Nickname",
     "nicknameHint": "Shown on materials you publish in the library.",
     "dailyGoal": "Daily goal",
     "dailyGoalHint": "Reviews a day; leave empty for no goal.",
     "invalid": "This value can't be saved, check it",
-    "error": "Couldn't save the profile"
+    "error": "Couldn't save the profile",
+    "languageNotSet": "Not set",
+    "languageOther": "Another language",
+    "studyLanguageMissing": "Choose it: word exercises then show its special letters and rules"
   },
   "learning": {
     "title": "Learning",
@@ -2610,7 +2785,7 @@
         "SummaryGeneration": "A summary of a material",
         "EssayReview": "Scores and corrections for your essay",
         "WordLookup": "Translate a word right from the text",
-        "WordExplanation": "Examples and an explanation of a word",
+        "WordExplanation": "Words with AI: word explanations, sentence and definition checks",
         "PodcastGeneration": "An audio walkthrough of a material",
         "VideoTranscript": "Minutes of YouTube video: subtitles and a quiz",
         "EssayTopicGeneration": "New essay topics written by AI",
@@ -3330,7 +3505,8 @@
       "failed": "The video couldn't be processed. Make sure it's public and try again.",
       "noSpeech": "No speech was found in this video, so there are no subtitles."
     },
-    "stale": "The video link has changed. Update the subtitles for the new video."
+    "stale": "The video link has changed. Update the subtitles for the new video.",
+    "selectHintLabel": "How to add a word from the subtitles"
   },
   "credits": {
     "upsell": {
@@ -3550,6 +3726,279 @@
       "score": "score out of 100",
       "drafts_one": "{{count}} draft · {{date}}",
       "drafts_other": "{{count}} drafts · {{date}}"
+    },
+    "formatLabel": "Card format",
+    "templateLabel": "What to show"
+  },
+  "groups": {
+    "title": "Groups",
+    "together": "Study together",
+    "togetherText": "Make a group and invite friends with a link",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "memberFallback": "Member",
+    "owner": "owner",
+    "you": "you",
+    "create": {
+      "button": "Create a group",
+      "title": "Study together",
+      "text": "Members get a copy of this material and see each other's streaks and stats. There is no chat.",
+      "name": "Group name",
+      "submit": "Create",
+      "doneTitle": "Group created",
+      "doneText": "Send the link to the people you want to study with. It's the only way in."
+    },
+    "mode": {
+      "label": "Streak",
+      "Individual": {
+        "title": "Everyone keeps their own",
+        "text": "Everyone keeps their own streak",
+        "short": "own streaks"
+      },
+      "Collective": {
+        "title": "One shared streak",
+        "text": "The group streak goes on only if everyone studies that day",
+        "short": "shared streak"
+      },
+      "startsOn": "From {{date}}: {{mode}}",
+      "nextDay": "A change starts on the group's next day, so nobody loses today"
+    },
+    "nickname": {
+      "label": "Your nickname",
+      "hint": "Group members see it instead of your name and email",
+      "invalid": "2–40 letters, digits, spaces or _ . ' -, no links"
+    },
+    "invite": {
+      "link": "Invite link",
+      "copy": "Copy",
+      "copied": "Copied",
+      "shareText": "Let's study together in Studytracker: {{name}}",
+      "button": "Invite",
+      "title": "Invite to the group",
+      "text": "Whoever opens the link can join \"{{name}}\"."
+    },
+    "join": {
+      "invited": "You're invited to a group",
+      "errorTitle": "Couldn't open the invite",
+      "errorText": "Please try again a little later.",
+      "inactiveTitle": "This link doesn't work any more",
+      "inactiveText": "The owner may have made a new one, or the group has ended. Ask for a new link.",
+      "removed": "The owner removed you from this group, so this link doesn't work for you.",
+      "full": "The group is full.",
+      "submit": "Join",
+      "signIn": "Sign in and join",
+      "consent": "Group members will see your nickname, streak and stats for this material."
+    },
+    "settings": {
+      "title": "Group settings",
+      "saved": "Saved",
+      "newLink": "Make a new link",
+      "newLinkText": "The old one stops working at once. Members stay in the group.",
+      "newLinkDone": "The new link is ready",
+      "remove": "Remove",
+      "removeTitle": "Remove {{name}}?",
+      "removeText": "They can't come back by the link until you let them. Their copy of the material and its progress stay theirs.",
+      "removedTitle": "Removed",
+      "restore": "Let back",
+      "restoreText": "They can then join again by the link.",
+      "delete": "Delete the group",
+      "deleteTitle": "Delete the group?",
+      "deleteText": "The group goes for everyone. Members keep their copies and progress, but they stop updating.",
+      "deleted": "The group was deleted"
+    },
+    "leave": {
+      "button": "Leave the group",
+      "title": "Leave the group?",
+      "done": "You left the group",
+      "ownerOwn": "It's your material, so the group ends for everyone. Members keep their copies, but they stop updating.",
+      "ownerLibrary": "The longest-standing member becomes the owner. You keep the material.",
+      "memberOwn": "You keep your copy and progress, but it stops updating.",
+      "memberLibrary": "You keep the material and your progress."
+    },
+    "errors": {
+      "too_many_groups": "Too many groups: close one of yours first",
+      "not_own_material": "A group can be made from your own or a library material, not from a copy of someone else's",
+      "too_big_for_collective": "A shared streak is for groups of up to 10",
+      "generic": "That didn't work. Please try again",
+      "already_nudged": "You already nudged them today",
+      "already_studied": "They already studied today 🎉",
+      "nudges_off": "They turned nudges off",
+      "too_many_nudges": "Enough nudges for today"
+    },
+    "copy": {
+      "badge": "From a group",
+      "basedOn": "Based on a group material",
+      "lockedHint": "The group owner's material updates by itself. Only your own notes, questions and words can be changed.",
+      "sourceRemoved": "The group has ended or you left it, so the material no longer updates. Everything here and your progress stay yours."
+    },
+    "yours": "Your groups",
+    "page": {
+      "week": "This week",
+      "weekSince": "Counted from Monday, {{date}}. Every Monday starts afresh",
+      "place": "Place {{rank}}",
+      "points_one": "{{count}} point",
+      "points_other": "{{count}} points",
+      "studiedToday": "Studied today",
+      "notYetToday": "Not yet today",
+      "streak_one": "{{count}}-day streak",
+      "streak_other": "{{count}}-day streak",
+      "weekDays": "Days this week: {{count}} of 7",
+      "accuracy": "Your accuracy: {{value}}%",
+      "progressLabel": "Material learned",
+      "progress": "{{value}}% learned",
+      "pointsRule": "Points: 10 for a day of study and 1 more for each answer right on the first try, up to 20 a day. Only you see your accuracy.",
+      "groupStreak_one": "Group streak: {{count}} day",
+      "groupStreak_other": "Group streak: {{count}} days",
+      "studiedOf": "{{active}} of {{expected}} studied today",
+      "countsFromTomorrow": "New members count from the next day",
+      "alone": "It's just you so far. Send the link to the people you want to study with.",
+      "goneTitle": "Group not found",
+      "goneText": "It may have ended, or you're no longer in it.",
+      "toMaterials": "To materials",
+      "noStreak": "No streak yet",
+      "howPoints": "How points are counted",
+      "pointsShort": "pts",
+      "modeChanges": "The streak mode will change",
+      "tileGroupStreak": "group streak",
+      "tileMyStreak": "your streak",
+      "tileToday": "studied today",
+      "tilePlace": "your place"
+    },
+    "today": {
+      "groupStreak_one": "group streak {{count}} day",
+      "groupStreak_other": "group streak {{count}} days",
+      "myStreak_one": "your streak {{count}} day",
+      "myStreak_other": "your streak {{count}} days",
+      "rank": "place {{rank}} of {{count}}"
+    },
+    "nudge": {
+      "button": "Nudge",
+      "label": "Nudge {{name}}",
+      "sent": "Sent",
+      "phrases": {
+        "NotYet": "No study yet today? 👀",
+        "GroupWaits": "The group is waiting for you 🔥",
+        "FiveMinutes": "Five minutes and today counts 💪"
+      }
+    },
+    "study": {
+      "button": "Study",
+      "empty": "The material has no questions or words yet",
+      "title": "What shall we study?",
+      "text": "Choose where to start",
+      "pickDictionary": "Choose a dictionary",
+      "back": "Back",
+      "questions": "Questions",
+      "questionsText": "Next: levels, how many, and the timer",
+      "wordsTitle": "Words",
+      "wordsText": "Flashcards with spaced repetition",
+      "questionsCount_one": "{{count}} question",
+      "questionsCount_other": "{{count}} questions",
+      "words_one": "{{count}} word",
+      "words_other": "{{count}} words"
+    }
+  },
+  "streakLine": {
+    "days_one": "{{count}} day in a row",
+    "days_other": "{{count}} days in a row",
+    "none": "Start a streak today",
+    "week": "The last 7 days",
+    "todayDone": "Today counts",
+    "todayOpen": "Today is still open"
+  },
+  "onboarding": {
+    "metaTitle": "Set it up for you",
+    "unavailable": "This setup isn't available right now.",
+    "progress": "Step {{step}} of {{total}}",
+    "skip": "Skip",
+    "next": "Next",
+    "toToday": "Go to Today",
+    "subject": {
+      "title": "What are you learning?",
+      "subtitle": "We'll find a place to start. You can change your answers any time."
+    },
+    "subjects": {
+      "Language": "A language",
+      "LanguageHint": "Words, grammar, letters and essays",
+      "Exam": "A subject for an exam",
+      "ExamHint": "Timed tests and questions to repeat",
+      "School": "A school or university subject",
+      "SchoolHint": "Lecture notes and questions from them",
+      "Programming": "Programming",
+      "ProgrammingHint": "Practice with questions",
+      "Other": "Something else",
+      "OtherHint": "Articles, books, anything"
+    },
+    "targetLanguage": "Which language?",
+    "otherLanguage": "Another language from the list",
+    "nativeLanguage": "Your native language",
+    "goal": {
+      "title": "What is it for?",
+      "subtitle": "This tells us what will suit you."
+    },
+    "goals": {
+      "Exam": "An exam",
+      "Work": "Work",
+      "Study": "Studies",
+      "Personal": "For myself"
+    },
+    "whichExam": "Which exam?",
+    "examNotSure": "Not sure yet",
+    "examDate": "Exam date",
+    "examDateHint": "Optional. It becomes the material's deadline.",
+    "examDatePast": "This date has passed — choose today or later.",
+    "level": {
+      "title": "What's your level?",
+      "subtitle": "If in doubt, choose \"I don't know\"."
+    },
+    "levels": {
+      "A1": "Just starting",
+      "A2": "Simple phrases",
+      "B1": "I talk about familiar topics",
+      "B2": "Fluent in most situations",
+      "C1": "Confident and flexible",
+      "C2": "Almost like a native",
+      "unknown": "I don't know"
+    },
+    "setup": {
+      "title": "Your setup",
+      "subtitle": "Here's what suits you. Pick one to start your first session with.",
+      "subtitleTemplate": "We'll make a material that's easy to start with.",
+      "ownMaterial": "Make my own material",
+      "start": "Start the first session",
+      "finishWithout": "Finish without a material",
+      "haveMaterialsTitle": "You already have materials",
+      "haveMaterialsText": "Your answers are saved. Carry on with what you have."
+    },
+    "templateTitle": {
+      "Language": "My language",
+      "Exam": "Exam preparation",
+      "School": "My subject",
+      "Programming": "Programming",
+      "Other": "My first material"
+    },
+    "session": {
+      "hint": "A few cards to get a feel for it."
+    },
+    "celebrate": {
+      "title": "First session done!",
+      "text": "These words come back right when it's time to repeat them. Next up: Today."
+    },
+    "card": {
+      "title": "Set Studytracker up for you",
+      "text": "Three short questions, and we'll find materials that suit you.",
+      "start": "Set it up",
+      "close": "Close"
+    },
+    "settings": {
+      "title": "Set it up for you",
+      "subtitle": "Go through the questions again. Your materials stay as they are.",
+      "start": "Go through it again"
+    },
+    "errors": {
+      "save": "Couldn't save. Try again",
+      "setup": "Couldn't prepare the material. Try again",
+      "checkAnswer": "Check your answer: something in it isn't right"
     }
   }
 }
