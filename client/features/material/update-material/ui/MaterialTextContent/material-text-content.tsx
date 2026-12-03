@@ -13,11 +13,13 @@ const TextEditor = dynamic(
 interface MaterialTextContentProps {
   id: string;
   content?: RichTextDocument;
+  autoFocus?: boolean;
 }
 
 export const MaterialTextContent: FC<MaterialTextContentProps> = ({
   id,
   content,
+  autoFocus,
 }) => {
   const { updateMaterial } = useMaterialUpdate(id);
 
@@ -33,6 +35,7 @@ export const MaterialTextContent: FC<MaterialTextContentProps> = ({
       materailId={id}
       initialContent={content ?? undefined}
       updateContentHandler={updateContentHandler}
+      autoFocus={autoFocus}
     />
   );
 };

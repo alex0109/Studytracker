@@ -29,6 +29,7 @@ export const toEntryCreate = (
   exampleTranslation: values.exampleTranslation?.trim() || undefined,
   note: values.note?.trim() || undefined,
   synonyms: parseSynonyms(values.synonyms),
+  alternatives: parseSynonyms(values.alternatives),
 });
 
 // Backend skips null fields on update, so empty strings are sent to clear them
@@ -45,6 +46,7 @@ export const toEntryUpdate = (
   exampleTranslation: values.exampleTranslation?.trim() ?? "",
   note: values.note?.trim() ?? "",
   synonyms: parseSynonyms(values.synonyms),
+  alternatives: parseSynonyms(values.alternatives),
 });
 
 export const toEntryForm = (
@@ -60,4 +62,5 @@ export const toEntryForm = (
   exampleTranslation: entry.exampleTranslation ?? "",
   note: entry.note ?? "",
   synonyms: entry.synonyms.join(", "),
+  alternatives: (entry.alternatives ?? []).join(", "),
 });

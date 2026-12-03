@@ -16,6 +16,8 @@ export interface IDictionaryEntryResponse {
   exampleTranslation?: string;
   note?: string;
   synonyms: string[];
+  // The learner's own other right answers for typing the word
+  alternatives?: string[];
   position: number;
   isArchived: boolean;
   progress?: IFlashcardProgress;

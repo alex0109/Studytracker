@@ -2,9 +2,16 @@
 
 import { FC, useState } from "react";
 import { motion } from "framer-motion";
-import { Controller, useForm } from "react-hook-form";
-import { Modal, Field, FieldInput, FieldSelect, Spinner } from "@/shared/ui";
-import { IMaterialCreate, MATERIAL_TYPES, MATERIAL_STATUSES } from "@/entities/material";
+import { Controller, useForm, useWatch } from "react-hook-form";
+import { Modal, Field, FieldInput, FieldSelect, InfoTooltip, Spinner } from "@/shared/ui";
+import {
+  ICreatedMaterial,
+  IMaterialCreate,
+  MATERIAL_TYPES,
+  MATERIAL_STATUSES,
+  MaterialTemplateEnum,
+  useMaterialTypes,
+} from "@/entities/material";
 import { useMaterialCreate } from "../../hooks/useMaterialCreate";
 import { useMaterialImport } from "../../hooks/useMaterialImport";
 import { Button } from "@/shared/radix-ui";
@@ -16,14 +23,14 @@ import { ImportFromUrl } from "./import-from-url";
 type Mode = "manual" | "link";
 
 interface AddMaterialModalProps {
-  // Opens the new material, e.g. right after an article was imported
-  onCreated?: (materialId: string) => void;
+  // Opens the new material where its kind starts: its text, first note, dictionary or questions
+  onCreated?: (created: ICreatedMaterial) => void;
   // "icon": a small square plus for a header, "full": a wide button with text
   variant?: "full" | "icon";
 }
 
 export const AddMaterialModal: FC<AddMaterialModalProps> = ({ onCreated, variant = "full" }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const {
     register,
     formState: { errors },
@@ -35,6 +42,11 @@ export const AddMaterialModal: FC<AddMaterialModalProps> = ({ onCreated, variant
   });
 
   const { createMaterial, createMaterialIsPending } = useMaterialCreate();
+  const { typeInfo } = useMaterialTypes();
+  const type = useWatch({ control, name: "type" });
+  const template = typeInfo(type)?.template;
+  // One id for every retry of this "create": a lost answer can't make a second material
+  const [requestId, setRequestId] = useState(() => crypto.randomUUID());
 
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<Mode>("manual");
@@ -42,19 +54,29 @@ export const AddMaterialModal: FC<AddMaterialModalProps> = ({ onCreated, variant
   const { importMaterial, importMaterialIsPending } = useMaterialImport((materialId) => {
     setOpen(false);
     setMode("manual");
-    onCreated?.(materialId);
+    onCreated?.({ materialId });
   });
 
   const isPending = mode === "link" ? importMaterialIsPending : createMaterialIsPending;
 
   const onFormSubmit = (values: IMaterialCreate) => {
     // Open with a spinner until it is saved, so the click shows and can't repeat
-    createMaterial(values, {
-      onSuccess: () => {
-        setOpen(false);
-        reset();
+    createMaterial(
+      { ...values, requestId, locale: i18n.language },
+      {
+        onSuccess: (created) => {
+          setOpen(false);
+          reset();
+          setRequestId(crypto.randomUUID());
+          onCreated?.({
+            materialId: created.id,
+            firstScreen: created.firstScreen,
+            noteId: created.startNoteId,
+            dictionaryId: created.startDictionaryId,
+          });
+        },
       },
-    });
+    );
   };
 
   return (
@@ -152,7 +174,7 @@ export const AddMaterialModal: FC<AddMaterialModalProps> = ({ onCreated, variant
                 />
               </Field>
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label={t("materials.typeLabel")}>
+                <Field label={t("materials.typeLabel")} className="order-1">
                   <Controller
                     control={control}
                     name="type"
@@ -165,7 +187,7 @@ export const AddMaterialModal: FC<AddMaterialModalProps> = ({ onCreated, variant
                     )}
                   />
                 </Field>
-                <Field label={t("materials.statusLabel")}>
+                <Field label={t("materials.statusLabel")} className="order-3 sm:order-2">
                   <Controller
                     control={control}
                     name="status"
@@ -181,6 +203,20 @@ export const AddMaterialModal: FC<AddMaterialModalProps> = ({ onCreated, variant
                     )}
                   />
                 </Field>
+                {/* What this kind is for and what it starts with: under the type on a phone, across both on wider screens */}
+                <p className="order-2 -mt-2 flex items-start gap-1 sm:order-3 sm:col-span-2 text-xs text-neutral-500 dark:text-neutral-400">
+                  <span>
+                    {t(`materials.typeInfo.${type}`)}
+                    {template && template !== MaterialTemplateEnum.None && (
+                      <> {t(`materials.template.${template}`)}</>
+                    )}
+                  </span>
+                  <InfoTooltip
+                    label={t(`materials.types.${type}`)}
+                    text={t(`materials.typeDetails.${type}`)}
+                    className="-my-2 shrink-0"
+                  />
+                </p>
               </div>
             </form>
           )}

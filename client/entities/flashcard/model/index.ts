@@ -1,6 +1,9 @@
 export { FlashcardRatingEnum } from "./flashcard-rating.type";
 export { FlashcardStateEnum } from "./flashcard-state.type";
 export { FlashcardSessionModeEnum } from "./flashcard-session-mode.type";
+export { AnswerLanguageEnum, ExerciseVerdictEnum, FlashcardExerciseEnum, SessionExerciseEnum } from "./flashcard-exercise.type";
+export type { IWordCheck, IWordCheckCard, IWordCheckCorrection, IWordCheckResult, WordCheckVerdict } from "./word-check.type";
+export type { IFlashcardTyping, IFlashcardTypingResult, TypingReason } from "./flashcard-typing.type";
 export type { IFlashcardProgress } from "./flashcard-progress.type";
 export type { IFlashcardStats } from "./flashcard-stats.type";
 export type { IFlashcardSessionCreate } from "./flashcard-session-create.type";

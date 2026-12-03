@@ -4,9 +4,9 @@ import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "@/shared/context";
 import { logExceptionError } from "@/shared/lib";
-import { getNotificationFeed, getNotificationSettings } from "../api";
+import { getNotificationFeed, getNotificationSettings, getTelegramStatus } from "../api";
 import { notificationKeys } from "../lib";
-import { INotificationFeed, INotificationSettings } from "../model";
+import { INotificationFeed, INotificationSettings, ITelegramStatus } from "../model";
 
 export const useNotificationFeed = () => {
   const { token, user } = useSession();
@@ -50,5 +50,27 @@ export const useNotificationSettings = () => {
   return {
     settingsData: settings.data,
     settingsIsPending: settings.isPending,
+  };
+};
+
+// While the user is in Telegram pressing Start, the state is asked again every few seconds and on return
+export const useTelegramStatus = (waiting = false) => {
+  const { token, user } = useSession();
+
+  const status = useQuery<ITelegramStatus, Error>({
+    queryKey: notificationKeys.telegram(),
+    queryFn: () => getTelegramStatus(token),
+    enabled: !!token,
+    refetchOnWindowFocus: true,
+    refetchInterval: waiting ? 3000 : false,
+  });
+
+  useEffect(() => {
+    if (status.error) logExceptionError(status.error, { section: "telegram/status", userID: user?.id });
+  }, [status.error, user?.id]);
+
+  return {
+    telegramData: status.data,
+    telegramIsPending: status.isPending,
   };
 };

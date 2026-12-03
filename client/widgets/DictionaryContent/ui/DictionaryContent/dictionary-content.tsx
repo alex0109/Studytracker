@@ -7,6 +7,7 @@ import { useDictionaryExact } from "@/entities/dictionary";
 import { isOwnRow, isReadOnlyRow, OwnMark, useMaterialLock } from "@/entities/material";
 import {
   DictionaryDescription,
+  DictionaryLanguage,
   DictionaryTitle,
 } from "@/features/dictionary/update-dictionary";
 import { DictionaryDeleteModal } from "@/features/dictionary/delete-dictionary";
@@ -21,6 +22,8 @@ interface DictionaryContentProps {
   materialId: string;
   dictionaryId: string;
   onDeleted?: () => void;
+  // A course just made: the first word is added at once
+  startAdding?: boolean;
 }
 
 
@@ -28,8 +31,11 @@ export const DictionaryContent: FC<DictionaryContentProps> = ({
   materialId,
   dictionaryId,
   onDeleted,
+  startAdding = false,
 }) => {
   const { t } = useTranslation();
+  // Kept until the words show: they wait for the dictionary to load
+  const [adding, setAdding] = useState(startAdding);
   const [open, setOpen] = useState(false);
   // While cards are answered the words step aside; they come back when the session ends
   const [practicing, setPracticing] = useState(false);
@@ -103,10 +109,16 @@ export const DictionaryContent: FC<DictionaryContentProps> = ({
               />
             </>
           )}
+          {/* The learner's own setting, also in a locked copy */}
+          <DictionaryLanguage dictionaryId={dictionaryId} language={exactDictionaryData.language} />
         </div>
       </header>
       {/* One section: practice on top, then the words it practises */}
-      <FlashcardsPractice key={dictionaryId} dictionaryId={dictionaryId} onPracticingChange={setPracticing} />
+      <FlashcardsPractice
+        key={dictionaryId}
+        dictionaryId={dictionaryId}
+        language={exactDictionaryData.language}
+        onPracticingChange={setPracticing} />
       {!practicing && (
         <>
           {entries.length > 0 && <hr className="my-4 border-neutral-200 dark:border-neutral-800" />}
@@ -115,6 +127,8 @@ export const DictionaryContent: FC<DictionaryContentProps> = ({
             materialId={materialId}
             entries={entries}
             isLocked={lock.isLocked}
+            startAdding={adding}
+            onStarted={() => setAdding(false)}
           />
         </>
       )}

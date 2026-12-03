@@ -6,13 +6,14 @@ import { Button } from "@/shared/radix-ui";
 import { useTranslation } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
 import { AddMaterialModal } from "@/features/material/create-material";
+import { ICreatedMaterial } from "@/entities/material";
 import { useSidebarCollapsed } from "../../lib/use-sidebar-collapsed";
 
 interface DesktopLayoutProps {
   // The list, given the button that folds it
   list: (collapseButton: ReactNode) => ReactNode;
   content: ReactNode;
-  onCreated: (materialId: string) => void;
+  onCreated: (created: ICreatedMaterial) => void;
 }
 
 // The list beside the content; it folds to a narrow strip that keeps "add" at hand

@@ -88,7 +88,7 @@ export const DictionaryEntryForm: FC<DictionaryEntryFormProps> = ({ id, defaultV
   };
 
   // Editing a word that already has them: the details are open, nothing is hidden
-  const hasDetails = !!(defaultValues?.grammarInfo || defaultValues?.synonyms || defaultValues?.note);
+  const hasDetails = !!(defaultValues?.grammarInfo || defaultValues?.synonyms || defaultValues?.alternatives || defaultValues?.note);
 
   return (
     <form id={id} onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
@@ -182,6 +182,9 @@ export const DictionaryEntryForm: FC<DictionaryEntryFormProps> = ({ id, defaultV
           </Field>
           <Field label={t("dictionary.form.synonyms")} hint={t("dictionary.form.synonymsHint")}>
             <FieldInput {...register("synonyms")} />
+          </Field>
+          <Field label={t("dictionary.form.alternatives")} hint={t("dictionary.form.alternativesHint")}>
+            <FieldInput maxLength={1000} {...register("alternatives")} />
           </Field>
           <Field label={t("dictionary.form.note")} className="sm:col-span-2">
             <FieldTextArea maxLength={1000} rows={3} {...register("note")} />

@@ -2,6 +2,7 @@
 
 import { FC, ReactNode, useState } from "react";
 import { motion } from "framer-motion";
+import { ICreatedMaterial } from "@/entities/material";
 import { useMediaQuery } from "@/shared/hooks";
 import { MaterialsSidebarSectionEnum } from "../../lib/materials-sidebar-enum";
 import { useMaterialsSelection } from "../../lib/use-materials-selection";
@@ -28,8 +29,8 @@ export const MaterialsSideBar: FC<MaterialsSideBarProps> = ({ renderContent }) =
     if (!isDesktop) setSheetOpen(false);
   };
 
-  const openMaterial = (materialId: string) => {
-    selection.openMaterial(materialId);
+  const openCreated = (created: ICreatedMaterial) => {
+    selection.openCreated(created);
     closeSheetIfMobile();
   };
 
@@ -51,7 +52,7 @@ export const MaterialsSideBar: FC<MaterialsSideBarProps> = ({ renderContent }) =
         selection.openDictionary(dictionary);
         closeSheetIfMobile();
       }}
-      onCreated={openMaterial}
+      onCreated={openCreated}
       headerActions={headerActions}
       closeAction={closeAction}
       listenForShortcut={listenForShortcut}
@@ -66,7 +67,10 @@ export const MaterialsSideBar: FC<MaterialsSideBarProps> = ({ renderContent }) =
           note,
           dictionaryId,
           openMaterial: selection.openMaterial,
+          openNote: (noteId) => selection.open({ material: material.id, note: noteId }),
           openDictionary: selection.openDictionary,
+          startScreen: selection.startScreen,
+          clearStart: selection.clearStart,
         })
       : null;
 
@@ -86,7 +90,7 @@ export const MaterialsSideBar: FC<MaterialsSideBarProps> = ({ renderContent }) =
   return (
     <div className="my-3 w-full min-w-0 rounded-2xl border-3 border-neutral-50 bg-neutral-100 lg:w-[94%] xl:w-[90%] dark:border-neutral-800 dark:bg-neutral-900">
       {isDesktop ? (
-        <DesktopLayout list={(collapseButton) => list(true, collapseButton)} content={content} onCreated={openMaterial} />
+        <DesktopLayout list={(collapseButton) => list(true, collapseButton)} content={content} onCreated={openCreated} />
       ) : section === MaterialsSidebarSectionEnum.Empty ? (
         // Nothing open on a phone: the list itself is the page, not a hint to find a hidden one
         <div className="min-w-0 p-3 sm:p-4">{list(false)}</div>

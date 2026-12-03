@@ -30,4 +30,6 @@ export interface IMaterialResponse {
   libraryItemId?: string | null;
   // The library material was removed: the locked copy keeps what it has, no more updates
   sourceRemoved?: boolean;
+  // A locked copy of a study group owner's material; sourceRemoved then means the group ended or was left
+  isFromGroup?: boolean;
 }

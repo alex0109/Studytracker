@@ -30,7 +30,8 @@ export const AiUsageBuckets: FC<{ usage: IAiUsage; onBuyCredits: () => void }> =
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
 
-  const study = usage.features.filter((x) => x.bucket === "Study" && x.limit > 0);
+  // A shared quota shows once, under the feature that owns it
+  const study = usage.features.filter((x) => x.bucket === "Study" && x.limit > 0 && !x.quotaPool);
   const media = usage.features.filter((x) => x.bucket === "Media");
   const studyPercent = study.length ? Math.round((study.reduce((sum, x) => sum + fraction(x), 0) / study.length) * 100) : 0;
   const unit = (feature: string) => {

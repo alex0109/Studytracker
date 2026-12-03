@@ -1,6 +1,6 @@
 import { PartOfSpeechEnum } from "./part-of-speech.type";
 
-// Form keeps synonyms as a comma separated string, api expects string[]
+// Form keeps synonyms and alternatives as comma separated strings, api expects string[]
 export interface IDictionaryEntryForm {
   term: string;
   translation: string;
@@ -13,4 +13,6 @@ export interface IDictionaryEntryForm {
   exampleTranslation?: string;
   note?: string;
   synonyms?: string;
+  // Other right answers when the word is typed, comma separated too
+  alternatives?: string;
 }

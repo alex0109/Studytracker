@@ -7,6 +7,7 @@ import { useDeadlines } from "@/entities/deadline";
 import { Skeleton } from "@/shared/radix-ui";
 import { useTranslation } from "@/shared/i18n";
 import { formatIsoDate, cn } from "@/shared/lib";
+import { InfoTooltip } from "@/shared/ui";
 import { daysLeftTone, useDeadlineText } from "../lib/deadline-text";
 
 // Everything with a date, the least time left on top
@@ -18,11 +19,13 @@ export const DeadlinesSection: FC = () => {
   return (
     <section aria-labelledby="deadlines-title" className="flex w-full max-w-5xl flex-col gap-3">
       <div className="flex flex-col gap-0.5">
-        <h2 id="deadlines-title" className="flex items-center gap-2 text-xl! font-semibold!">
-          <LuCalendarClock aria-hidden className="size-5" />
-          {t("deadline.sectionTitle")}
-        </h2>
-        <p className="text-sm text-neutral-500">{t("deadline.sectionSubtitle")}</p>
+        <div className="flex items-center gap-1">
+          <h2 id="deadlines-title" className="flex items-center gap-2 text-xl! font-semibold!">
+            <LuCalendarClock aria-hidden className="size-5" />
+            {t("deadline.sectionTitle")}
+          </h2>
+          <InfoTooltip label={t("deadline.sectionTitle")} text={t("deadline.sectionSubtitle")} />
+        </div>
       </div>
 
       {deadlinesIsPending ? (

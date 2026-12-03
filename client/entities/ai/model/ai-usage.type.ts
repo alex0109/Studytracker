@@ -16,6 +16,8 @@ export interface IAiFeatureUsage {
   // Credits per block of units once the quota is used up; null: not sold for credits
   credits: number | null;
   creditBlock: number;
+  // Set when the feature uses another one's quota: used and limit are that shared quota's, shown once
+  quotaPool?: AiFeatureEnum | null;
 }
 
 // AI of the current billing period (Stripe's for a paid plan, the calendar month on Free) and the credit wallet

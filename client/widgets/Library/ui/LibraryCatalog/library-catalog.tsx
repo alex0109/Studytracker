@@ -4,7 +4,7 @@ import { FC, MouseEvent, ReactNode, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { LuChevronLeft, LuChevronRight, LuLibrary, LuSearch, LuSearchX, LuSend, LuX } from "react-icons/lu";
 import { Button, Skeleton } from "@/shared/radix-ui";
-import { EmptyState } from "@/shared/ui";
+import { EmptyState, FieldSelect } from "@/shared/ui";
 import { useDebounce, useRequireAuth } from "@/shared/hooks";
 import { useTranslation } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
@@ -13,6 +13,7 @@ import { ILibraryPage, useLibraryPage } from "@/entities/library";
 import { SubmitToLibraryModal } from "@/features/library/send-library-request";
 import { LibraryCard } from "./library-card";
 import { LibraryRequests } from "./library-requests";
+import { LIBRARY_LANGUAGE_CODES, libraryLanguageName } from "../../lib/library-language";
 
 // Every type, in the order the material forms use
 const TYPES = MATERIAL_TYPES as readonly string[] as readonly MaterialTypeEnum[];
@@ -23,13 +24,14 @@ export const LibraryCatalog: FC<{ initialPage?: ILibraryPage | null }> = ({ init
   const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [type, setType] = useState<MaterialTypeEnum | undefined>();
+  const [language, setLanguage] = useState("");
   const [submitOpen, setSubmitOpen] = useState(false);
   const requireAuth = useRequireAuth();
   const debouncedSearch = useDebounce(search, 350);
 
   // The page lives in the address, so every one of them has a link a search engine can follow
   const page = Math.max(1, Number(useSearchParams().get("page")) || 1);
-  const isFiltered = !!debouncedSearch.trim() || !!type;
+  const isFiltered = !!debouncedSearch.trim() || !!type || !!language;
 
   // A new search or filter starts from the first page
   const startFromFirstPage = () => {
@@ -37,7 +39,7 @@ export const LibraryCatalog: FC<{ initialPage?: ILibraryPage | null }> = ({ init
   };
 
   const { libraryPageData, libraryPageIsPending, libraryPageIsFetching, libraryPageError } = useLibraryPage(
-    { search: debouncedSearch.trim() || undefined, type, page },
+    { search: debouncedSearch.trim() || undefined, type, language: language || undefined, page },
     !isFiltered && initialPage?.page === page ? initialPage : undefined,
   );
 
@@ -142,6 +144,26 @@ export const LibraryCatalog: FC<{ initialPage?: ILibraryPage | null }> = ({ init
               {value ? t(`materials.types.${value}`) : t("library.filters.all")}
             </button>
           ))}
+        </div>
+
+        {/* The language of the material: most come here for one language */}
+        <div className="w-full sm:w-64">
+          <FieldSelect
+            aria-label={t("library.filters.language")}
+            value={language}
+            onValueChange={(next) => {
+              setLanguage(next);
+              startFromFirstPage();
+            }}
+            options={[
+              { value: "", label: t("library.filters.allLanguages") },
+              ...LIBRARY_LANGUAGE_CODES.map((code) => ({
+                value: code,
+                label: libraryLanguageName(code, t("profile.languageOther")) ?? code,
+                lang: code === "other" ? undefined : code,
+              })),
+            ]}
+          />
         </div>
 
         {/* How many a search or filter found, so an empty grid isn't the only answer */}

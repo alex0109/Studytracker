@@ -24,6 +24,8 @@ interface NotesContentProps {
   onDeleted?: () => void;
   // The questions of the note, put in by the page
   questions: ReactNode;
+  // What the page adds under the title, like "Add chapter" in a book
+  actions?: ReactNode;
 }
 
 export const NotesContent: FC<NotesContentProps> = ({
@@ -34,6 +36,7 @@ export const NotesContent: FC<NotesContentProps> = ({
   onOpenDictionary,
   onDeleted,
   questions,
+  actions,
 }) => {
   const { t } = useTranslation();
   const { activeSection } = useActiveSectionContext();
@@ -79,6 +82,7 @@ export const NotesContent: FC<NotesContentProps> = ({
         ) : (
           <NoteTitle materialId={materialId} noteId={noteId} title={title} />
         )}
+        {actions && <div className="flex justify-center">{actions}</div>}
       </header>
       <NoteDeleteModal
         materialId={materialId}

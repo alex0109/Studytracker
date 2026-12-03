@@ -14,6 +14,8 @@ import {
 } from "@/entities/flashcard";
 import { DEFAULT_SESSION_SIZE, MAX_SESSION_SIZE } from "../../consts";
 import { RandomCardsModal } from "./random-cards-modal";
+import { ExerciseSwitch } from "./exercise-switch";
+import { useSessionExercise } from "../../lib/session-exercise";
 
 interface FlashcardsStartProps {
   dictionaryId: string;
@@ -30,9 +32,10 @@ export const FlashcardsStart: FC<FlashcardsStartProps> = ({
   // The spinner goes on the button that was pressed
   const [pressed, setPressed] = useState<FlashcardSessionModeEnum>();
   const [randomOpen, setRandomOpen] = useState(false);
+  const { exercise, setExercise } = useSessionExercise();
   const start = (body: Parameters<typeof onStart>[0]) => {
     setPressed(body.mode);
-    onStart(body);
+    onStart({ ...body, exercise });
   };
   const { flashcardStatsData, flashcardStatsIsPending } =
     useFlashcardStats(dictionaryId);
@@ -108,6 +111,8 @@ export const FlashcardsStart: FC<FlashcardsStartProps> = ({
           ? t("flashcards.start.next", { count: reviewCount })
           : t("flashcards.start.nothing")}
       </p>
+
+      <ExerciseSwitch value={exercise} onChange={setExercise} />
 
       <div className="flex w-full max-w-[460px] flex-col gap-3">
         <Button

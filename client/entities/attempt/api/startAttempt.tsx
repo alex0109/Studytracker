@@ -6,10 +6,12 @@ export const startAttempt = async (
   token: string | undefined,
   assessmentId: string,
   useExamSettings: boolean,
+  // A short try of this many random questions, without the exam settings
+  questionCount?: number,
 ): Promise<string> => {
   const res = await axios.post(
     `${process.env.NEXT_PUBLIC_API_HTTP}/attempts/start`,
-    { assessmentId, useExamSettings },
+    { assessmentId, useExamSettings, questionCount },
     {
       headers: { Authorization: `Bearer ${token}` },
     },

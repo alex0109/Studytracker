@@ -51,7 +51,7 @@ export const QuestionDifficultyField: FC<QuestionDifficultyFieldProps> = ({ mate
               aria-checked={isActive}
               onClick={() => choose(level.value)}
               className={cn(
-                "relative flex h-9 items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors",
+                "relative flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg px-1 text-center text-sm font-medium leading-tight transition-colors [overflow-wrap:anywhere] sm:min-h-9",
                 isActive ? "text-neutral-900 dark:text-white" : "text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200",
               )}
             >

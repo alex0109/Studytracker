@@ -67,3 +67,6 @@ export const EXPLANATION_LANGUAGES: { code: string; name: string }[] = [
   { code: "sv", name: "Svenska" },
   { code: "da", name: "Dansk" },
 ];
+
+// Studied and native languages are codes from the list above, or this one for a language without rules of its own
+export const OTHER_LANGUAGE = "other";

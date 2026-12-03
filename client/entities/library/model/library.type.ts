@@ -36,6 +36,12 @@ export interface ILibraryItemSummary {
   dictionariesCount: number;
   wordsCount: number;
   importsCount: number;
+  // A language code or "other"; older materials may have none yet
+  language?: string | null;
+  // A1–C2
+  level?: string | null;
+  // An exam it prepares for, like "Norskprove"
+  examFormat?: string | null;
   publishedAt: string;
   updatedAt: string;
   isMine: boolean;
@@ -114,6 +120,7 @@ export interface ILibraryPage {
 export interface ILibraryPageParams {
   search?: string;
   type?: MaterialTypeEnum;
+  language?: string;
   page: number;
 }
 
@@ -129,6 +136,10 @@ export interface ILibraryRequest {
   comment?: string | null;
   rejectionReason?: LibraryRejectionReasonEnum | null;
   reviewComment?: string | null;
+  // What the author suggested
+  language?: string | null;
+  level?: string | null;
+  examFormat?: string | null;
   createdAt: string;
   reviewedAt?: string | null;
 }
@@ -139,4 +150,11 @@ export interface ILibraryRequestCreate {
   libraryItemId?: string;
   authorNickname?: string;
   comment?: string;
+  // Suggested labels; the library owner confirms them
+  language?: string;
+  level?: string;
+  examFormat?: string;
 }
+
+// CEFR levels a library material can be labelled with
+export const LIBRARY_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;

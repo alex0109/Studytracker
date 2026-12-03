@@ -17,10 +17,27 @@ export const NotificationText: FC<{ item: INotification }> = ({ item }) => {
         ? t("digest.inbox.daily", { count: item.data.dueWords })
         : t("digest.inbox.dailyQuestions", { count: item.data.dueQuestions });
     case NotificationTypeEnum.StreakAtRisk:
-      return t("digest.inbox.streak", { count: item.data.streakDays });
+      // Only a group was waiting: no streak of the user's own to speak of
+      return item.data.streakDays > 0
+        ? t("digest.inbox.streak", { count: item.data.streakDays })
+        : t("digest.inbox.groupWaiting", { name: item.data.groups?.[0]?.name ?? "" });
     case NotificationTypeEnum.WeeklyDigest:
       return t("digest.inbox.weekly", {
         range: `${formatIsoDate(item.data.from, i18n.language, SHORT_DAY)} – ${formatIsoDate(item.data.to, i18n.language, SHORT_DAY)}`,
       });
+    case NotificationTypeEnum.GroupDigest:
+      return t("digest.inbox.groupDigest", { count: item.data.groups.length, name: item.data.groups[0]?.name ?? "" });
+    case NotificationTypeEnum.Nudge:
+      return t("digest.inbox.nudge", {
+        from: item.data.from,
+        group: item.data.groupName,
+        phrase: t(`groups.nudge.phrases.${item.data.phrase}`),
+      });
+    case NotificationTypeEnum.WeeklyRanking: {
+      const first = item.data.groups[0];
+      return item.data.groups.length === 1 && first
+        ? t("digest.inbox.weeklyRankingOne", { name: first.name, rank: first.rank, members: first.members })
+        : t("digest.inbox.weeklyRanking", { count: item.data.groups.length });
+    }
   }
 };

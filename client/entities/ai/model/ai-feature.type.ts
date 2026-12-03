@@ -12,4 +12,6 @@ export enum AiFeatureEnum {
   VideoTranscript = "VideoTranscript",
   EssayTopicGeneration = "EssayTopicGeneration",
   EssayReadAloud = "EssayReadAloud",
+  // A sentence or a definition checked; uses the word explanations' quota
+  WordCheck = "WordCheck",
 }

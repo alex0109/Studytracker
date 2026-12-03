@@ -3,7 +3,7 @@
 import { FC, useState } from "react";
 import { LuHourglass, LuRefreshCw, LuTrash2 } from "react-icons/lu";
 import { Button } from "@/shared/radix-ui";
-import { ConfirmModal } from "@/shared/ui";
+import { ConfirmModal, InfoTooltip } from "@/shared/ui";
 import { useTranslation } from "@/shared/i18n";
 import { LibraryRequestTypeEnum } from "@/entities/library";
 import { useLibraryRequestCreate } from "../hooks/useLibraryRequests";
@@ -37,7 +37,10 @@ export const LibraryAuthorActions: FC<LibraryAuthorActionsProps> = ({
 
   return (
     <div className="flex flex-col gap-2 rounded-2xl border border-dashed border-neutral-300 p-4 dark:border-neutral-700">
-      <p className="text-sm font-medium text-neutral-700 dark:text-neutral-200">{t("library.author.title")}</p>
+      <p className="flex items-center gap-1 text-sm font-medium text-neutral-700 dark:text-neutral-200">
+        {t("library.author.title")}
+        <InfoTooltip label={t("library.author.title")} text={t("library.author.text")} className="-my-2" />
+      </p>
       {pendingRequest ? (
         <p className="flex items-center gap-2 text-sm text-amber-700 dark:text-amber-400">
           <LuHourglass aria-hidden />
@@ -45,9 +48,7 @@ export const LibraryAuthorActions: FC<LibraryAuthorActionsProps> = ({
             ? t("library.author.removalPending")
             : t("library.author.updatePending")}
         </p>
-      ) : (
-        <p className="text-xs text-neutral-500">{t("library.author.text")}</p>
-      )}
+      ) : null}
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" disabled={!!pendingRequest} onClick={() => setUpdateOpen(true)}>
           <LuRefreshCw aria-hidden /> {t("library.author.update")}

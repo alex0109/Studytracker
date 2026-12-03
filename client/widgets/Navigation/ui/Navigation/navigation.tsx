@@ -3,13 +3,14 @@ import { FC, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LuMenu, LuUserRound, LuX } from "react-icons/lu";
-import { authorizedLinks, links } from "@/shared/config";
+import { LuMenu, LuX } from "react-icons/lu";
+import { authorizedLinks, links, userMenuLinks } from "@/shared/config";
 import { useSession } from "@/shared/context";
 import { useTranslation } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
 import { PreferencesControls } from "@/features/preferences";
-import { AccountLink } from "../AccountLink/account-link";
+import { SignOutButton } from "@/features/account/sign-out";
+import { UserMenu } from "../UserMenu/user-menu";
 import { LogoLink } from "../LogoLink/logo-link";
 import { ProfileSync } from "@/features/profile";
 import { TodayCount } from "./today-count";
@@ -93,7 +94,7 @@ export const Navigation: FC = () => {
       {/* Desktop: account, language and theme in the top right corner of the page,
           on narrow desktops a row lower so they don't cover the menu */}
       <div className="z-40 fixed md:top-20 xl:top-6 right-6 hidden md:flex items-center gap-2">
-        {user && <AccountLink />}
+        {user && <UserMenu />}
         <PreferencesControls />
       </div>
 
@@ -107,22 +108,6 @@ export const Navigation: FC = () => {
             transition={{ duration: 0.2 }}
           >
             <ul className="flex flex-col items-center py-4 gap-1 text-base font-medium">
-              {/* The account first: on a phone there is no room for its icon next to the language */}
-              {user && (
-                <li className="w-full px-6 pb-2 mb-1 border-b border-neutral-200 dark:border-neutral-700">
-                  <Link
-                    href="/account"
-                    onClick={closeMobile}
-                    className="flex items-center gap-3 rounded-2xl px-3 py-2.5 transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
-                  >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-neutral-100 dark:bg-neutral-800">
-                      <LuUserRound aria-hidden />
-                    </span>
-                    <span className="text-neutral-900 dark:text-neutral-100">{t("nav.account")}</span>
-                  </Link>
-                </li>
-              )}
-
               {mappedLinkList.map((link) => (
                 <li key={link.hash} className="w-full text-center">
                   <Link
@@ -143,6 +128,34 @@ export const Navigation: FC = () => {
                 </li>
               ))}
 
+              {/* The user menu of the desktop corner, under the pages, sign out apart at the end */}
+              {user && (
+                <>
+                  <li aria-hidden className="my-1 w-2/3 border-t border-neutral-200 dark:border-neutral-700" />
+                  {userMenuLinks.map((link) => (
+                    <li key={link.hash} className="w-full text-center">
+                      <Link
+                        aria-current={isActive(pathname, link.hash) ? "page" : undefined}
+                        className={cn(
+                          "flex min-h-12 w-full items-center justify-center gap-2.5 px-3 py-3 transition",
+                          isActive(pathname, link.hash)
+                            ? "text-neutral-950 dark:text-white"
+                            : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white",
+                        )}
+                        href={link.hash}
+                        onClick={closeMobile}
+                      >
+                        <link.icon aria-hidden className="size-5 shrink-0" />
+                        {t(`nav.${link.name}`)}
+                      </Link>
+                    </li>
+                  ))}
+                  <li aria-hidden className="my-1 w-2/3 border-t border-neutral-200 dark:border-neutral-700" />
+                  <li className="w-full">
+                    <SignOutButton variant="row" />
+                  </li>
+                </>
+              )}
             </ul>
           </motion.div>
         )}

@@ -12,4 +12,5 @@ export interface IDictionaryEntryCreate {
   exampleTranslation?: string;
   note?: string;
   synonyms?: string[];
+  alternatives?: string[];
 }

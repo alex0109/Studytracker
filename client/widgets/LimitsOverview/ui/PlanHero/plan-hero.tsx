@@ -73,7 +73,7 @@ export const PlanHero: FC<PlanHeroProps> = ({ tier, billing, duo, ai, actions, s
 
   // The period's AI in three numbers: study quotas used on average, media left, credits
   const glance = ai && (() => {
-    const study = ai.features.filter((x) => x.bucket === "Study" && x.limit > 0);
+    const study = ai.features.filter((x) => x.bucket === "Study" && x.limit > 0 && !x.quotaPool);
     const studyPercent = study.length
       ? Math.round((study.reduce((sum, x) => sum + Math.min(x.used / x.limit, 1), 0) / study.length) * 100)
       : 0;

@@ -21,3 +21,6 @@ export * from "./VoiceInput";
 export * from "./NumberChoice";
 export * from "./BrandLoader";
 export * from "./LaurelWreath";
+export * from "./InfoTooltip";
+export * from "./SpecialCharsBar";
+export * from "./SegmentedControl";

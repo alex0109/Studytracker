@@ -6,3 +6,4 @@ export { DifficultyRings } from "./DifficultyRings";
 export { ConfidenceCalibrationBars } from "./ConfidenceCalibrationBars";
 export { TagPerformanceList } from "./TagPerformanceList";
 export { StudyStreakStrip } from "./StudyStreakStrip";
+export { StreakLine } from "./StreakLine";
