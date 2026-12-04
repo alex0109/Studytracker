@@ -7,7 +7,7 @@ import { useTranslation } from "@/shared/i18n";
 import { Reveal } from "../../(home)/ui/Reveal";
 import { SectionHeading } from "../../(home)/ui/SectionHeading";
 
-const QUESTIONS = ["free", "private", "quota", "export", "languages"] as const;
+const QUESTIONS = ["free", "private", "groups", "telegram", "quota", "export", "languages"] as const;
 
 export const GuideFaq: FC = () => {
   const { t } = useTranslation();

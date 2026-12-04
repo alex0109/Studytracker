@@ -19,6 +19,8 @@ import {
   LuCrown,
   LuHeadphones,
   LuPuzzle,
+  LuKeyboard,
+  LuUsers,
   LuYoutube,
 } from "react-icons/lu";
 import { MaterialDemo } from "../../(home)/ui/HowItWorks/demos/material-demo";
@@ -40,6 +42,8 @@ import { PuzzleDemo } from "../../(home)/ui/Features/demos/puzzle-demo";
 import { RemindersDemo } from "../../(home)/ui/Features/demos/reminders-demo";
 import { PlansDemo } from "../../(home)/ui/Features/demos/plans-demo";
 import { NoteTypesDemo } from "./note-types-demo";
+import { WordExercisesDemo } from "./word-exercises-demo";
+import { GroupsDemo } from "./groups-demo";
 
 export type GuideChapterId = "basics" | "check" | "words" | "media" | "daily" | "together";
 
@@ -53,6 +57,8 @@ export type GuideSectionId =
   | "words"
   | "lookup"
   | "practice"
+  | "exercises"
+  | "groups"
   | "video"
   | "podcast"
   | "today"
@@ -94,6 +100,7 @@ export const guideSections: IGuideSection[] = [
   { id: "score", chapter: "check", icon: LuGauge, tone: tones.amber, Demo: ScoreDemo },
   { id: "words", chapter: "words", icon: LuBookA, tone: tones.emerald, Demo: FlashcardsDemo, featured: true },
   { id: "lookup", chapter: "words", icon: LuLanguages, tone: tones.sky, Demo: LookupDemo },
+  { id: "exercises", chapter: "words", icon: LuKeyboard, tone: tones.violet, Demo: WordExercisesDemo },
   { id: "practice", chapter: "words", icon: LuPuzzle, tone: tones.emerald, Demo: PuzzleDemo },
   { id: "video", chapter: "media", icon: LuYoutube, tone: tones.rose, Demo: VideoDemo },
   { id: "podcast", chapter: "media", icon: LuHeadphones, tone: tones.violet, Demo: PodcastDemo },
@@ -101,6 +108,7 @@ export const guideSections: IGuideSection[] = [
   { id: "deadlines", chapter: "daily", icon: LuCalendarClock, tone: tones.rose, Demo: DeadlineDemo },
   { id: "statistics", chapter: "daily", icon: LuChartSpline, tone: tones.indigo, Demo: StatisticsDemo },
   { id: "reminders", chapter: "daily", icon: LuBell, tone: tones.amber, Demo: RemindersDemo },
+  { id: "groups", chapter: "together", icon: LuUsers, tone: tones.emerald, Demo: GroupsDemo },
   { id: "library", chapter: "together", icon: LuLibrary, tone: tones.amber, Demo: LibraryDemo },
   { id: "share", chapter: "together", icon: LuShare2, tone: tones.indigo, Demo: ShareDemo },
   { id: "ai", chapter: "together", icon: LuSparkles, tone: tones.fuchsia, Demo: AiDemo },

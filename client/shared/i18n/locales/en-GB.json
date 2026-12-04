@@ -2828,11 +2828,11 @@
   },
   "privacy": {
     "title": "Privacy",
-    "updated": "Updated 19 November 2026",
+    "updated": "Updated 4 December 2026",
     "intro": "Studytracker keeps only what it needs to help you learn. Here is what that is, who helps run the site, and how to take your data with you or remove it.",
     "data": {
       "title": "What we keep",
-      "text": "Your email from signing in; what you create: materials, notes, drawings, questions, dictionaries, attempts and review history; and your settings such as time zone and languages. Nobody else sees your materials unless you share a link or publish to the library."
+      "text": "Your email from sign-in; what you create: materials, notes, drawings, questions, dictionaries, essays, attempts, review history, and the sentences and definitions you write in word exercises; settings such as your time zone, languages and nickname; your answers to \"Set Studytracker up for you\" (what you learn, why, your level, your exam date), if you give them. Nobody sees your materials until you share a link, publish them in the library or start a group on them."
     },
     "analytics": {
       "title": "Visit statistics",
@@ -2844,22 +2844,34 @@
     },
     "ai": {
       "title": "AI features",
-      "text": "When you use an AI feature, the text it needs (for example a material's content or your answer) is sent to the AI provider for that one request: Anthropic, OpenAI or Google."
+      "text": "When you use an AI feature — questions and summaries, word explanations, checks of essays, sentences or definitions — the text it needs (such as the material, your answer, or your sentence together with the word) is sent to an AI provider for that request only: Anthropic, OpenAI or Google. The result of a check is kept in your account, so you can come back to the corrections and turn them into cards."
     },
     "services": {
       "title": "Who helps run the site",
-      "text": "Supabase (sign-in), Microsoft Azure (server and database), Vercel (website), Resend (emails), Sentry (error reports), Google (visit statistics, only with consent), Stripe (payments, only if you buy a plan; we never see card details) and the AI providers above. Voice input uses your browser's speech recognition: to turn speech into text the browser may send the audio to its provider (Google in Chrome). We never receive or store the audio, only the finished text."
+      "text": "Supabase (sign-in), Microsoft Azure (server and database), Vercel (website), Resend (emails), Telegram (bot messages, only if you connect it), Sentry (error reports), Google (visit statistics, only with consent), Stripe (payments, only if you buy a plan; we never see your card details) and the AI providers above. Voice input uses your browser's speech recognition: to turn speech into text, the browser may send the audio to its own provider (in Chrome that is Google). We don't receive or keep the audio, only the finished text."
     },
     "rights": {
       "title": "Your data, your choice",
-      "text": "On the Account page you can download everything we keep about you or delete your account for good. Reminder emails can be turned off in the statistics page settings."
+      "text": "On the Account page you can download everything we keep about you (including groups, onboarding answers and sentence checks) or delete your account for good. Almost everything can be corrected right in the app. Email and Telegram reminders, and nudges from group members, are turned on and off in the notification settings on the statistics page. If you think we handle your data wrongly, you can complain to Datatilsynet, the Norwegian Data Protection Authority."
     },
     "contact": {
       "title": "Questions",
       "text": "The data controller is {{name}}, a sole proprietorship (enkeltpersonforetak) registered in Norway, organisation number {{orgNumber}}. Questions about your data: email us or write through the feedback form on the home page."
     },
     "contents": "Contents",
-    "toAccount": "Go to your account"
+    "toAccount": "Go to your account",
+    "groups": {
+      "title": "Study groups",
+      "text": "In a group, the other members see your nickname, when you joined, whether you have studied today, your streak, points and place in the group ranking. They don't see your answers, words or notes: everyone studies in their own copy of the material. If you start a group on your own material, the members get a copy of it with its notes, questions and words, and those copies stay with them even if you leave or delete your account. Members can send you one of a few ready-made nudge phrases; you can turn that off in your notification settings. You can leave a group at any time, and your copy of the material with its progress stays with you."
+    },
+    "telegram": {
+      "title": "Telegram",
+      "text": "If you connect our Telegram bot, we keep your chat id and when you connected. The bot sends only what you turn on: reminders, summaries and news from your groups (which may include members' nicknames). These messages go through Telegram and are also covered by its privacy policy. You can disconnect the bot in your notification settings or with /stop, and the chat id is then deleted."
+    },
+    "retention": {
+      "title": "How long, and on what basis",
+      "text": "Your account and what you create are needed for Studytracker to work for you, so they are kept while your account exists. Visit statistics are collected only with your consent. Error reports and abuse protection are our legitimate interest in keeping the site safe. When you delete your account, we delete your data. Records of payments, AI costs and credits stay for accounting, with no link to you. A group on a library material you started passes to its longest-standing member; your other groups are deleted. Technical records such as Telegram update ids are kept for a few days."
+    }
   },
   "calendar": {
     "previousMonth": "Previous month",
@@ -3033,13 +3045,14 @@
         "eyebrow": "Basics",
         "title": "A material is the heart of it all",
         "lead": "Everything you study lives in a material: its text, notes, dictionaries, questions and attempts.",
-        "how": "Press “+” in the materials list, give it a name, pick a type and status. Paste the text yourself or import an article from a link.",
+        "how": "Tap \"+\" in the materials list, give it a name and pick a type and status. Under the type you see what you start with: a lecture with notes, a book with \"Chapter 1\", a course with a dictionary, a test with a 30-minute timer. Paste the text yourself or import an article from a link.",
         "where": "Materials → “+” at the top of the list.",
         "why": "When everything about one topic sits together, reviewing and testing yourself is far easier.",
         "tips": [
-          "Give a material a subject: the list is easier to filter and statistics show your weakest subjects.",
-          "Search by the name of a material, note or subject; the / key puts the cursor straight into the search.",
-          "Fold the list away to give the text more room."
+          "A new material opens where it makes sense to start: its text, a note, the dictionary or the questions.",
+          "Give a material a subject: the list is easier to filter and your weakest subjects show in the statistics.",
+          "Search by material, note or subject name — the / key puts the cursor in the search.",
+          "Not sure where to start? \"Set Studytracker up for you\" in your account settings picks a first material."
         ]
       },
       "notes": {
@@ -3120,9 +3133,10 @@
         "where": "A material → a dictionary → the “Flashcards” tab.",
         "why": "Spaced repetition shows a word right when you are about to forget it.",
         "tips": [
-          "“Don't know” or “Unsure” opens a mini quiz: the next word comes once you answer it right.",
-          "Swipe the cards or press ← ↓ →; space flips the card.",
-          "The ✨ button next to a word shows how it is used in everyday life: examples with translations, common combinations and a tip."
+          "\"Don't know\" or \"Not sure\" opens a mini quiz: the next word comes after the right answer.",
+          "Swipe the cards or press ← ↓ →; the space bar flips a card.",
+          "The ✨ button next to a word shows how it's used in real life: examples with translations, common pairings and a tip.",
+          "Want to write words, not just recognise them? Pick the Type the word or With AI exercise — see the section below."
         ]
       },
       "lookup": {
@@ -3186,7 +3200,8 @@
         "where": "Navigation → “Library”. It is open even without signing in.",
         "why": "No need to start from scratch: take something ready and practise right away.",
         "tips": [
-          "You can also propose your own material for the library."
+          "Filter by the material's language; each card shows its language, level and the exam it prepares for.",
+          "You can suggest your own material for the library too — with its language and level."
         ]
       },
       "share": {
@@ -3258,13 +3273,14 @@
         "short": "Reminders",
         "eyebrow": "Every day",
         "title": "Reminders that don't nag",
-        "lead": "In the morning, what's due; in the evening, if your streak is at risk; on Monday, a weekly summary. In the app and by email, as you choose.",
-        "how": "On the “Statistics” page, in “Reminders and digests”, switch on the ones you want and pick the time. Remove what you don't need with × or “Clear all”.",
+        "lead": "In the morning, what's due; in the evening, if your streak is at risk; on Monday, your week in numbers. In the app, by email or in Telegram — your choice.",
+        "how": "On the Statistics page, in \"Reminders and digests\", turn on what you want and pick the time. To get them in Telegram, tap \"Connect\" there and press Start in the bot.",
         "where": "“Statistics” → “Reminders and digests”.",
         "why": "Regularity matters more than length: a short nudge at the right moment keeps the habit.",
         "tips": [
-          "Reminders follow your time zone.",
-          "A deleted notification won't come back for the same day."
+          "Reminders follow your time zone, and only come if you haven't studied yet today.",
+          "The bot knows /today, /streak, /settings and /stop — the last one disconnects it.",
+          "A deleted notification won't come back the same day."
         ]
       },
       "plans": {
@@ -3279,6 +3295,36 @@
           "Quotas renew with each billing period (monthly on Free); failed requests aren't counted.",
           "A promo code is entered on Stripe's payment page.",
           "Credits never expire; podcasts and video always ask before spending credits."
+        ]
+      },
+      "exercises": {
+        "short": "Word exercises",
+        "eyebrow": "Words",
+        "title": "Type it, use it, explain it",
+        "lead": "Before a card session, pick the exercise: Cards, Type the word, Mixed or With AI. The better you know a word, the harder the task.",
+        "how": "In Type the word you see the translation and type the word, with its article if it has one. A small slip or a missing accent counts as \"almost\". In With AI you write a sentence with the word or explain it in your own words, and AI marks the mistakes like in an essay. Mixed gives new words as cards, known ones to type, and well-known ones as AI exercises.",
+        "where": "Dictionary → \"Exercise\" above the start buttons.",
+        "why": "Recognising a word is easier than recalling and using it. Writing is exactly what you'll need in an exam and in real life.",
+        "tips": [
+          "Choose the dictionary's language in its header: letters like ä, ø and ß appear under the field, and the language rules handle articles and capitals.",
+          "Think your answer was right? Tap \"My answer is right too\": the word goes into your schedule as known, but earns no group points.",
+          "Add other right answers to a word in the \"Other right answers\" field.",
+          "AI exercises use your \"Words with AI\" units. When they run out, the session simply carries on with typing."
+        ]
+      },
+      "groups": {
+        "short": "Groups",
+        "eyebrow": "Together",
+        "title": "Study groups",
+        "lead": "Study one material together: a shared streak, a weekly ranking and a gentle nudge for whoever hasn't studied today.",
+        "how": "On the material page, in \"Study together\", start a group and share the invite link. Every member gets their own copy of the material: progress and answers stay their own. The big Study button on the group page takes you straight to the questions or words.",
+        "where": "Material → \"Study together\"; your groups are on Today.",
+        "why": "When others count on you, skipping a day is harder. And a little competition adds some fun.",
+        "tips": [
+          "Points: 10 for a day of study plus one for every first right answer that day, up to 20. Repeating the same thing earns nothing.",
+          "The shared streak holds when everyone studied, or at least half — the group's owner picks which.",
+          "Members see your nickname, streak and points, never your answers, words or notes.",
+          "Don't want nudges? Turn them off in your notification settings."
         ]
       }
     },
@@ -3396,7 +3442,7 @@
         },
         "private": {
           "q": "Who can see my materials?",
-          "a": "Only you. You can share with a link that gives a separate copy, or propose a material for the library."
+          "a": "Only you. You can share a link that gives a separate copy, suggest the material for the library, or start a group on it — then every member gets their own copy."
         },
         "quota": {
           "q": "What if my AI limit runs out?",
@@ -3404,11 +3450,19 @@
         },
         "export": {
           "q": "How do I take my data with me?",
-          "a": "Your account has an export: a ZIP with all your materials, notes, questions and dictionaries, plus a word table for Anki."
+          "a": "Your account has an export: a ZIP with everything we keep about you — materials, notes, questions, dictionaries, essays and groups — plus a word table for Anki."
         },
         "languages": {
           "q": "Which languages does Studytracker speak?",
           "a": "The interface is in Ukrainian, English and Norwegian. AI explanations come in any of 11 languages, and you can learn anything."
+        },
+        "groups": {
+          "q": "What do the other members of my group see?",
+          "a": "Your nickname, whether you studied today, your streak, points and place in the ranking. Only you see your answers, words and notes: everyone studies in their own copy of the material."
+        },
+        "telegram": {
+          "q": "Why connect Telegram?",
+          "a": "So reminders and group news reach you where you already are every day. The bot sends only what you turn on, and you can disconnect it in your notification settings or with /stop."
         }
       }
     },
@@ -3427,6 +3481,19 @@
       "essay": {
         "title": "Essay",
         "text": "Pick a topic, write the text and get a score on four criteria with specific corrections."
+      }
+    },
+    "demo": {
+      "exercises": {
+        "typing": "Type the word",
+        "almost": "Almost!",
+        "sentence": "Sentence with the word"
+      },
+      "groups": {
+        "streak_one": "{{count}} day together",
+        "streak_other": "{{count}} days together",
+        "today": "Today {{done}} of {{total}}",
+        "points": "{{count}} pts"
       }
     }
   },
