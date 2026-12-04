@@ -2828,11 +2828,11 @@
   },
   "privacy": {
     "title": "Personvern",
-    "updated": "Oppdatert 19. november 2026",
+    "updated": "Oppdatert 4. desember 2026",
     "intro": "Studytracker lagrer bare det som trengs for å hjelpe deg å lære. Her er hva det er, hvem som hjelper til med å drive nettstedet, og hvordan du tar med eller sletter dataene dine.",
     "data": {
       "title": "Hva vi lagrer",
-      "text": "E-posten din fra innloggingen; det du lager: materialer, notater, tegninger, spørsmål, ordbøker, forsøk og repetisjonshistorikk; og innstillingene dine, som tidssone og språk. Ingen andre ser materialene dine med mindre du deler en lenke eller publiserer i biblioteket."
+      "text": "E-posten din fra innloggingen; det du lager: materialer, notater, tegninger, spørsmål, ordbøker, tekster, forsøk, repetisjonshistorikk og setningene og definisjonene du skriver i ordøvelser; innstillinger som tidssone, språk og kallenavn; svarene dine på «Tilpass Studytracker for deg» (hva du lærer, hvorfor, nivå, eksamensdato), hvis du gir dem. Ingen ser materialene dine før du deler en lenke, publiserer dem i biblioteket eller starter en gruppe på dem."
     },
     "analytics": {
       "title": "Besøksstatistikk",
@@ -2843,23 +2843,35 @@
       "text": "Når noe går galt, sendes tekniske detaljer om feilen til Sentry (servere i EU) slik at vi kan rette den. Vercel Speed Insights måler hvor raskt sidene lastes, uten informasjonskapsler og uten å identifisere deg."
     },
     "ai": {
-      "title": "KI-funksjoner",
-      "text": "Når du bruker en KI-funksjon, sendes teksten den trenger (for eksempel innholdet i et materiale eller svaret ditt) til KI-leverandøren bare for den ene forespørselen: Anthropic, OpenAI eller Google."
+      "title": "AI-funksjoner",
+      "text": "Når du bruker en AI-funksjon — spørsmål og sammendrag, ordforklaringer, sjekk av tekster, setninger eller definisjoner — sendes teksten den trenger (for eksempel materialet, svaret ditt eller setningen din sammen med ordet) til en AI-leverandør kun for den forespørselen: Anthropic, OpenAI eller Google. Resultatet av en sjekk lagres på kontoen din, så du kan gå tilbake til rettelsene og lage kort av dem."
     },
     "services": {
       "title": "Hvem som hjelper til",
-      "text": "Supabase (innlogging), Microsoft Azure (server og database), Vercel (nettsted), Resend (e-post), Sentry (feilrapporter), Google (besøksstatistikk, bare med samtykke), Stripe (betaling, bare hvis du kjøper et abonnement; vi ser aldri kortopplysningene) og KI-leverandørene over. Taleinndata bruker talegjenkjenningen i nettleseren din: for å gjøre tale om til tekst kan nettleseren sende lyden til leverandøren sin (Google i Chrome). Vi mottar eller lagrer aldri lyden, bare den ferdige teksten."
+      "text": "Supabase (innlogging), Microsoft Azure (server og database), Vercel (nettsted), Resend (e-post), Telegram (meldinger fra boten, bare hvis du kobler den til), Sentry (feilrapporter), Google (besøksstatistikk, bare med samtykke), Stripe (betaling, bare hvis du kjøper et abonnement; vi ser aldri kortopplysningene) og AI-leverandørene over. Taleinndata bruker nettleserens talegjenkjenning: for å gjøre tale om til tekst kan nettleseren sende lyden til sin egen leverandør (i Chrome er det Google). Vi mottar eller lagrer ikke lyden, bare den ferdige teksten."
     },
     "rights": {
       "title": "Dine data, ditt valg",
-      "text": "På Konto-siden kan du laste ned alt vi lagrer om deg eller slette kontoen for godt. Påminnelser på e-post slås av i innstillingene på statistikksiden."
+      "text": "På kontosiden kan du laste ned alt vi lagrer om deg (også grupper, svar fra oppstarten og setningssjekker) eller slette kontoen for godt. Nesten alt kan rettes direkte i appen. Påminnelser på e-post og i Telegram, og oppmuntringer fra gruppemedlemmer, slås av og på i varslingsinnstillingene på statistikksiden. Mener du at vi behandler dataene dine feil, kan du klage til Datatilsynet."
     },
     "contact": {
       "title": "Spørsmål",
       "text": "Behandlingsansvarlig er {{name}}, et enkeltpersonforetak registrert i Norge, organisasjonsnummer {{orgNumber}}. Spørsmål om dataene dine: send oss en e-post eller skriv via tilbakemeldingsskjemaet på forsiden."
     },
     "contents": "Innhold",
-    "toAccount": "Gå til kontoen"
+    "toAccount": "Gå til kontoen",
+    "groups": {
+      "title": "Studiegrupper",
+      "text": "I en gruppe ser de andre medlemmene kallenavnet ditt, når du ble med, om du har studert i dag, streaken din, poengene og plasseringen din i gruppen. Svarene, ordene og notatene dine ser de ikke: alle studerer i sin egen kopi av materialet. Starter du en gruppe på ditt eget materiale, får medlemmene en kopi av det med notater, spørsmål og ord, og kopiene blir hos dem selv om du forlater gruppen eller sletter kontoen. Medlemmer kan sende deg en av noen ferdige oppmuntringsfraser; det kan du slå av i varslingsinnstillingene. Du kan forlate en gruppe når som helst, og din kopi av materialet med framgangen blir hos deg."
+    },
+    "telegram": {
+      "title": "Telegram",
+      "text": "Kobler du til Telegram-boten vår, lagrer vi chat-id-en din og når du koblet til. Boten sender bare det du slår på: påminnelser, oppsummeringer og nytt fra gruppene dine (som kan inneholde medlemmenes kallenavn). Meldingene går gjennom Telegram og omfattes også av Telegrams personvernregler. Du kan koble fra boten i varslingsinnstillingene eller med /stop, og da slettes chat-id-en."
+    },
+    "retention": {
+      "title": "Hvor lenge, og på hvilket grunnlag",
+      "text": "Kontoen og det du lager trengs for at Studytracker skal fungere for deg, så det lagres så lenge kontoen finnes. Besøksstatistikk samles bare inn med ditt samtykke. Feilrapporter og beskyttelse mot misbruk er vår berettigede interesse i at nettstedet er trygt. Når du sletter kontoen, sletter vi dataene dine. Opplysninger om betaling, AI-kostnader og kreditter beholdes for regnskapet, men uten kobling til deg. En gruppe på et bibliotekmateriale som du startet, går over til medlemmet som har vært med lengst; de andre gruppene dine slettes. Tekniske opplysninger som Telegram-oppdaterings-id-er lagres i noen dager."
+    }
   },
   "calendar": {
     "previousMonth": "Forrige måned",
@@ -3010,7 +3022,7 @@
       "check": "Test deg selv",
       "words": "Ord",
       "daily": "Hver dag",
-      "together": "Sammen og med KI",
+      "together": "Sammen og med AI",
       "more": "Mer",
       "media": "Lyd og video"
     },
@@ -3033,13 +3045,14 @@
         "eyebrow": "Grunnleggende",
         "title": "Materialet er hjertet i alt",
         "lead": "Alt du studerer, bor i et materiale: tekst, notater, ordlister, spørsmål og forsøk.",
-        "how": "Trykk «+» i materiallisten, gi det et navn, velg type og status. Lim inn teksten selv eller importer en artikkel fra en lenke.",
+        "how": "Trykk «+» i materiallisten, gi det et navn og velg type og status. Under typen ser du hva du starter med: en forelesning med notater, en bok med «Kapittel 1», et kurs med en ordbok, en test med 30-minutters tidtaker. Lim inn teksten selv eller importer en artikkel fra en lenke.",
         "where": "Materialer → «+» øverst i listen.",
         "why": "Når alt om ett tema ligger samlet, er det mye enklere å repetere og teste seg selv.",
         "tips": [
-          "Gi materialet et fag: listen blir lettere å filtrere, og statistikken viser de svakeste fagene.",
-          "Søk etter navnet på et materiale, notat eller fag; tasten / setter markøren rett i søket.",
-          "Listen kan skjules for å gi teksten mer plass."
+          "Et nytt materiale åpnes der det er lurt å begynne: teksten, et notat, ordboken eller spørsmålene.",
+          "Gi materialet et fag: da er listen lettere å filtrere, og de svakeste fagene vises i statistikken.",
+          "Søk etter navn på materiale, notat eller fag — tasten / setter markøren i søket.",
+          "Usikker på hvor du skal begynne? «Tilpass Studytracker for deg» i kontoinnstillingene velger et første materiale."
         ]
       },
       "notes": {
@@ -3120,9 +3133,10 @@
         "where": "Et materiale → en ordliste → fanen «Kort».",
         "why": "Repetisjon med mellomrom viser et ord akkurat når du er i ferd med å glemme det.",
         "tips": [
-          "«Vet ikke» eller «Usikker» åpner en miniquiz: neste ord kommer når du svarer riktig.",
+          "«Kan ikke» eller «Usikker» åpner en miniquiz: neste ord kommer etter riktig svar.",
           "Sveip kortene eller trykk ← ↓ →; mellomrom snur kortet.",
-          "✨-knappen ved et ord viser hvordan det brukes i hverdagen: eksempler med oversettelse, vanlige ordforbindelser og et tips."
+          "✨-knappen ved et ord viser hvordan det brukes i virkeligheten: eksempler med oversettelse, vanlige kombinasjoner og et tips.",
+          "Vil du skrive ordene, ikke bare kjenne dem igjen? Velg øvelsen Skriv ordet eller Med AI — se avsnittet under."
         ]
       },
       "lookup": {
@@ -3186,7 +3200,8 @@
         "where": "Navigasjonen → «Bibliotek». Det er åpent også uten innlogging.",
         "why": "Du trenger ikke begynne fra null: ta noe ferdig og øv med en gang.",
         "tips": [
-          "Du kan også foreslå ditt eget materiale til biblioteket."
+          "Filtrer på materialets språk; hvert kort viser språk, nivå og eksamenen det forbereder til.",
+          "Du kan også foreslå ditt eget materiale til biblioteket — med språk og nivå."
         ]
       },
       "share": {
@@ -3258,13 +3273,14 @@
         "short": "Påminnelser",
         "eyebrow": "Hver dag",
         "title": "Påminnelser som ikke maser",
-        "lead": "Om morgenen, hva som skal repeteres; om kvelden, om rekken er i fare; på mandag, en ukesoppsummering. I appen og på e-post, slik du vil.",
-        "how": "På siden «Statistikk», i «Påminnelser og sammendrag», slår du på de du vil ha og velger tid. Fjern det du ikke trenger med × eller «Fjern alle».",
+        "lead": "Om morgenen hva som venter, om kvelden om streaken er i fare, på mandag uka i tall. I appen, på e-post eller i Telegram — du velger.",
+        "how": "På statistikksiden, under «Påminnelser og sammendrag», slår du på det du vil ha og velger tidspunkt. For å få dem i Telegram trykker du «Koble til» der og Start i boten.",
         "where": "«Statistikk» → «Påminnelser og sammendrag».",
         "why": "Regelmessighet betyr mer enn lengde: et kort dytt i rett øyeblikk holder vanen.",
         "tips": [
-          "Påminnelsene følger tidssonen din.",
-          "Et slettet varsel kommer ikke tilbake for samme dag."
+          "Påminnelser følger tidssonen din, og kommer bare hvis du ikke har studert ennå i dag.",
+          "Boten kan /today, /streak, /settings og /stop — den siste kobler den fra.",
+          "Et slettet varsel kommer ikke tilbake samme dag."
         ]
       },
       "plans": {
@@ -3279,6 +3295,36 @@
           "Kvotene fornyes med hver betalingsperiode (månedlig på Free); mislykkede forespørsler telles ikke.",
           "En kampanjekode legges inn på Stripes betalingsside.",
           "Kreditter utløper aldri; podkaster og video spør alltid før de bruker kreditter."
+        ]
+      },
+      "exercises": {
+        "short": "Ordøvelser",
+        "eyebrow": "Ord",
+        "title": "Skriv ordet, bruk det, forklar det",
+        "lead": "Før en kortøkt velger du øvelse: Kort, Skriv ordet, Blandet eller Med AI. Jo bedre du kan et ord, jo vanskeligere blir oppgaven.",
+        "how": "I Skriv ordet ser du oversettelsen og skriver ordet, med artikkel hvis det har en. En liten feil eller et manglende aksenttegn teller som «nesten». I Med AI skriver du en setning med ordet eller forklarer det med egne ord, og AI markerer feilene som i en tekst. Blandet gir nye ord som kort, kjente ord å skrive og godt kjente ord som AI-øvelser.",
+        "where": "Ordbok → «Øvelse» over startknappene.",
+        "why": "Å kjenne igjen et ord er lettere enn å huske og bruke det. Å skrive er akkurat det du trenger på eksamen og i livet.",
+        "tips": [
+          "Velg ordbokens språk øverst i ordboken: da dukker bokstaver som ä, ø og ß opp under feltet, og språkreglene tar hensyn til artikler og store bokstaver.",
+          "Mener du svaret var riktig? Trykk «Svaret mitt er også riktig»: ordet går inn i planen som kjent, men gir ikke poeng i gruppen.",
+          "Andre riktige svar legger du til i feltet «Andre riktige svar» på ordet.",
+          "AI-øvelser bruker «Ord med AI». Når de er brukt opp, fortsetter økten bare med skriving."
+        ]
+      },
+      "groups": {
+        "short": "Grupper",
+        "eyebrow": "Sammen",
+        "title": "Studiegrupper",
+        "lead": "Studer ett materiale sammen: en felles streak, en ukentlig rangering og et lite dytt til den som ikke har studert i dag.",
+        "how": "På materialsiden, under «Studer sammen», starter du en gruppe og deler invitasjonslenken. Hvert medlem får sin egen kopi av materialet: framgang og svar er deres egne. Den store Studer-knappen på gruppesiden tar deg rett til spørsmålene eller ordene.",
+        "where": "Materiale → «Studer sammen»; gruppene dine ligger på «I dag».",
+        "why": "Når andre regner med deg, er det vanskeligere å hoppe over en dag. Og litt konkurranse gjør det morsommere.",
+        "tips": [
+          "Poeng: 10 for en dag med studier pluss ett for hvert første riktige svar den dagen, opptil 20. Å gjenta det samme gir ingenting.",
+          "Den felles streaken holder når alle har studert, eller minst halvparten — det velger eieren av gruppen.",
+          "Medlemmer ser kallenavnet, streaken og poengene dine, aldri svarene, ordene eller notatene dine.",
+          "Vil du ikke ha dytt? Slå dem av i varslingsinnstillingene."
         ]
       }
     },
@@ -3396,7 +3442,7 @@
         },
         "private": {
           "q": "Hvem kan se materialene mine?",
-          "a": "Bare du. Du kan dele med en lenke som gir en egen kopi, eller foreslå et materiale til biblioteket."
+          "a": "Bare du. Du kan dele en lenke som gir en egen kopi, foreslå materialet til biblioteket eller starte en gruppe på det — da får hvert medlem sin egen kopi."
         },
         "quota": {
           "q": "Hva om KI-grensen min er brukt opp?",
@@ -3404,11 +3450,19 @@
         },
         "export": {
           "q": "Hvordan tar jeg med meg dataene mine?",
-          "a": "Kontoen har eksport: en ZIP med alle materialer, notater, spørsmål og ordlister, pluss en ordtabell for Anki."
+          "a": "Kontoen har en eksport: en ZIP med alt vi lagrer om deg — materialer, notater, spørsmål, ordbøker, tekster og grupper — pluss en ordtabell for Anki."
         },
         "languages": {
           "q": "Hvilke språk snakker Studytracker?",
-          "a": "Grensesnittet finnes på ukrainsk, engelsk og norsk. KI-forklaringer kan komme på ett av 11 språk, og du kan lære hva som helst."
+          "a": "Grensesnittet er på ukrainsk, engelsk og norsk. AI-forklaringer kan komme på ett av 11 språk, og du kan lære hva som helst."
+        },
+        "groups": {
+          "q": "Hva ser de andre i gruppen min?",
+          "a": "Kallenavnet ditt, om du har studert i dag, streaken, poengene og plasseringen din. Bare du ser svarene, ordene og notatene dine: alle studerer i sin egen kopi av materialet."
+        },
+        "telegram": {
+          "q": "Hvorfor koble til Telegram?",
+          "a": "Så påminnelser og nytt fra gruppene når deg der du allerede er hver dag. Boten sender bare det du slår på, og du kan koble den fra i varslingsinnstillingene eller med /stop."
         }
       }
     },
@@ -3427,6 +3481,19 @@
       "essay": {
         "title": "Essay",
         "text": "Velg et tema, skriv teksten og få poeng på fire kriterier med konkrete rettelser."
+      }
+    },
+    "demo": {
+      "exercises": {
+        "typing": "Skriv ordet",
+        "almost": "Nesten!",
+        "sentence": "Setning med ordet"
+      },
+      "groups": {
+        "streak_one": "{{count}} dag sammen",
+        "streak_other": "{{count}} dager sammen",
+        "today": "I dag {{done}} av {{total}}",
+        "points": "{{count}} p."
       }
     }
   },

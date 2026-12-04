@@ -5,12 +5,15 @@ import {
   LuArrowRight,
   LuBug,
   LuChartColumn,
+  LuClock,
   LuDatabase,
   LuMail,
   LuMessageCircle,
   LuServer,
   LuShieldCheck,
+  LuSend,
   LuSparkles,
+  LuUsers,
 } from "react-icons/lu";
 import { OPERATOR } from "@/shared/config";
 import { getServerT } from "@/shared/i18n/server";
@@ -30,7 +33,10 @@ const SECTIONS = [
   { key: "analytics", icon: LuChartColumn },
   { key: "errors", icon: LuBug },
   { key: "ai", icon: LuSparkles },
+  { key: "groups", icon: LuUsers },
+  { key: "telegram", icon: LuSend },
   { key: "services", icon: LuServer },
+  { key: "retention", icon: LuClock },
   { key: "rights", icon: LuShieldCheck },
   { key: "contact", icon: LuMessageCircle },
 ] as const satisfies readonly { key: string; icon: IconType }[];
