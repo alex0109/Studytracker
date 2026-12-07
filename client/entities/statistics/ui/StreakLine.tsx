@@ -9,13 +9,14 @@ import { useStatisticsStudyStreak } from "../hooks";
 const DAYS = 7;
 
 // One quiet line at the top of the study pages: the streak, the last week as seven marks, and whether
-// today already counts. Nothing to press, only something to keep in mind
+// today already counts. Nothing to press, only something to keep in mind, so it stays narrow: across a
+// whole page its three parts drifted far apart
 export const StreakLine: FC<{ className?: string }> = ({ className }) => {
   const { t } = useTranslation();
   const { statisticsStudyStreakData: streak } = useStatisticsStudyStreak();
 
   // The same height while loading, so the page doesn't jump
-  if (!streak) return <div aria-hidden className={cn("h-11 w-full", className)} />;
+  if (!streak) return <div aria-hidden className={cn("h-11 w-full max-w-lg", className)} />;
 
   const days = streak.recentDays.slice(-DAYS);
   const frozen = (streak.recentFrozenDays ?? []).slice(-DAYS);
@@ -24,7 +25,7 @@ export const StreakLine: FC<{ className?: string }> = ({ className }) => {
   return (
     <div
       className={cn(
-        "flex h-11 w-full items-center gap-3 rounded-full border border-neutral-200 bg-white/80 px-4 backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/80",
+        "flex h-11 w-full max-w-lg items-center gap-3 rounded-full border border-neutral-200 bg-white/80 px-4 backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/80",
         className,
       )}
     >
@@ -42,7 +43,7 @@ export const StreakLine: FC<{ className?: string }> = ({ className }) => {
               key={index}
               aria-label={isToday ? t(studied ? "streakLine.todayDone" : "streakLine.todayOpen") : undefined}
               className={cn(
-                "h-1.5 w-3 rounded-full sm:w-7",
+                "h-1.5 w-3 rounded-full sm:w-5",
                 studied
                   ? "bg-orange-500"
                   : frozen[index]

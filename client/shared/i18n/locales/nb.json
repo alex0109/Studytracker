@@ -1,8 +1,8 @@
 {
   "meta": {
-    "description": "Bygg kunnskap, forsterk den og gjør den varig.",
-    "landingTitle": "Studytracker — bygg kunnskap, forsterk den og gjør den varig",
-    "landingDescription": "Gjør materialer om til notater, spørsmål og kort. Selvforsvar, spredt repetisjon med FSRS og statistikk viser hva du faktisk husker.",
+    "description": "Gjør det du leser og ser om til spørsmål og ord, og kan det fortsatt en måned senere.",
+    "landingTitle": "Studytracker — spredt repetisjon for det du leser og ser",
+    "landingDescription": "Gjør artikler, forelesninger og YouTube-videoer om til spørsmål og kort. Spredt repetisjon med FSRS henter dem fram rett før du glemmer. Gratis.",
     "libraryTitle": "Bibliotek med læremateriell: språk, programmering, KI",
     "libraryDescription": "Gratis, kontrollert læremateriell: regler, ord og tester i språk, programmering og arbeid med KI. Les uten konto, eller legg det til hos deg og repeter.",
     "libraryItemDescription": "{{title}}: læremateriell i Studytracker-biblioteket. Les det gratis, legg det til hos deg og repeter.",
@@ -76,88 +76,102 @@
     "done": "Ferdig"
   },
   "landing": {
-    "hero": {
-      "badge": "Et læringssystem, ikke en notatbok",
-      "line1": "Bygg kunnskap.",
-      "line2": "Forsterk den.",
-      "line3": "Gjør den varig.",
-      "text": "Studytracker er et system som bygger opp, forsterker og styrker det du lærer. Samle materialer, gjør dem om til spørsmål og flashkort, skriv essay og få dem sjekket, forsvar kunnskapen din og se nøyaktig hvor den fortsatt sprekker.",
-      "openMaterials": "Åpne materialene mine",
-      "start": "Begynn å vokse",
-      "howItWorks": "Se hvordan det fungerer"
+    "top": {
+      "title": "Lær det i dag. Kan det fortsatt om en måned.",
+      "lead": "Studytracker gjør en artikkel, en forelesning eller en YouTube-video om til spørsmål og ord, og henter hvert av dem fram rett før du ville glemt det. Nedenfor: de første 30 dagene med én artikkel.",
+      "start": "Kom i gang gratis",
+      "openToday": "Åpne I dag",
+      "library": "Se biblioteket",
+      "libraryNote": "uten konto"
     },
-    "preview": {
-      "showWord": "Vis ordet",
-      "showTranslation": "Vis oversettelsen",
-      "attemptScore": "Poeng for forsøket",
-      "weights": "vanskelig ×3 · middels ×2 · lett ×1",
-      "streak": "12 dager på rad",
-      "lastTwoWeeks": "siste to uker"
+    "timeline": {
+      "day": "dag {{day}}",
+      "dayWord": "dag",
+      "today": "i dag",
+      "rulerLabel": "De første 30 dagene",
+      "tags": {
+        "start": "start",
+        "review": "repetisjon",
+        "group": "gruppe",
+        "stats": "statistikk",
+        "you": "din tur"
+      }
     },
-    "loop": {
-      "eyebrow": "Ideen",
-      "title": "Én sirkel. Tre verb.",
-      "text": "Notater alene blekner. Studytracker holder kunnskapen i bevegelse gjennom en sirkel som bygger den, forsterker den og gjør den sterkere hver gang du kommer tilbake.",
-      "steps": {
-        "grow": {
-          "verb": "Bygg",
-          "text": "Gi alt du lærer et sted å bo: en artikkel, en forelesning, en samling nye ord. Kunnskapsbasen din starter her."
-        },
-        "reinforce": {
-          "verb": "Forsterk",
-          "text": "Gjør det om til spørsmål og kort. Å hente et svar fra hukommelsen gjør det sterkere enn å lese det på nytt."
-        },
-        "strengthen": {
-          "verb": "Styrk",
-          "text": "Forsvar det du kan, få en ærlig poengsum og se hvilke temaer som slår sprekker. Gå så tilbake og bygg akkurat dem."
-        }
+    "first": {
+      "label": "Et spørsmål fra artikkelen. Prøv det:",
+      "hint": "Svar, så viser linjalen under når spørsmålet kommer tilbake.",
+      "next": "Det kommer tilbake i morgen, så om tre dager, så om åtte, og stadig sjeldnere så lenge du husker det.",
+      "again": "Det kommer tilbake i morgen, og oftere, helt til du svarer riktig."
+    },
+    "days": {
+      "d1": {
+        "title": "Forsvar det du har lært",
+        "text": "Selvforsvar stiller materialets spørsmål i tilfeldig rekkefølge. Si hvor sikker du er, og få en ærlig poengsum fra 0 til 100."
       },
-      "footer": "Svake punkter fra «Styrk» blir det neste du bygger. Sirkelen stopper aldri, og det gjør ikke fremgangen din heller."
+      "d4": {
+        "title": "«I dag» henter det fram",
+        "text": "Én kort kø om dagen fra alle ordlister og materialer, med bare det som skal repeteres."
+      },
+      "d7": {
+        "title": "Gruppen gir deg et dytt",
+        "text": "Lag en gruppe rundt et materiale og send lenken. Velg én felles rekke som bare fortsetter hvis alle studerer den dagen, eller la alle ha sin egen.",
+        "group": "Biologieksamen"
+      },
+      "d12": {
+        "title": "Spørsmålet fra dag 0 er tilbake",
+        "text": "Hver repetisjon du får til, skyver den neste lenger unna. Jo bedre du kan det, jo sjeldnere spør det.",
+        "intervals": "Dager til neste repetisjon",
+        "interval_one": "{{count}} dag",
+        "interval_other": "{{count}} dager",
+        "next": "neste"
+      },
+      "d30": {
+        "title": "Se hva som sitter",
+        "text": "Statistikken viser treffsikkerhet, rekke, hvor godt selvtilliten stemmer med virkeligheten og temaet du bør styrke neste gang.",
+        "with": "Med Studytracker",
+        "without": "Uten repetisjon",
+        "estimate": "Hvor mye av dette eksempelet du ville husket på dag 30, ifølge FSRS-hukommelsesmodellen."
+      }
     },
-    "entities": {
-      "materials": "Materialer",
-      "notes": "Notater",
-      "dictionaries": "Ordlister",
-      "questions": "Spørsmål",
-      "flashcards": "Kort",
-      "selfDefending": "Selvforsvar",
-      "score": "Poeng",
-      "statistics": "Statistikk"
-    },
-    "how": {
-      "eyebrow": "Slik fungerer det",
-      "title": "Fra det første notatet til kunnskap som sitter",
-      "text": "Fem steg, ett materiale. Klikk deg gjennom dem, demoene er ekte.",
-      "tabsLabel": "Slik fungerer Studytracker",
-      "stepOf": "Steg {{step}} av {{total}}",
-      "next": "Neste: {{step}}",
-      "steps": {
-        "material": {
-          "label": "Legg til et materiale",
-          "title": "Alt starter med et materiale",
-          "text": "En forelesning, et eksamenstema, en bok, en artikkel, en video eller en prøve. Gi det en status og et fag, og legg til notater, spørsmål og en ordliste."
+    "faq": {
+      "title": "Greit å vite",
+      "items": {
+        "free": {
+          "q": "Er Studytracker gratis?",
+          "a": "Ja. Alt du trenger for å studere, er gratis for alltid. Plus og Duo gir mer KI, podkaster og YouTube-video, og kreditter hjelper når en kvote er brukt opp."
         },
-        "questions": {
-          "label": "Lag spørsmål",
-          "title": "Gjør det om til spørsmål",
-          "text": "Skriv spørsmål med dine egne ord eller la AI lage et utkast, og velg vanskelighetsgrad. Tre typer dekker det meste du trenger å sjekke:"
+        "fsrs": {
+          "q": "Hva er spredt repetisjon, og hva er FSRS?",
+          "a": "Spredt repetisjon henter fram stoff med stadig lengre mellomrom, rett før du ville ha glemt det. FSRS er en moderne algoritme som lærer hvor fort du glemmer hvert ord og spørsmål, og velger dagen det kommer tilbake."
         },
-        "defend": {
-          "label": "Selvforsvar",
-          "title": "Forsvar det du kan",
-          "text": "Selvforsvar er en quiz over spørsmålene i et materiale. De kommer i tilfeldig rekkefølge, og for hvert svar sier du hvor sikker du er. Prøv selv:"
+        "what": {
+          "q": "Hva kan jeg lære med det?",
+          "a": "Alt du lærer av: forelesninger, eksamenstemaer, bøker, artikler, videoer og prøver, og språk med egne ordlister. Lim inn en lenke, skriv egne notater eller legg til et ferdig materiale fra biblioteket."
         },
-        "score": {
-          "label": "Få en poengsum",
-          "title": "En ærlig poengsum",
-          "text": "Hvert svar får 0 til 100. Åpne svar sjekkes først for eksakt treff, så med uskarpt treff, så en skrivefeil koster deg ikke noe; nesten riktige svar med andre ord sjekkes etter mening. Poengsummen for forsøket er et vektet snitt der vanskelige spørsmål teller tre ganger."
+        "account": {
+          "q": "Trenger jeg en konto?",
+          "a": "Ikke for å lese biblioteket: det er åpent for alle. For å lagre materialer, repetere dem og se statistikken din, lager du en gratis konto."
         },
-        "statistics": {
-          "label": "Se det vokse",
-          "title": "Se hva som blir sterkere",
-          "text": "Statistikken følger deg over tid: poengutvikling, studierekke, treffsikkerhet etter vanskelighetsgrad, hvor godt selvtilliten stemmer med virkeligheten og hvilke fag som er svakest."
+        "languages": {
+          "q": "Hvilke språk støttes?",
+          "a": "Appen snakker engelsk, ukrainsk og norsk. Essays sjekkes på engelsk, norsk, tysk, fransk, spansk, italiensk, polsk, portugisisk, svensk, dansk og ukrainsk."
+        },
+        "devices": {
+          "q": "Fungerer det på mobilen?",
+          "a": "Ja. Studytracker kjører i nettleseren på mobil og datamaskin, og du kan legge det til på hjemskjermen som en app."
         }
       }
+    },
+    "closing": {
+      "title": "Din dag 0 er i dag.",
+      "text": "Legg til ett materiale i dag, så viser «I dag»-siden deg i morgen hva du skal repetere."
+    },
+    "hero": {
+      "openMaterials": "Åpne materialene mine",
+      "start": "Begynn å vokse"
+    },
+    "preview": {
+      "streak": "12 dager på rad"
     },
     "demo": {
       "material": {
@@ -240,15 +254,6 @@
       }
     },
     "words": {
-      "eyebrow": "Ordlister og kort",
-      "title": "Ord som sitter.",
-      "text": "Hvert materiale kan ha sin egen ordliste: ord med oversettelse, uttale, ordklasse, eksempler og synonymer. Kortene henter dem fram rett før du ville glemt dem.",
-      "rules": {
-        "dontKnow": "kommer tilbake om et minutt",
-        "unsure": "kommer snart tilbake",
-        "know": "venter lenger hver gang du svarer riktig"
-      },
-      "fsrs": "Repetisjonene planlegges av FSRS, en moderne algoritme for spredt repetisjon som lærer hvor fort du glemmer. Tiden din går til ordene du faktisk sliter med.",
       "hideTranslation": "Skjul oversettelsen av {{term}}",
       "showTranslation": "Vis oversettelsen av {{term}}",
       "deckDone": "Bunken er ferdig",
@@ -257,118 +262,13 @@
       "missed_other": "{{count}} ord er allerede satt opp til å komme tilbake tidligere.",
       "tapHint": "Trykk på kortet for å snu det. I appen kan du også sveipe det."
     },
-    "glossary": {
-      "eyebrow": "Ordliste",
-      "title": "Hver del, på én linje",
-      "text": "Ti ideer, så føler du deg hjemme.",
-      "items": {
-        "material": {
-          "name": "Materiale",
-          "text": "Alt du studerer: en forelesning, et tema, en bok, en artikkel, en video eller en prøve. Har status og ett eller flere fag."
-        },
-        "note": {
-          "name": "Notat",
-          "text": "Din egen tekst eller tegning i et materiale, pluss ett sammendrag av det. Notater kan ha egne spørsmål."
-        },
-        "question": {
-          "name": "Spørsmål",
-          "text": "Åpent, alternativer med ett eller flere riktige svar, eller sant/usant. Lett, middels eller vanskelig."
-        },
-        "dictionary": {
-          "name": "Ordliste",
-          "text": "Ordene i et materiale med oversettelse, uttale, eksempler og synonymer."
-        },
-        "flashcard": {
-          "name": "Kort",
-          "text": "Et ord fra ordlisten i praksis. Svaret ditt avgjør når du ser det igjen."
-        },
-        "selfDefending": {
-          "name": "Selvforsvar",
-          "text": "En quiz over spørsmålene i et materiale, der selvtilliten din registreres for hvert svar."
-        },
-        "score": {
-          "name": "Poeng",
-          "text": "Vektet snitt av svarene dine, 0 til 100. Vanskelige spørsmål teller tre ganger."
-        },
-        "statistics": {
-          "name": "Statistikk",
-          "text": "Utvikling, rekke, treffsikkerhet, kalibrering av selvtillit og de svakeste temaene dine over tid."
-        },
-        "tag": {
-          "name": "Fag",
-          "text": "Grupperer materialer etter fag og viser hvilke fag som trenger mest arbeid."
-        },
-        "essay": {
-          "name": "Essay",
-          "text": "Et notat skrevet til en oppgave. KI gir poeng fra 0 til 100 på fire kriterier og viser konkrete rettelser."
-        }
-      }
-    },
     "cta": {
       "title": "Plant det første frøet i dag.",
       "text": "Legg til ett materiale, still deg selv tre spørsmål og forsvar dem i morgen. Om en uke ser du hva du virkelig kan, og hva du bør bygge videre på.",
       "emblem": "Kunnskap som har fortjent kransen"
     },
     "features": {
-      "eyebrow": "Funksjoner",
-      "title": "Alt som får kunnskap til å sitte",
-      "text": "Fra første ord til eksamen: Studytracker tar seg av rutinen og lar deg konsentrere deg om læringen.",
-      "new": "Nytt",
       "guideLink": "Åpne hele veiledningen",
-      "items": {
-        "essay": {
-          "title": "Essaysjekk",
-          "text": "Lim inn oppgaven, skriv essayet og få en ærlig gjennomgang: poeng for svar på oppgaven, logikk, ordforråd og grammatikk, pluss konkrete rettelser."
-        },
-        "today": {
-          "title": "Daglig repetisjon",
-          "text": "Én kø om dagen fra alle ordlister og materialer: akkurat det som skal repeteres."
-        },
-        "ai": {
-          "title": "KI-hjelper",
-          "text": "Spørsmål fra en tekst, svar sjekket etter innhold, feil og ord forklart, og sammendrag."
-        },
-        "lookup": {
-          "title": "Ord fra hvilken som helst tekst",
-          "text": "Marker et ord i et materiale eller notat: oversettelse, grammatikk og lagring i ordlisten med ett klikk."
-        },
-        "deadlines": {
-          "title": "Frister og kalender",
-          "text": "Sett eksamensdatoen og se hvor mye tid som er igjen og når du studerte."
-        },
-        "library": {
-          "title": "Bibliotek",
-          "text": "Ferdige materialer med spørsmål og ordlister: legg til og begynn å lære med en gang."
-        },
-        "import": {
-          "title": "Import fra lenke",
-          "text": "Lim inn en lenke til en artikkel: teksten blir et materiale, og om du vil kommer spørsmålene med en gang."
-        },
-        "share": {
-          "title": "Del og lær sammen",
-          "text": "En lenke gir en venn sin egen kopi av et materiale. Med Duo får dere hver deres Plus."
-        },
-        "podcast": {
-          "title": "En podkast fra et materiale",
-          "text": "Én knapp gjør et materiale og notatene til en samtale med to stemmer og kapitler. Lytt på farten."
-        },
-        "video": {
-          "title": "YouTube-videoer",
-          "text": "Lim inn en lenke: undertekstene følger videoen, en quiz peker til øyeblikkene, og ord fra undertekstene går rett i ordboken."
-        },
-        "puzzle": {
-          "title": "Ord som ikke blekner",
-          "text": "Ordforklaringer med eksempler, tilfeldige kort og en liten utfordring: sett sammen ordet av bokstavene etter en repetisjon."
-        },
-        "reminders": {
-          "title": "Påminnelser og oppsummeringer",
-          "text": "Hva som skal repeteres, når rekken er i fare, og en ukesoppsummering — i appen og på e-post."
-        },
-        "plans": {
-          "title": "Gratis for alltid, mer når du trenger det",
-          "text": "Alt for læring er gratis. Plus og Duo gir mer KI, og kreditter dekker deg når en kvote er brukt opp."
-        }
-      },
       "demo": {
         "essay": {
           "task": "Noen mener at byen er et bedre sted å bo enn bygda. Drøft begge synene."
@@ -898,9 +798,15 @@
       "inprocess": "Pågår",
       "finished": "Ferdig"
     },
+    "emptyHero": {
+      "title": "La oss begynne med ditt første materiale",
+      "text": "Ta et ferdig fra biblioteket eller lag ditt eget. Så legger du til notater, spørsmål og ord.",
+      "library": "Gå til biblioteket og velg ditt første materiale",
+      "libraryHint": "Gjennomgåtte materialer, klare til å lære av",
+      "or": "eller",
+      "create": "Lag ditt første materiale"
+    },
     "sidebar": {
-      "emptyTitle": "Ingen materialer ennå",
-      "emptyText": "Legg til det første: en artikkel, en video eller en prøve. Legg så til notater, spørsmål og ord.",
       "noNotes": "Ingen notater ennå",
       "search": "Søk i materialer og notater",
       "clearSearch": "Tøm søket",
@@ -1061,6 +967,16 @@
   },
   "limits": {
     "reachedToast": "Grensen er nådd. Frigjør litt plass og prøv igjen",
+    "alert": {
+      "title_one": "Grensen er brukt opp",
+      "title_other": "Grensene er brukt opp",
+      "more_one": "og {{count}} til",
+      "more_other": "og {{count}} til",
+      "renews": "Fornyes {{date}}",
+      "open": "Se abonnementet",
+      "hide": "Skjul",
+      "mark": "En grense er brukt opp"
+    },
     "page": {
       "plan": "Abonnementet ditt",
       "planText": "AI-grensene avhenger av abonnementet",
@@ -2042,68 +1958,6 @@
     }
   },
   "digest": {
-    "title": "Dagen din",
-    "subtitle": "Hva du bør repetere nå, hvordan rekka går og hvordan forrige uke gikk",
-    "today": {
-      "title": "I dag",
-      "due_one": "ord venter på repetisjon i dag",
-      "due_other": "ord venter på repetisjon i dag",
-      "onlyNew_one": "Ingenting å repetere — {{count}} nytt ord er klart til å læres",
-      "onlyNew_other": "Ingenting å repetere — {{count}} nye ord er klare til å læres",
-      "plusNew_one": "Pluss {{count}} nytt.",
-      "plusNew_other": "Pluss {{count}} nye.",
-      "clear": "Alt er repetert. Legg ord i en ordliste, så dukker de opp her 🌿",
-      "dueShort_one": "{{count}} å repetere",
-      "dueShort_other": "{{count}} å repetere",
-      "newShort_one": "{{count}} nytt",
-      "newShort_other": "{{count}} nye",
-      "cta": "Åpne I dag",
-      "plusQuestions_one": "Og {{count}} spørsmål å repetere.",
-      "plusQuestions_other": "Og {{count}} spørsmål å repetere."
-    },
-    "streak": {
-      "title": "Rekke",
-      "safe": "Dagen i dag teller allerede. Vi ses i morgen 🎉",
-      "atRisk_one": "Rekka di på {{count}} dag tar slutt i kveld — én kort økt redder den 🔥",
-      "atRisk_other": "Rekka di på {{count}} dager tar slutt i kveld — én kort økt redder den 🔥",
-      "keep": "Studer litt i dag for å holde den i gang",
-      "start": "Fullfør et forsøk eller repeter noen kort for å starte en ny rekke"
-    },
-    "weekly": {
-      "title": "Forrige uke",
-      "none": "Det første ukesammendraget kommer mandag morgen. Studer litt denne uka for å gjøre det spennende 📬",
-      "studyDays": "Studiedager",
-      "accuracy": "Treffsikkerhet",
-      "reviews": "Kort repetert",
-      "attempts": "Forsøk",
-      "weakest": "Temaer å ta opp igjen"
-    },
-    "inbox": {
-      "title": "Påminnelser og sammendrag",
-      "empty": "Ingenting her ennå. Påminnelser og ukesammendrag dukker opp her når de er klare.",
-      "daily_one": "{{count}} ord ventet på repetisjon",
-      "daily_other": "{{count}} ord ventet på repetisjon",
-      "streak_one": "Rekka di på {{count}} dag var i fare",
-      "streak_other": "Rekka di på {{count}} dager var i fare",
-      "weekly": "Ukesammendrag · {{range}}",
-      "markAll_one": "Merk {{count}} som lest",
-      "markAll_other": "Merk alle {{count}} som lest",
-      "dailyQuestions_one": "{{count}} spørsmål ventet på repetisjon",
-      "dailyQuestions_other": "{{count}} spørsmål ventet på repetisjon",
-      "showMore": "Vis {{count}} til",
-      "showLess": "Vis færre",
-      "delete": "Slett varselet",
-      "clearAll": "Fjern alle",
-      "clearConfirm": "Fjerne alle?",
-      "deleteError": "Kunne ikke slette, prøv igjen",
-      "groupWaiting": "Gruppen «{{name}}» ventet på deg",
-      "groupDigest_one": "Nytt fra «{{name}}»",
-      "groupDigest_other": "Nytt fra {{count}} grupper",
-      "weeklyRankingOne": "«{{name}}»: plass {{rank}} av {{members}} forrige uke",
-      "weeklyRanking_one": "Plassene forrige uke i {{count}} gruppe",
-      "weeklyRanking_other": "Plassene forrige uke i {{count}} grupper",
-      "nudge": "{{from}} («{{group}}»): {{phrase}}"
-    },
     "settings": {
       "title": "Påminnelser på e-post",
       "text": "Av som standard. Slå på bare det du vil motta — du kan slå det av når som helst.",
@@ -2852,7 +2706,7 @@
     },
     "rights": {
       "title": "Dine data, ditt valg",
-      "text": "På kontosiden kan du laste ned alt vi lagrer om deg (også grupper, svar fra oppstarten og setningssjekker) eller slette kontoen for godt. Nesten alt kan rettes direkte i appen. Påminnelser på e-post og i Telegram, og oppmuntringer fra gruppemedlemmer, slås av og på i varslingsinnstillingene på statistikksiden. Mener du at vi behandler dataene dine feil, kan du klage til Datatilsynet."
+      "text": "På kontosiden kan du laste ned alt vi lagrer om deg (også grupper, svar fra oppstarten og setningssjekker) eller slette kontoen for godt. Nesten alt kan rettes direkte i appen. Påminnelser på e-post og i Telegram, og oppmuntringer fra gruppemedlemmer, slås av og på på samme side, under «Påminnelser». Mener du at vi behandler dataene dine feil, kan du klage til Datatilsynet."
     },
     "contact": {
       "title": "Spørsmål",
@@ -3273,14 +3127,14 @@
         "short": "Påminnelser",
         "eyebrow": "Hver dag",
         "title": "Påminnelser som ikke maser",
-        "lead": "Om morgenen hva som venter, om kvelden om streaken er i fare, på mandag uka i tall. I appen, på e-post eller i Telegram — du velger.",
-        "how": "På statistikksiden, under «Påminnelser og sammendrag», slår du på det du vil ha og velger tidspunkt. For å få dem i Telegram trykker du «Koble til» der og Start i boten.",
-        "where": "«Statistikk» → «Påminnelser og sammendrag».",
+        "lead": "Om morgenen hva som venter, om kvelden om streaken er i fare, på mandag uka i tall. På e-post eller i Telegram — du velger.",
+        "how": "På kontosiden, under «Påminnelser», slår du på dem du vil ha. For å få dem i Telegram trykker du «Koble til» der og Start i boten.",
+        "where": "«Konto» → «Påminnelser».",
         "why": "Regelmessighet betyr mer enn lengde: et kort dytt i rett øyeblikk holder vanen.",
         "tips": [
           "Påminnelser følger tidssonen din, og kommer bare hvis du ikke har studert ennå i dag.",
           "Boten kan /today, /streak, /settings og /stop — den siste kobler den fra.",
-          "Et slettet varsel kommer ikke tilbake samme dag."
+          "Alt er av til du slår det på: hver type for seg for e-post og Telegram."
         ]
       },
       "plans": {

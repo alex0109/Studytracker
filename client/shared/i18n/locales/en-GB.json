@@ -1,8 +1,8 @@
 {
   "meta": {
-    "description": "Grow knowledge, reinforce it and make it last.",
-    "landingTitle": "Studytracker — grow knowledge, reinforce it, make it last",
-    "landingDescription": "Turn study materials into notes, questions and flashcards. Self defending, FSRS spaced repetition and statistics show what you really remember.",
+    "description": "Turn what you read and watch into questions and words, and still know it a month later.",
+    "landingTitle": "Studytracker — spaced repetition for what you read and watch",
+    "landingDescription": "Turn articles, lectures and YouTube videos into questions and flashcards. FSRS spaced repetition brings them back right before you forget. Free.",
     "libraryTitle": "Library of study materials: languages, programming, AI",
     "libraryDescription": "Free, reviewed study materials: rules, vocabulary and tests for languages, programming and working with AI. Read without an account, or add them to yours and review.",
     "libraryItemDescription": "{{title}}: a study material in the Studytracker library. Read it for free, add it to yours and review.",
@@ -76,88 +76,102 @@
     "done": "Done"
   },
   "landing": {
-    "hero": {
-      "badge": "A learning system, not a notebook",
-      "line1": "Grow knowledge.",
-      "line2": "Reinforce it.",
-      "line3": "Make it last.",
-      "text": "Studytracker is a system that grows, reinforces and strengthens what you learn. Collect materials, turn them into questions and flashcards, write essays and get them checked, defend your knowledge and see exactly where it still cracks.",
-      "openMaterials": "Open my materials",
-      "start": "Start growing",
-      "howItWorks": "See how it works"
+    "top": {
+      "title": "Learn it today. Still know it in a month.",
+      "lead": "Studytracker turns an article, a lecture or a YouTube video into questions and words, then brings each one back right before you'd forget it. Below: the first 30 days of one article.",
+      "start": "Start for free",
+      "openToday": "Open Today",
+      "library": "Browse the library",
+      "libraryNote": "no account needed"
     },
-    "preview": {
-      "showWord": "Show the word",
-      "showTranslation": "Show the translation",
-      "attemptScore": "Attempt score",
-      "weights": "hard ×3 · medium ×2 · easy ×1",
-      "streak": "12-day streak",
-      "lastTwoWeeks": "last two weeks"
+    "timeline": {
+      "day": "day {{day}}",
+      "dayWord": "day",
+      "today": "today",
+      "rulerLabel": "The first 30 days",
+      "tags": {
+        "start": "start",
+        "review": "review",
+        "group": "group",
+        "stats": "statistics",
+        "you": "your turn"
+      }
     },
-    "loop": {
-      "eyebrow": "The idea",
-      "title": "One loop. Three verbs.",
-      "text": "Notes alone fade. Studytracker keeps knowledge moving through a loop that grows it, reinforces it and makes it stronger every time you come back.",
-      "steps": {
-        "grow": {
-          "verb": "Grow",
-          "text": "Give everything you learn a place to live: an article, a lecture, a set of new words. Your knowledge base starts here."
-        },
-        "reinforce": {
-          "verb": "Reinforce",
-          "text": "Turn it into questions and flashcards. Pulling an answer out of memory makes it stronger than reading it again."
-        },
-        "strengthen": {
-          "verb": "Strengthen",
-          "text": "Defend what you know, get an honest score and see which topics crack. Then go back and grow exactly those."
-        }
+    "first": {
+      "label": "A question from that article. Try it:",
+      "hint": "Answer it, and the ruler below shows when it comes back.",
+      "next": "It comes back tomorrow, then in three days, then in eight, less and less often while you remember it.",
+      "again": "It comes back tomorrow, and keeps coming back sooner until you get it right."
+    },
+    "days": {
+      "d1": {
+        "title": "Defend what you learned",
+        "text": "Self defending asks the material's questions in random order. Say how sure you are and get an honest score from 0 to 100."
       },
-      "footer": "Weak spots from Strengthen become the next things you Grow. The loop never stops, and neither does your progress."
+      "d4": {
+        "title": "Today brings it back",
+        "text": "One short queue a day from every dictionary and material, with only what is due."
+      },
+      "d7": {
+        "title": "The group nudges you",
+        "text": "Make a group around a material and send the link. Pick one shared streak that goes on only if everyone studies that day, or give everyone their own.",
+        "group": "Biology exam"
+      },
+      "d12": {
+        "title": "The day 0 question is back",
+        "text": "Every review you get right pushes the next one further away. The better you know it, the less often it asks.",
+        "intervals": "Days until the next review",
+        "interval_one": "{{count}} day",
+        "interval_other": "{{count}} days",
+        "next": "next"
+      },
+      "d30": {
+        "title": "See what holds",
+        "text": "Statistics show your accuracy, your streak, how well your confidence matches reality and the topic to strengthen next.",
+        "with": "With Studytracker",
+        "without": "Without reviews",
+        "estimate": "How much of this example you would remember on day 30, by the FSRS memory model."
+      }
     },
-    "entities": {
-      "materials": "Materials",
-      "notes": "Notes",
-      "dictionaries": "Dictionaries",
-      "questions": "Questions",
-      "flashcards": "Flashcards",
-      "selfDefending": "Self defending",
-      "score": "Score",
-      "statistics": "Statistics"
-    },
-    "how": {
-      "eyebrow": "How it works",
-      "title": "From the first note to knowledge that holds",
-      "text": "Five steps, one material. Click through them, the demos are live.",
-      "tabsLabel": "How Studytracker works",
-      "stepOf": "Step {{step}} of {{total}}",
-      "next": "Next: {{step}}",
-      "steps": {
-        "material": {
-          "label": "Add a material",
-          "title": "Everything starts with a material",
-          "text": "A lecture, an exam topic, a book, an article, a video or a test. Give it a status and a subject, then attach notes, questions and a dictionary to it."
+    "faq": {
+      "title": "Good to know",
+      "items": {
+        "free": {
+          "q": "Is Studytracker free?",
+          "a": "Yes. Everything you need to study is free for good. Plus and Duo add more AI, podcasts and YouTube video, and credits help when a quota runs out."
         },
-        "questions": {
-          "label": "Create questions",
-          "title": "Turn it into questions",
-          "text": "Write questions in your own words or let AI draft them, and pick a difficulty. Three types cover most of what you need to check:"
+        "fsrs": {
+          "q": "What are spaced repetition and FSRS?",
+          "a": "Spaced repetition brings things back at growing intervals, right before you would forget them. FSRS is a modern algorithm that learns how fast you forget each word and question, and picks the day it comes back."
         },
-        "defend": {
-          "label": "Self defending",
-          "title": "Defend what you know",
-          "text": "Self defending is a quiz over a material's questions. They come in random order, and with every answer you say how sure you are. Try it:"
+        "what": {
+          "q": "What can I study with it?",
+          "a": "Anything you learn from: lectures, exam topics, books, articles, videos and tests, and languages with their own dictionaries. Paste a link, write your own notes or add a ready material from the library."
         },
-        "score": {
-          "label": "Get a score",
-          "title": "A score that is honest",
-          "text": "Every answer gets 0 to 100. Open answers are checked by exact match first, then by fuzzy match, so a typo does not cost you; close answers in other words are checked by meaning. The attempt score is a weighted average where hard questions count three times."
+        "account": {
+          "q": "Do I need an account?",
+          "a": "Not to read the library: it is open to everyone. To save materials, review them and see your statistics, create a free account."
         },
-        "statistics": {
-          "label": "Watch it grow",
-          "title": "See what is getting stronger",
-          "text": "Statistics follow you over time: score trend, study streak, accuracy by difficulty, how well your confidence matches reality and which subjects are your weakest."
+        "languages": {
+          "q": "Which languages does it support?",
+          "a": "The app speaks English, Ukrainian and Norwegian. Essays are checked in English, Norwegian, German, French, Spanish, Italian, Polish, Portuguese, Swedish, Danish and Ukrainian."
+        },
+        "devices": {
+          "q": "Does it work on my phone?",
+          "a": "Yes. Studytracker runs in the browser on phone and computer, and you can add it to your home screen like an app."
         }
       }
+    },
+    "closing": {
+      "title": "Your day 0 is today.",
+      "text": "Add one material today, and tomorrow the Today page will show you what to review."
+    },
+    "hero": {
+      "openMaterials": "Open my materials",
+      "start": "Start growing"
+    },
+    "preview": {
+      "streak": "12-day streak"
     },
     "demo": {
       "material": {
@@ -240,15 +254,6 @@
       }
     },
     "words": {
-      "eyebrow": "Dictionaries & flashcards",
-      "title": "Words that stick.",
-      "text": "Every material can have its own dictionary: words with translation, transcription, part of speech, examples and synonyms. Flashcards bring them back right before you would forget them.",
-      "rules": {
-        "dontKnow": "comes back in a minute",
-        "unsure": "comes back again soon",
-        "know": "waits longer every time you get it right"
-      },
-      "fsrs": "Reviews are scheduled by FSRS, a modern spaced repetition algorithm that learns how fast you forget. Your time goes to the words you actually struggle with.",
       "hideTranslation": "Hide translation of {{term}}",
       "showTranslation": "Show translation of {{term}}",
       "deckDone": "Deck done",
@@ -257,118 +262,13 @@
       "missed_other": "{{count}} words are already scheduled to come back sooner.",
       "tapHint": "Tap the card to flip it. In the app you can also swipe it."
     },
-    "glossary": {
-      "eyebrow": "Glossary",
-      "title": "Every piece, in one line",
-      "text": "Ten ideas and you'll feel at home.",
-      "items": {
-        "material": {
-          "name": "Material",
-          "text": "Anything you study: a lecture, topic, book, article, video or test. Has a status and one or more subjects."
-        },
-        "note": {
-          "name": "Note",
-          "text": "Your own text or drawing inside a material, plus one summary of it. Notes can have their own questions."
-        },
-        "question": {
-          "name": "Question",
-          "text": "Open, options with one or more right answers, or true/false. Easy, medium or hard."
-        },
-        "dictionary": {
-          "name": "Dictionary",
-          "text": "The words of a material with translation, transcription, examples and synonyms."
-        },
-        "flashcard": {
-          "name": "Flashcard",
-          "text": "A dictionary word in practice. Your answer decides when you see it again."
-        },
-        "selfDefending": {
-          "name": "Self defending",
-          "text": "A quiz over a material's questions, with your confidence recorded for every answer."
-        },
-        "score": {
-          "name": "Score",
-          "text": "Weighted average of your answers, 0 to 100. Hard questions count three times."
-        },
-        "statistics": {
-          "name": "Statistics",
-          "text": "Trend, streak, accuracy, confidence calibration and your weakest topics over time."
-        },
-        "tag": {
-          "name": "Subject",
-          "text": "Groups materials by subject and shows which subjects need the most work."
-        },
-        "essay": {
-          "name": "Essay",
-          "text": "A note written for a task. AI scores it on four criteria from 0 to 100 and shows specific corrections."
-        }
-      }
-    },
     "cta": {
       "title": "Plant the first seed today.",
       "text": "Add one material, ask yourself three questions and defend them tomorrow. In a week you will see what you really know, and what to grow next.",
       "emblem": "Knowledge that earned its wreath"
     },
     "features": {
-      "eyebrow": "Features",
-      "title": "Everything that makes knowledge stick",
-      "text": "From the first word to the exam: Studytracker takes care of the routine and leaves you the learning.",
-      "new": "New",
       "guideLink": "Open the full guide",
-      "items": {
-        "essay": {
-          "title": "Essay check",
-          "text": "Paste the task, write your essay and get an honest review: scores for task response, logic, vocabulary and grammar, plus specific corrections."
-        },
-        "today": {
-          "title": "Daily review",
-          "text": "One queue a day from every dictionary and material: exactly what is due."
-        },
-        "ai": {
-          "title": "AI helper",
-          "text": "Questions from a text, answers checked by meaning, mistakes and words explained, and summaries."
-        },
-        "lookup": {
-          "title": "Words from any text",
-          "text": "Select a word in a material or note: translation, grammar and adding it to a dictionary in one click."
-        },
-        "deadlines": {
-          "title": "Deadlines and calendar",
-          "text": "Set the exam date and see how much time is left and when you studied."
-        },
-        "library": {
-          "title": "Library",
-          "text": "Ready materials with questions and dictionaries: add one and start learning right away."
-        },
-        "import": {
-          "title": "Import from a link",
-          "text": "Paste a link to an article: its text becomes a material and, if you like, questions appear straight away."
-        },
-        "share": {
-          "title": "Share and learn together",
-          "text": "A link gives a friend their own copy of a material. With Duo, each of you gets a full Plus."
-        },
-        "podcast": {
-          "title": "A podcast from a material",
-          "text": "One button turns a material and its notes into a talk of two voices, with chapters. Listen on the go."
-        },
-        "video": {
-          "title": "YouTube videos",
-          "text": "Paste a link: subtitles follow the video, a quiz points to its moments and words from the subtitles go straight into a dictionary."
-        },
-        "puzzle": {
-          "title": "Words that don't fade",
-          "text": "Word explanations with examples, random cards and a small challenge: build the word from its letters after a review."
-        },
-        "reminders": {
-          "title": "Reminders and digests",
-          "text": "What's due for review, when your streak is at risk, and a weekly summary — in the app and by email."
-        },
-        "plans": {
-          "title": "Free for good, more when you need it",
-          "text": "Everything for studying is free. Plus and Duo give more AI, and credits cover you when a quota runs out."
-        }
-      },
       "demo": {
         "essay": {
           "task": "Some people think cities are better places to live than the countryside. Discuss both views."
@@ -898,9 +798,15 @@
       "inprocess": "In process",
       "finished": "Finished"
     },
+    "emptyHero": {
+      "title": "Let's start with your first material",
+      "text": "Take a ready one from the library or create your own. Then add notes, questions and words to it.",
+      "library": "Go to the library and pick your first material",
+      "libraryHint": "Reviewed materials, ready to study",
+      "or": "or",
+      "create": "Create your first material"
+    },
     "sidebar": {
-      "emptyTitle": "No materials yet",
-      "emptyText": "Add your first one: an article, a video or a test. Then attach notes, questions and words to it.",
       "noNotes": "No notes yet",
       "search": "Search materials and notes",
       "clearSearch": "Clear search",
@@ -1061,6 +967,16 @@
   },
   "limits": {
     "reachedToast": "Limit reached. Free up some space and try again",
+    "alert": {
+      "title_one": "Limit used up",
+      "title_other": "Limits used up",
+      "more_one": "and {{count}} more",
+      "more_other": "and {{count}} more",
+      "renews": "Renews on {{date}}",
+      "open": "See your plan",
+      "hide": "Hide",
+      "mark": "A limit is used up"
+    },
     "page": {
       "plan": "Your plan",
       "planText": "AI limits depend on the plan",
@@ -2042,68 +1958,6 @@
     }
   },
   "digest": {
-    "title": "Your day",
-    "subtitle": "What to review now, how your streak is doing and how last week went",
-    "today": {
-      "title": "Today",
-      "due_one": "word is waiting for review today",
-      "due_other": "words are waiting for review today",
-      "onlyNew_one": "Nothing to repeat — {{count}} new word is ready to learn",
-      "onlyNew_other": "Nothing to repeat — {{count}} new words are ready to learn",
-      "plusNew_one": "Plus {{count}} new one.",
-      "plusNew_other": "Plus {{count}} new ones.",
-      "clear": "All caught up. Add words to a dictionary and they will show up here 🌿",
-      "dueShort_one": "{{count}} to review",
-      "dueShort_other": "{{count}} to review",
-      "newShort_one": "{{count}} new",
-      "newShort_other": "{{count}} new",
-      "cta": "Open Today",
-      "plusQuestions_one": "And {{count}} question to review.",
-      "plusQuestions_other": "And {{count}} questions to review."
-    },
-    "streak": {
-      "title": "Streak",
-      "safe": "Today counts already. See you tomorrow 🎉",
-      "atRisk_one": "Your {{count}}-day streak ends tonight — one short session saves it 🔥",
-      "atRisk_other": "Your {{count}}-day streak ends tonight — one short session saves it 🔥",
-      "keep": "Study a little today to keep it going",
-      "start": "Finish an attempt or review a few cards to start a new streak"
-    },
-    "weekly": {
-      "title": "Last week",
-      "none": "Your first weekly digest arrives on Monday morning. Study a bit this week to make it interesting 📬",
-      "studyDays": "Study days",
-      "accuracy": "Accuracy",
-      "reviews": "Cards reviewed",
-      "attempts": "Attempts",
-      "weakest": "Topics to revisit"
-    },
-    "inbox": {
-      "title": "Reminders and digests",
-      "empty": "Nothing here yet. Reminders and weekly digests will appear here once they are ready.",
-      "daily_one": "{{count}} word was waiting for review",
-      "daily_other": "{{count}} words were waiting for review",
-      "streak_one": "Your {{count}}-day streak was at risk",
-      "streak_other": "Your {{count}}-day streak was at risk",
-      "weekly": "Weekly digest · {{range}}",
-      "markAll_one": "Mark {{count}} as read",
-      "markAll_other": "Mark all {{count}} as read",
-      "dailyQuestions_one": "{{count}} question was waiting for review",
-      "dailyQuestions_other": "{{count}} questions were waiting for review",
-      "showMore": "Show {{count}} more",
-      "showLess": "Show less",
-      "delete": "Delete notification",
-      "clearAll": "Clear all",
-      "clearConfirm": "Clear them all?",
-      "deleteError": "Couldn't delete, please try again",
-      "groupWaiting": "The group \"{{name}}\" was waiting for you",
-      "groupDigest_one": "News from \"{{name}}\"",
-      "groupDigest_other": "News from {{count}} groups",
-      "weeklyRankingOne": "\"{{name}}\": place {{rank}} of {{members}} last week",
-      "weeklyRanking_one": "Last week's places in {{count}} group",
-      "weeklyRanking_other": "Last week's places in {{count}} groups",
-      "nudge": "{{from}} (\"{{group}}\"): {{phrase}}"
-    },
     "settings": {
       "title": "Email reminders",
       "text": "Off by default. Switch on only what you want to receive — you can turn it off any time.",
@@ -2852,7 +2706,7 @@
     },
     "rights": {
       "title": "Your data, your choice",
-      "text": "On the Account page you can download everything we keep about you (including groups, onboarding answers and sentence checks) or delete your account for good. Almost everything can be corrected right in the app. Email and Telegram reminders, and nudges from group members, are turned on and off in the notification settings on the statistics page. If you think we handle your data wrongly, you can complain to Datatilsynet, the Norwegian Data Protection Authority."
+      "text": "On the Account page you can download everything we keep about you (including groups, onboarding answers and sentence checks) or delete your account for good. Almost everything can be corrected right in the app. Email and Telegram reminders, and nudges from group members, are turned on and off on the same page, under \"Reminders\". If you think we handle your data wrongly, you can complain to Datatilsynet, the Norwegian Data Protection Authority."
     },
     "contact": {
       "title": "Questions",
@@ -3273,14 +3127,14 @@
         "short": "Reminders",
         "eyebrow": "Every day",
         "title": "Reminders that don't nag",
-        "lead": "In the morning, what's due; in the evening, if your streak is at risk; on Monday, your week in numbers. In the app, by email or in Telegram — your choice.",
-        "how": "On the Statistics page, in \"Reminders and digests\", turn on what you want and pick the time. To get them in Telegram, tap \"Connect\" there and press Start in the bot.",
-        "where": "“Statistics” → “Reminders and digests”.",
+        "lead": "In the morning, what's due; in the evening, if your streak is at risk; on Monday, your week in numbers. By email or in Telegram — your choice.",
+        "how": "On the Account page, under \"Reminders\", turn on the ones you want. To get them in Telegram, tap \"Connect\" there and press Start in the bot.",
+        "where": "“Account” → “Reminders”.",
         "why": "Regularity matters more than length: a short nudge at the right moment keeps the habit.",
         "tips": [
           "Reminders follow your time zone, and only come if you haven't studied yet today.",
           "The bot knows /today, /streak, /settings and /stop — the last one disconnects it.",
-          "A deleted notification won't come back the same day."
+          "Everything is off until you switch it on: each kind separately for email and Telegram."
         ]
       },
       "plans": {

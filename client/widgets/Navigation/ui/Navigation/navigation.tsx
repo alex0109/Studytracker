@@ -14,6 +14,8 @@ import { UserMenu } from "../UserMenu/user-menu";
 import { LogoLink } from "../LogoLink/logo-link";
 import { ProfileSync } from "@/features/profile";
 import { TodayCount } from "./today-count";
+import { useLimitAlert } from "../../lib/use-limit-alert";
+import { LimitDot, LimitMark, LimitNotice } from "../LimitAlert/limit-alert";
 
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -23,6 +25,8 @@ export const Navigation: FC = () => {
   const { user } = useSession();
   const pathname = usePathname() ?? "/";
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { isExhausted } = useLimitAlert();
+  const limitsUsedUp = !!user && isExhausted;
 
   const mappedLinkList = !user ? links : authorizedLinks;
   const closeMobile = () => setMobileOpen(false);
@@ -84,9 +88,11 @@ export const Navigation: FC = () => {
             aria-label={mobileOpen ? t("nav.closeMenu") : t("nav.openMenu")}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex items-center justify-center w-10 h-10 rounded-full text-neutral-900 dark:text-neutral-100"
+            className="relative flex items-center justify-center w-10 h-10 rounded-full text-neutral-900 dark:text-neutral-100"
           >
             {mobileOpen ? <LuX size={22} /> : <LuMenu size={22} />}
+            {/* The account lives in this menu on a phone, so its mark does too */}
+            {limitsUsedUp && !mobileOpen && <LimitDot className="top-1 right-1" />}
           </button>
         </div>
       </nav>
@@ -147,6 +153,7 @@ export const Navigation: FC = () => {
                       >
                         <link.icon aria-hidden className="size-5 shrink-0" />
                         {t(`nav.${link.name}`)}
+                        {link.name === "plan" && limitsUsedUp && <LimitMark />}
                       </Link>
                     </li>
                   ))}
@@ -161,6 +168,14 @@ export const Navigation: FC = () => {
         )}
       </AnimatePresence>
 
+      {/* A phone has no account icon: the note hangs under the menu button that holds the account */}
+      {user && (
+        <LimitNotice
+          open={!mobileOpen && !isActive(pathname, "/limits")}
+          className="fixed top-[4.9rem] right-3 z-30 md:hidden"
+          arrowClassName="right-[18px]"
+        />
+      )}
     </header>
   );
 };

@@ -26,7 +26,10 @@ const Today = async () => {
         <TodayEssay className="w-full shrink-0 sm:w-auto" />
       </header>
       <OnboardingPrompt />
-      <StreakLine className="max-w-2xl" />
+      {/* Narrower than the column, so centred in it */}
+      <div className="flex w-full max-w-2xl justify-center">
+        <StreakLine />
+      </div>
       <TodayMistakes />
       <TodayReview />
       <TodayStatistics />
