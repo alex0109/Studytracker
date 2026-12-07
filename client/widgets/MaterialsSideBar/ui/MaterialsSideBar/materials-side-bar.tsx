@@ -8,6 +8,7 @@ import { MaterialsSidebarSectionEnum } from "../../lib/materials-sidebar-enum";
 import { useMaterialsSelection } from "../../lib/use-materials-selection";
 import { RenderMaterialsView } from "../../model/materials-view";
 import { EmptySection } from "../EmptySection/empty-section";
+import { MaterialsEmpty } from "../MaterialsEmpty/materials-empty";
 import { SidebarList } from "../SidebarList/sidebar-list";
 import { DesktopLayout } from "./desktop-layout";
 import { MobileLayout } from "./mobile-layout";
@@ -87,9 +88,14 @@ export const MaterialsSideBar: FC<MaterialsSideBarProps> = ({ renderContent }) =
     </motion.div>
   );
 
+  // No materials at all: an empty list beside an empty pane says nothing, one way in says more
+  const isEmpty = selection.materials?.length === 0;
+
   return (
     <div className="my-3 w-full min-w-0 rounded-2xl border-3 border-neutral-50 bg-neutral-100 lg:w-[94%] xl:w-[90%] dark:border-neutral-800 dark:bg-neutral-900">
-      {isDesktop ? (
+      {isEmpty ? (
+        <MaterialsEmpty onCreated={openCreated} />
+      ) : isDesktop ? (
         <DesktopLayout list={(collapseButton) => list(true, collapseButton)} content={content} onCreated={openCreated} />
       ) : section === MaterialsSidebarSectionEnum.Empty ? (
         // Nothing open on a phone: the list itself is the page, not a hint to find a hidden one

@@ -54,11 +54,13 @@ export const MaterialHistory: FC<{ materialId: string }> = ({ materialId }) => {
       )}
       {features.shareCards && <ShareProgressButton materialId={materialId} className="self-end" />}
       <HistoryHeader history={history} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      {/* minmax(0, 1fr) columns: the half-year heatmap and the chart scroll and shrink inside their
+          cards instead of widening the column past a phone's screen */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <MasteryCurve days={history.days} />
         <ActivityHeatmap days={history.days} today={history.today} />
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <MilestoneTimeline milestones={history.timeline} />
         <HardestWords words={history.hardestWords} />
       </div>

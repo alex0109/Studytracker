@@ -4,12 +4,14 @@ import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "@/shared/context";
 import { logExceptionError } from "@/shared/lib";
+import { useHydrated } from "@/shared/lib/use-hydrated";
 import { getProfile } from "../api";
 import { profileKeys } from "../lib";
 import { IProfile } from "../model";
 
 export const useProfile = () => {
   const { token, user } = useSession();
+  const hydrated = useHydrated();
 
   const profile = useQuery<IProfile, Error>({
     queryKey: profileKeys.all,
@@ -24,9 +26,10 @@ export const useProfile = () => {
     }
   }, [profile.error, user?.id]);
 
+  // The navigation loads it before the page hydrates: until then, what the server drew
   return {
-    profileData: profile.data,
-    profileIsPending: profile.isPending,
-    profileError: profile.error,
+    profileData: hydrated ? profile.data : undefined,
+    profileIsPending: !hydrated || profile.isPending,
+    profileError: hydrated ? profile.error : null,
   };
 };

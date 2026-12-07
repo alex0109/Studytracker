@@ -3,7 +3,7 @@
 import { FC, ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import * as Accordion from "@radix-ui/react-accordion";
 import { LayoutGroup } from "framer-motion";
-import { LuFolderPlus, LuSearch, LuSearchX, LuX } from "react-icons/lu";
+import { LuSearch, LuSearchX, LuX } from "react-icons/lu";
 import { Skeleton } from "@/shared/radix-ui";
 import { cn } from "@/shared/lib";
 import { useTranslation } from "@/shared/i18n";
@@ -194,19 +194,6 @@ export const SidebarList: FC<SidebarListProps> = ({
               </div>
             </div>
           ))}
-        </div>
-      )}
-
-      {materials && materials.length === 0 && (
-        <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-neutral-300 p-5 text-center dark:border-neutral-700">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-neutral-200 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
-            <LuFolderPlus aria-hidden />
-          </span>
-          <p className="font-medium text-neutral-800 dark:text-neutral-100">{t("materials.sidebar.emptyTitle")}</p>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400">{t("materials.sidebar.emptyText")}</p>
-          <div className="mt-1 w-full">
-            <AddMaterialModal onCreated={onCreated} />
-          </div>
         </div>
       )}
 

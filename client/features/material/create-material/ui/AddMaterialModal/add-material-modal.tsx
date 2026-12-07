@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, useState } from "react";
+import { FC, ReactNode, useState } from "react";
 import { motion } from "framer-motion";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { Modal, Field, FieldInput, FieldSelect, InfoTooltip, Spinner } from "@/shared/ui";
@@ -27,9 +27,11 @@ interface AddMaterialModalProps {
   onCreated?: (created: ICreatedMaterial) => void;
   // "icon": a small square plus for a header, "full": a wide button with text
   variant?: "full" | "icon";
+  // A button of the caller's own, like the large one of the empty materials page; replaces the variant
+  trigger?: (open: () => void) => ReactNode;
 }
 
-export const AddMaterialModal: FC<AddMaterialModalProps> = ({ onCreated, variant = "full" }) => {
+export const AddMaterialModal: FC<AddMaterialModalProps> = ({ onCreated, variant = "full", trigger }) => {
   const { t, i18n } = useTranslation();
   const {
     register,
@@ -81,7 +83,9 @@ export const AddMaterialModal: FC<AddMaterialModalProps> = ({ onCreated, variant
 
   return (
     <>
-      {variant === "icon" ? (
+      {trigger ? (
+        trigger(() => setOpen(true))
+      ) : variant === "icon" ? (
         <Button
           onClick={() => setOpen(true)}
           size="icon"

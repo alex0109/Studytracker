@@ -10,7 +10,7 @@ export const Section: FC<{ title?: string; subtitle?: string; className?: string
 }) => (
   <section
     className={cn(
-      "rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none",
+      "min-w-0 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none",
       className,
     )}
   >

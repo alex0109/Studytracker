@@ -9,7 +9,8 @@ const Essays = async () => {
 
   return (
     <div className="flex w-full max-w-3xl flex-col gap-6">
-      <StreakLine />
+      {/* Narrow, so centred like the heading under it */}
+      <StreakLine className="self-center" />
       <div className="flex flex-col gap-1">
         <Title text={t("nav.essays")} />
         <p className="text-sm text-neutral-500">{t("essays.list.subtitle")}</p>

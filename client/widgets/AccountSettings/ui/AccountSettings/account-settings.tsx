@@ -11,6 +11,7 @@ import { ExportAccountButton } from "@/features/account/export-account";
 import { DeleteAccountButton } from "@/features/account/delete-account";
 import { SignOutButton } from "@/features/account/sign-out";
 import { ShareCardsList } from "@/features/share-card/manage-share-cards";
+import { ReminderSettingsCard } from "@/features/reminders";
 import { useFeatures } from "@/entities/material-history";
 import { useSession } from "@/shared/context";
 import { AccountSection } from "./account-section";
@@ -50,6 +51,9 @@ export const AccountSettings: FC = () => {
       >
         <LearningForm />
       </AccountSection>
+
+      {/* Email and Telegram reminders; emails and the bot link here as /account#reminders */}
+      <ReminderSettingsCard className="scroll-mt-28 border-neutral-200 shadow-none md:col-span-2 dark:border-neutral-700" />
 
       {/* The questions again; the materials made the first time stay as they are */}
       {onboardingData?.enabled && (

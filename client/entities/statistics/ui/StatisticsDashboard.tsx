@@ -19,13 +19,14 @@ export function StatisticsDashboard() {
         animate="show"
         className="mx-auto grid w-full max-w-5xl gap-6 md:grid-cols-2"
       >
+        {/* The streak first: it is what changes every day */}
+        <StudyStreakStrip />
         <OverviewStamp />
         <AttemptTrendChart />
         <FlashcardAnswersCard />
         <DifficultyRings />
         <ConfidenceCalibrationBars />
         <TagPerformanceList />
-        <StudyStreakStrip />
       </motion.div>
     </MotionConfig>
   );

@@ -4,12 +4,14 @@ import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "@/shared/context";
 import { logExceptionError } from "@/shared/lib";
+import { useHydrated } from "@/shared/lib/use-hydrated";
 import { getReviewDaySummary, getReviewToday } from "../api";
 import { reviewKeys } from "../lib";
 import { IReviewDaySummary, IReviewToday } from "../model";
 
 export const useReviewToday = () => {
   const { token, user } = useSession();
+  const hydrated = useHydrated();
 
   const today = useQuery<IReviewToday, Error>({
     queryKey: reviewKeys.today(),
@@ -24,10 +26,11 @@ export const useReviewToday = () => {
     }
   }, [today.error, user?.id]);
 
+  // The count next to "Today" loads it before the page hydrates: until then, what the server drew
   return {
-    todayData: today.data,
-    todayIsPending: today.isPending,
-    todayError: today.error,
+    todayData: hydrated ? today.data : undefined,
+    todayIsPending: !hydrated || today.isPending,
+    todayError: hydrated ? today.error : null,
   };
 };
 

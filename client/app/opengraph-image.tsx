@@ -1,12 +1,17 @@
 import { ImageResponse } from "next/og";
+import { memoryCurves } from "./(client)/(home)/lib/memory-curve";
 
 // The picture shown when a link to the site is shared. English only: the bundled font
 // covers Latin, and one image serves every language
-export const alt = "Studytracker — grow knowledge, reinforce it, make it last";
+export const alt = "Studytracker — learn it today, still know it in a month, with spaced repetition";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const CHIPS = ["Notes", "Questions", "Flashcards", "Self defending", "Statistics"];
+const CHIPS = ["Questions", "Words", "Today", "Groups", "Statistics"];
+
+// The landing page's memory line along the bottom edge
+const LINE = { width: 1200, height: 150, padding: { top: 20, right: 24, bottom: 20, left: 24 }, floor: 0.86 };
+const line = memoryCurves(LINE);
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -17,8 +22,9 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px 96px",
+          justifyContent: "flex-start",
+          position: "relative",
+          padding: "72px 96px",
           backgroundColor: "#fafafa",
           backgroundImage:
             // Each colour fades into its own transparent self: plain "transparent" is
@@ -38,13 +44,13 @@ export default function OpengraphImage() {
             fontSize: 26,
           }}
         >
-          A learning system, not a notebook
+          Spaced repetition with FSRS
         </div>
         <div style={{ display: "flex", marginTop: 36, fontSize: 104, fontWeight: 700, letterSpacing: -3 }}>
           Studytracker
         </div>
         <div style={{ display: "flex", marginTop: 12, fontSize: 46, color: "#404040" }}>
-          Grow knowledge. Reinforce it. Make it last.
+          Learn it today. Still know it in a month.
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 48 }}>
           {CHIPS.map((chip) => (
@@ -63,6 +69,17 @@ export default function OpengraphImage() {
             </div>
           ))}
         </div>
+        <svg
+          width={LINE.width}
+          height={LINE.height}
+          viewBox={`0 0 ${LINE.width} ${LINE.height}`}
+          style={{ position: "absolute", left: 0, bottom: 0 }}
+        >
+          <path d={line.withReviews} fill="none" stroke="#10b981" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+          {line.reviews.map((review) => (
+            <circle key={review.day} cx={review.x} cy={review.y} r={9} fill="#fafafa" stroke="#10b981" strokeWidth={5} />
+          ))}
+        </svg>
       </div>
     ),
     size,

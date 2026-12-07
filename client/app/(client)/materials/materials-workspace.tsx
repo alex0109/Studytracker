@@ -104,10 +104,12 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
   );
 };
 
-// What "Today" waits for sits above the list, as wide as it
+// What "Today" waits for sits above the list, as wide as it; the narrower streak is centred over it
 export const MaterialsWorkspace: FC = () => (
   <>
-    <StreakLine className="mt-3 lg:w-[94%] xl:w-[90%]" />
+    <div className="mt-3 flex w-full justify-center lg:w-[94%] xl:w-[90%]">
+      <StreakLine />
+    </div>
     <TodayReminder className="mt-3 lg:w-[94%] xl:w-[90%]" />
     <MaterialsSideBar renderContent={(view) => <OpenContent view={view} />} />
   </>

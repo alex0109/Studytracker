@@ -102,7 +102,9 @@ export const MaterialContent: FC<MaterialContentType> = ({
       {/* The title first, the two actions beside it, then the properties as a calm list:
           everything that used to sit in one crowded row now has its own place */}
       <header className="mb-4 flex w-full flex-col gap-4">
-        <div className="flex w-full items-start gap-3">
+        {/* On a phone the actions go under the title: beside it they squeezed a long title into
+            a column of one or two words per line */}
+        <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-start">
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500 dark:text-neutral-400">
               <span>{t("materials.createdOn", { date: dateOf(createdAt) })}</span>
