@@ -1,11 +1,13 @@
 "use client";
 
 import { FC, useEffect } from "react";
+import Link from "next/link";
 import { Controller, useForm, useWatch } from "react-hook-form";
-import { LuLibrary } from "react-icons/lu";
+import { LuLibrary, LuSparkles } from "react-icons/lu";
 import { Field, FieldInput, FieldSelect, FieldTextArea, Modal, Spinner } from "@/shared/ui";
 import { Button } from "@/shared/radix-ui";
 import { useTranslation } from "@/shared/i18n";
+import { useBillingStatus } from "@/entities/billing";
 import { useMaterialAll } from "@/entities/material";
 import { LIBRARY_LEVELS, LibraryRequestTypeEnum } from "@/entities/library";
 import { EXPLANATION_LANGUAGES, OTHER_LANGUAGE, useProfile } from "@/entities/profile";
@@ -45,6 +47,9 @@ export const SubmitToLibraryModal: FC<SubmitToLibraryModalProps> = ({
   const { materialsData } = useMaterialAll();
   const { profileData } = useProfile();
   const { createLibraryRequest, createLibraryRequestIsPending } = useLibraryRequestCreate();
+  const { billingData } = useBillingStatus();
+  // Sending comes with a paid plan. Unknown while loading: the form shows, the server checks anyway
+  const needsPlan = billingData?.tier === "Free";
 
   // Library copies go back only through their own library material
   const ownMaterials = materialsData?.filter((material) => !material.isFromLibrary) ?? [];
@@ -98,6 +103,32 @@ export const SubmitToLibraryModal: FC<SubmitToLibraryModalProps> = ({
       // The hook already explains what went wrong
     }
   };
+
+  if (needsPlan) {
+    return (
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        size="sm"
+        icon={<LuLibrary />}
+        tone="success"
+        title={isUpdate ? t("library.submit.updateTitle") : t("library.submit.title")}
+        description={t("library.submit.planText")}
+        footer={
+          <>
+            <Button size="lg" variant="outline" onClick={() => setOpen(false)}>
+              {t("common.cancel")}
+            </Button>
+            <Button asChild size="lg" onClick={() => setOpen(false)}>
+              <Link href="/limits#plans">
+                <LuSparkles aria-hidden /> {t("library.submit.toPlans")}
+              </Link>
+            </Button>
+          </>
+        }
+      />
+    );
+  }
 
   return (
     <Modal

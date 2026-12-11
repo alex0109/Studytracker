@@ -2,7 +2,7 @@
 
 import { FC, useState } from "react";
 import { LuSparkles } from "react-icons/lu";
-import { ChoiceGroup, Field, FieldSelect, Modal, Spinner } from "@/shared/ui";
+import { AiLoader, ChoiceGroup, Field, FieldSelect, Modal, useAiWait } from "@/shared/ui";
 import { Button } from "@/shared/radix-ui";
 import { useMaterialAll } from "@/entities/material";
 import { NoteTypeEnum } from "@/entities/note";
@@ -60,88 +60,91 @@ export const GenerateEntriesModal: FC<GenerateEntriesModalProps> = ({
     aiUsageData,
     AiFeatureEnum.DictionaryGeneration,
   );
-  const { generateEntries, generateEntriesIsPending } =
-    useDictionaryEntriesGenerate(dictionaryId);
+  const { generateEntries } = useDictionaryEntriesGenerate(dictionaryId);
+  const wait = useAiWait();
 
-  const onGenerate = async () => {
-    try {
-      await generateEntries({
-        noteId: source === MATERIAL_SOURCE ? undefined : source,
-        count,
-        language: languageName(languageCode, "en"),
-      });
-      setOpen(false);
-    } catch {
-      // The hook already shows the reason
-    }
-  };
+  const onGenerate = () =>
+    wait.run(
+      () =>
+        generateEntries({
+          noteId: source === MATERIAL_SOURCE ? undefined : source,
+          count,
+          language: languageName(languageCode, "en"),
+        }),
+      () => setOpen(false),
+    );
 
   return (
     <Modal
       open={open}
-      onClose={() => setOpen(false)}
+      onClose={() => !wait.waiting && setOpen(false)}
       size="md"
       icon={<LuSparkles />}
       tone="ai"
       title={t("dictionary.generate.title")}
       description={t("dictionary.generate.text")}
       footer={
-        <>
-          <Button size="lg" variant="outline" onClick={() => setOpen(false)}>
-            {t("common.cancel")}
-          </Button>
-          <Button
-            size="lg"
-            className="bg-violet-700 text-white hover:bg-violet-800"
-            onClick={onGenerate}
-            disabled={generateEntriesIsPending || !isAvailable}
-          >
-            {generateEntriesIsPending ? <Spinner /> : <LuSparkles />}
-            {generateEntriesIsPending ? t("ai.generating") : t("ai.generate")}
-          </Button>
-        </>
+        !wait.waiting && (
+          <>
+            <Button size="lg" variant="outline" onClick={() => setOpen(false)}>
+              {t("common.cancel")}
+            </Button>
+            <Button
+              size="lg"
+              className="bg-violet-700 text-white hover:bg-violet-800"
+              onClick={onGenerate}
+              disabled={!isAvailable}
+            >
+              <LuSparkles /> {t("ai.generate")}
+            </Button>
+          </>
+        )
       }
     >
-      <div className="flex flex-col gap-4">
-        <Field label={t("dictionary.generate.from")}>
-          <FieldSelect
-            value={source}
-            onValueChange={setSource}
-            options={[
-              { value: MATERIAL_SOURCE, label: t("dictionary.generate.materialContent") },
-              ...textNotes.map((note) => ({
-                value: note.id,
-                label: `${note.type === NoteTypeEnum.summary ? "📚" : "✍️"} ${note.title}`,
-              })),
-            ]}
+      {wait.waiting ? (
+        <AiLoader loading={wait.loading} onDone={wait.onDone} label={t("ai.wait.words")} />
+      ) : (
+        <div className="flex flex-col gap-4">
+          <Field label={t("dictionary.generate.from")}>
+            <FieldSelect
+              value={source}
+              onValueChange={setSource}
+              options={[
+                { value: MATERIAL_SOURCE, label: t("dictionary.generate.materialContent") },
+                ...textNotes.map((note) => ({
+                  value: note.id,
+                  label: `${note.type === NoteTypeEnum.summary ? "📚" : "✍️"} ${note.title}`,
+                })),
+              ]}
+            />
+          </Field>
+
+          <Field label={t("dictionary.generate.translateInto")}>
+            <FieldSelect
+              value={languageCode}
+              onValueChange={setLanguageCode}
+              options={TRANSLATION_LANGUAGE_CODES.map((code) => ({
+                value: code,
+                label: languageName(code, i18n.language),
+                lang: code,
+              }))}
+            />
+          </Field>
+
+          <ChoiceGroup
+            label={t("dictionary.generate.upTo")}
+            value={count}
+            onChange={setCount}
+            options={COUNT_OPTIONS.map((value) => ({ value, label: value }))}
           />
-        </Field>
 
-        <Field label={t("dictionary.generate.translateInto")}>
-          <FieldSelect
-            value={languageCode}
-            onValueChange={setLanguageCode}
-            options={TRANSLATION_LANGUAGE_CODES.map((code) => ({
-              value: code,
-              label: languageName(code, i18n.language),
-              lang: code,
-            }))}
+          <AiUsageHint
+            feature={AiFeatureEnum.DictionaryGeneration}
+            enabled={open}
+            className="justify-center"
           />
-        </Field>
-
-        <ChoiceGroup
-          label={t("dictionary.generate.upTo")}
-          value={count}
-          onChange={setCount}
-          options={COUNT_OPTIONS.map((value) => ({ value, label: value }))}
-        />
-
-        <AiUsageHint
-          feature={AiFeatureEnum.DictionaryGeneration}
-          enabled={open}
-          className="justify-center"
-        />
-      </div>
+        </div>
+      )}
     </Modal>
   );
 };

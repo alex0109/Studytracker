@@ -6,8 +6,11 @@ export const getLibraryRequestError = (error: unknown, t: TFunction): string | n
   if (!isAxiosError(error)) return null;
 
   const status = error.response?.status;
-  const data = error.response?.data as { title?: string; detail?: string } | undefined;
+  const data = error.response?.data as { title?: string; detail?: string; code?: string } | undefined;
   const detail = data?.detail ?? "";
+
+  // Free plan: the window offers Plus before sending, this covers a plan that ended meanwhile
+  if (status === 403 && data?.code === "plan_required") return t("library.errors.planRequired");
 
   if (status === 409) {
     return data?.title === "Limit exceeded"

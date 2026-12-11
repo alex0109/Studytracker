@@ -9,3 +9,10 @@ export { addTagToMaterial } from "./addTagToMaterial";
 export { deleteTagFromMaterial } from "./deleteTagFromMaterial";
 export { importMaterial } from "./importMaterial";
 export type { ArticleImportErrorCode, IMaterialImportResult } from "./importMaterial";
+export { generateMaterial } from "./generateMaterial";
+export type {
+  IClarifyingQuestion,
+  IMaterialGenerate,
+  IMaterialGenerateAnswer,
+  IMaterialGenerateResult,
+} from "./generateMaterial";

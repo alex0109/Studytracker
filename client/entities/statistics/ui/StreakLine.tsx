@@ -4,13 +4,15 @@ import { FC } from "react";
 import { LuFlame } from "react-icons/lu";
 import { useTranslation } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
+import { Nightingale, NightingalePose } from "@/shared/ui";
 import { useStatisticsStudyStreak } from "../hooks";
 
 const DAYS = 7;
 
 // One quiet line at the top of the study pages: the streak, the last week as seven marks, and whether
 // today already counts. Nothing to press, only something to keep in mind, so it stays narrow: across a
-// whole page its three parts drifted far apart
+// whole page its three parts drifted far apart. The nightingale at the end shows today at a glance: a heart
+// once it counts, cross while a streak waits for today, sad with no streak at all
 export const StreakLine: FC<{ className?: string }> = ({ className }) => {
   const { t } = useTranslation();
   const { statisticsStudyStreakData: streak } = useStatisticsStudyStreak();
@@ -31,7 +33,7 @@ export const StreakLine: FC<{ className?: string }> = ({ className }) => {
     >
       <span className={cn("flex min-w-0 items-center gap-1.5 text-sm font-semibold tabular-nums", active ? "text-orange-600 dark:text-orange-400" : "text-neutral-400")}>
         <LuFlame aria-hidden className="size-4 shrink-0" />
-        <span className="truncate">{active ? t("streakLine.days", { count: streak.currentStreakDays }) : t("streakLine.none")}</span>
+        <span className="truncate">{active ? t("streakLine.days", { count: streak.currentStreakDays }) : t("streakLine.title")}</span>
       </span>
 
       {/* The last seven days, today last; a frozen day is kept, not studied */}
@@ -56,9 +58,15 @@ export const StreakLine: FC<{ className?: string }> = ({ className }) => {
         })}
       </ol>
 
-      <span className={cn("hidden text-xs sm:inline", streak.studiedToday ? "text-emerald-700 dark:text-emerald-400" : "text-neutral-500")}>
-        {t(streak.studiedToday ? "streakLine.todayDone" : "streakLine.todayOpen")}
-      </span>
+      {streak.studiedToday && (
+        <span className="hidden text-xs text-emerald-700 sm:inline dark:text-emerald-400">{t("streakLine.todayDone")}</span>
+      )}
+
+      {/* Today's mark already says it to screen readers */}
+      <Nightingale
+        pose={streak.studiedToday ? NightingalePose.HEART : active ? NightingalePose.ANGRY : NightingalePose.SAD}
+        className="-my-1 -mr-1"
+      />
     </div>
   );
 };

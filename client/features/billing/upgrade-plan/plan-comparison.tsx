@@ -1,7 +1,7 @@
 "use client";
 
 import { FC, Fragment } from "react";
-import { LuCheck } from "react-icons/lu";
+import { LuCheck, LuMinus } from "react-icons/lu";
 import { useTranslation } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
 import { IBillingPlan, SubscriptionTierName } from "@/entities/billing";
@@ -100,6 +100,22 @@ export const PlanComparison: FC<PlanComparisonProps> = ({ plans, currentTier }) 
               {plans.map((plan) => (
                 <td key={plan.tier} className={cell(plan.tier)}>
                   <LuCheck aria-label={t("billing.compare.included")} className="ml-auto size-4 text-emerald-600" />
+                </td>
+              ))}
+            </tr>
+            {/* Reading and taking materials is for everyone; sending one in comes with a paid plan */}
+            <tr className="border-t border-neutral-100 dark:border-neutral-800">
+              <th scope="row" className="py-3 pr-2 pl-4 text-left font-normal">
+                <span className="block font-medium">{t("billing.compare.library")}</span>
+                <span className="block text-xs text-neutral-500">{t("billing.compare.libraryText")}</span>
+              </th>
+              {plans.map((plan) => (
+                <td key={plan.tier} className={cell(plan.tier)}>
+                  {plan.tier === "Free" ? (
+                    <LuMinus aria-label={t("billing.compare.notIncluded")} className="ml-auto size-4 text-neutral-400" />
+                  ) : (
+                    <LuCheck aria-label={t("billing.compare.included")} className="ml-auto size-4 text-emerald-600" />
+                  )}
                 </td>
               ))}
             </tr>

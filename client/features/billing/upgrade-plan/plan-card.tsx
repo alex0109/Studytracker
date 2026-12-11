@@ -2,7 +2,7 @@
 
 import { FC, ReactNode } from "react";
 import type { IconType } from "react-icons";
-import { LuBadgePercent, LuCheck, LuClapperboard, LuLoaderCircle, LuSparkles, LuSprout, LuUsers } from "react-icons/lu";
+import { LuBadgePercent, LuCheck, LuClapperboard, LuLibrary, LuLoaderCircle, LuSparkles, LuSprout, LuUsers } from "react-icons/lu";
 import { Button } from "@/shared/radix-ui";
 import { useTranslation } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
@@ -151,6 +151,7 @@ export const PlanCard: FC<PlanCardProps> = ({
           </>
         )}
         {!isFree && <Perk icon={LuClapperboard} className={look.check}>{t("billing.page.perks.media", media)}</Perk>}
+        {!isFree && <Perk icon={LuLibrary} className={look.check}>{t("billing.page.perks.library")}</Perk>}
         {!isFree && <Perk className={look.check}>{t(isDuo ? "billing.page.perks.ownAccounts" : "billing.plans.keepsContent")}</Perk>}
       </ul>
 
