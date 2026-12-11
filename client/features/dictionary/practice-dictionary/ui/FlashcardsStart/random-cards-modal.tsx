@@ -1,9 +1,9 @@
 "use client";
 
-import { FC, FormEvent } from "react";
+import { FC, FormEvent, useId } from "react";
 import { LuDices, LuPlay } from "react-icons/lu";
 import { Button } from "@/shared/radix-ui";
-import { Modal, NumberChoice, Spinner } from "@/shared/ui";
+import { Modal, ModalFooter, NumberChoice, Spinner } from "@/shared/ui";
 import { CUSTOM, isWholeInRange, useNumberSetting } from "@/shared/hooks";
 import { useTranslation } from "@/shared/i18n";
 import { MAX_SESSION_SIZE } from "../../consts";
@@ -39,6 +39,7 @@ const RandomCardsForm: FC<Omit<RandomCardsModalProps, "open" | "onClose"> & { on
   onStart,
 }) => {
   const { t } = useTranslation();
+  const formId = useId();
   // A session holds at most this many cards, however big the dictionary is
   const available = Math.min(total, MAX_SESSION_SIZE);
   const count = useNumberSetting(available > COUNT_PRESETS[0] ? COUNT_PRESETS[0] : null, COUNT_PRESETS);
@@ -52,7 +53,7 @@ const RandomCardsForm: FC<Omit<RandomCardsModalProps, "open" | "onClose"> & { on
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-5">
+    <form id={formId} onSubmit={submit} className="flex flex-col gap-5">
       <NumberChoice
         label={t("flashcards.random.count")}
         noneLabel={t("flashcards.random.all", { count: available })}
@@ -68,19 +69,20 @@ const RandomCardsForm: FC<Omit<RandomCardsModalProps, "open" | "onClose"> & { on
         max={available}
         unit={t("flashcards.random.ofTotal", { count: available })}
         available={available}
+        phoneColumns={3}
         error={valid ? undefined : t("flashcards.random.range", { min: MIN_COUNT, max: available })}
       />
 
-      {/* Like the dialog's own footer: side by side from 400px, the main button last */}
-      <div className="flex flex-col-reverse gap-2 min-[400px]:flex-row min-[400px]:gap-3 min-[400px]:*:flex-1">
+      {/* In the dialog's pinned footer, outside the form, hence form={formId} */}
+      <ModalFooter>
         <Button type="button" size="lg" variant="outline" onClick={onCancel}>
           {t("common.cancel")}
         </Button>
-        <Button type="submit" size="lg" disabled={isPending || cards === undefined} className="bg-emerald-600 text-white hover:bg-emerald-700">
+        <Button type="submit" form={formId} size="lg" disabled={isPending || cards === undefined} className="bg-emerald-600 text-white hover:bg-emerald-700">
           {isPending ? <Spinner /> : <LuPlay aria-hidden />}
           {cards === undefined ? t("flashcards.random.start") : t("flashcards.random.startWith", { count: cards })}
         </Button>
-      </div>
+      </ModalFooter>
     </form>
   );
 };

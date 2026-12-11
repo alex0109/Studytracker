@@ -27,6 +27,9 @@ interface SegmentedControlProps<T> {
   size?: "md" | "sm";
   // Only as wide as its options from the small breakpoint on; always full width on a phone
   fit?: boolean;
+  // Rows of three instead of two on a phone, when there are more than three long options:
+  // fewer rows where height is short, as in a dialog
+  phoneColumns?: 2 | 3;
   className?: string;
 }
 
@@ -41,6 +44,7 @@ export const SegmentedControl = <T extends string | number | boolean | null>({
   labelHint,
   size = "md",
   fit = false,
+  phoneColumns = 2,
   className,
 }: SegmentedControlProps<T>) => {
   const id = useId();
@@ -49,6 +53,11 @@ export const SegmentedControl = <T extends string | number | boolean | null>({
   // Four or more long labels take two rows on a phone; short ones (numbers, levels) stay in one
   const short = options.every((option) => typeof option.label === "string" && option.label.length <= 6);
   const many = options.length > 3 && !short;
+  const threes = many && phoneColumns === 3;
+  // Rows of three on a six-column grid: a last row of two or one is stretched to the full width
+  const rest = options.length % 3;
+  const phoneSpan = (index: number) =>
+    !threes ? undefined : rest && index >= options.length - rest ? (rest === 2 ? "col-span-3" : "col-span-6") : "col-span-2";
 
   const move = (event: KeyboardEvent, index: number) => {
     const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
@@ -79,7 +88,7 @@ export const SegmentedControl = <T extends string | number | boolean | null>({
         className={cn(
           "grid gap-1 rounded-2xl bg-neutral-100 p-1 dark:bg-neutral-800",
           many
-            ? "grid-cols-2 sm:[grid-template-columns:repeat(var(--segments),minmax(0,1fr))]"
+            ? cn(threes ? "grid-cols-6" : "grid-cols-2", "sm:[grid-template-columns:repeat(var(--segments),minmax(0,1fr))]")
             : "[grid-template-columns:repeat(var(--segments),minmax(0,1fr))]",
           fit && "sm:[grid-template-columns:repeat(var(--segments),auto)]",
         )}
@@ -106,6 +115,7 @@ export const SegmentedControl = <T extends string | number | boolean | null>({
                 // Whole words wrap; a word too long for its segment is hyphenated, never cut or spilled
                 "break-words [hyphens:auto] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400",
                 "disabled:cursor-not-allowed disabled:opacity-40",
+                phoneSpan(index) && cn(phoneSpan(index), "sm:col-span-1"),
                 size === "sm" ? "min-h-10 py-1 text-sm sm:min-h-8 sm:text-xs" : "min-h-11 py-1.5 text-sm sm:min-h-9",
                 isSelected
                   ? "text-neutral-900 dark:text-white"

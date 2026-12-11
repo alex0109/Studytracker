@@ -1,14 +1,13 @@
 "use client";
 
-import { FC, FormEvent, useState } from "react";
-import { LuPlay } from "react-icons/lu";
+import { FC, FormEvent, useId, useState } from "react";
 import { EXAM_DIFFICULTIES, ExamDifficulty, IAssessment, IAssessmentSettings } from "@/entities/assessment";
-import { Button } from "@/shared/radix-ui";
-import { NumberChoice, Spinner } from "@/shared/ui";
+import { NumberChoice } from "@/shared/ui";
 import { CUSTOM, isWholeInRange, useNumberSetting } from "@/shared/hooks";
 import { useTranslation } from "@/shared/i18n";
 import { DifficultyCounts, sumOf } from "../../lib/count-by-difficulty";
 import { DifficultyToggles } from "./difficulty-toggles";
+import { StartAttemptActions } from "./start-attempt-actions";
 
 const COUNT_PRESETS = [10, 20, 30];
 const MINUTE_PRESETS = [10, 20, 30, 60];
@@ -31,6 +30,7 @@ interface StartAttemptFormProps {
 // Mounts with the dialog's content, so every opening starts from what was chosen last time
 export const StartAttemptForm: FC<StartAttemptFormProps> = ({ saved, counts, busy, onCancel, onSubmit }) => {
   const { t } = useTranslation();
+  const formId = useId();
 
   const [difficulties, setDifficulties] = useState<ExamDifficulty[]>(
     saved.difficulties?.length ? saved.difficulties : [...EXAM_DIFFICULTIES],
@@ -51,7 +51,7 @@ export const StartAttemptForm: FC<StartAttemptFormProps> = ({ saved, counts, bus
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-5">
+    <form id={formId} onSubmit={submit} className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         <DifficultyToggles value={difficulties} onChange={setDifficulties} counts={counts} />
         {available === 0 && (
@@ -76,6 +76,7 @@ export const StartAttemptForm: FC<StartAttemptFormProps> = ({ saved, counts, bus
         max={Math.max(available, MIN_COUNT)}
         unit={t("exam.ofTotal", { count: available })}
         available={available}
+        phoneColumns={3}
         error={
           available > 0 && !countValid ? t("exam.countRange", { min: MIN_COUNT, max: available }) : undefined
         }
@@ -95,24 +96,17 @@ export const StartAttemptForm: FC<StartAttemptFormProps> = ({ saved, counts, bus
         min={MIN_MINUTES}
         max={MAX_MINUTES}
         unit={t("exam.minutesUnit")}
+        phoneColumns={3}
         error={timerValid ? undefined : t("exam.minutesRange", { min: MIN_MINUTES, max: MAX_MINUTES })}
       />
 
-      {/* Like the dialog's own footer: side by side from 400px, the main button last */}
-      <div className="mt-1 flex flex-col-reverse gap-2 min-[400px]:flex-row min-[400px]:gap-3 min-[400px]:*:flex-1">
-        <Button type="button" size="lg" variant="outline" onClick={onCancel}>
-          {t("common.cancel")}
-        </Button>
-        <Button
-          type="submit"
-          size="lg"
-          disabled={busy || questions === undefined || !timerValid}
-          className="bg-emerald-600 text-white hover:bg-emerald-700"
-        >
-          {busy ? <Spinner /> : <LuPlay aria-hidden />}
-          {questions === undefined ? t("exam.start") : t("exam.startWith", { count: questions })}
-        </Button>
-      </div>
+      <StartAttemptActions
+        formId={formId}
+        busy={busy}
+        disabled={questions === undefined || !timerValid}
+        questions={questions}
+        onCancel={onCancel}
+      />
     </form>
   );
 };

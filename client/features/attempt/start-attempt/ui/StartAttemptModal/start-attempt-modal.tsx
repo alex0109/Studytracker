@@ -10,6 +10,7 @@ import { useTranslation } from "@/shared/i18n";
 import { useAttemptStart } from "../../hooks/useAttemptStart";
 import { useExamSettingsSave } from "../../hooks/useExamSettingsSave";
 import { countByDifficulty } from "../../lib/count-by-difficulty";
+import { StartAttemptActions } from "./start-attempt-actions";
 import { StartAttemptForm } from "./start-attempt-form";
 
 interface StartAttemptModalProps {
@@ -76,6 +77,7 @@ export const StartAttemptModal: FC<StartAttemptModalProps> = ({
           <Skeleton className="h-16 w-full rounded-xl" />
           <Skeleton className="h-10 w-full rounded-xl" />
           <Skeleton className="h-10 w-full rounded-xl" />
+          <StartAttemptActions onCancel={onClose} />
         </div>
       )}
     </Modal>
