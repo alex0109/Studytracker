@@ -14,4 +14,6 @@ export enum AiFeatureEnum {
   EssayReadAloud = "EssayReadAloud",
   // A sentence or a definition checked; uses the word explanations' quota
   WordCheck = "WordCheck",
+  // A whole material written from the user's request; uses the summaries' quota
+  MaterialGeneration = "MaterialGeneration",
 }

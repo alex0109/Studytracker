@@ -4,6 +4,7 @@ import type { TFunction } from "i18next";
 import { LuBookA, LuCalendarCheck, LuClock, LuFlame, LuListChecks, LuPlay } from "react-icons/lu";
 import { routes } from "@/shared/config";
 import { cn } from "@/shared/lib";
+import { Nightingale, NightingalePose } from "@/shared/ui";
 
 // Day 4 of the example: what Today shows, with the same labels and colours as the real page
 const SAMPLE = { words: 12, questions: 3, minutes: 6, done: 4, goal: 20, streak: 4 };
@@ -100,7 +101,7 @@ export const TodayPreview: FC<{ t: TFunction }> = ({ t }) => {
             />
           ))}
         </span>
-        <span className="text-xs whitespace-nowrap text-neutral-500">{t("streakLine.todayOpen")}</span>
+        <Nightingale pose={NightingalePose.ANGRY} />
       </div>
     </figure>
   );

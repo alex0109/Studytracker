@@ -2,7 +2,7 @@
 
 import { FC, useState } from "react";
 import { LuSparkles } from "react-icons/lu";
-import { ChoiceGroup, Modal, Spinner } from "@/shared/ui";
+import { AiLoader, ChoiceGroup, Modal, useAiWait } from "@/shared/ui";
 import { Button } from "@/shared/radix-ui";
 import { QuestionTypeEnum, questionTypeKeys } from "@/entities/question";
 import { useTranslation } from "@/shared/i18n";
@@ -50,64 +50,66 @@ export const GenerateQuestionsModal: FC<GenerateQuestionsModalProps> = ({
     aiUsageData,
     AiFeatureEnum.QuestionGeneration,
   );
-  const { generateQuestions, generateQuestionsIsPending } =
-    useQuestionsGenerate(materialId);
+  const { generateQuestions } = useQuestionsGenerate(materialId);
+  const wait = useAiWait();
 
-  const onGenerate = async () => {
-    try {
-      await generateQuestions(fromVideo ? { fromVideo, count, questionType } : { noteId, count, questionType });
-      setOpen(false);
-    } catch {
-      // The hook already shows the reason
-    }
-  };
+  const onGenerate = () =>
+    wait.run(
+      () => generateQuestions(fromVideo ? { fromVideo, count, questionType } : { noteId, count, questionType }),
+      () => setOpen(false),
+    );
 
   return (
     <Modal
       open={open}
-      onClose={() => setOpen(false)}
+      onClose={() => !wait.waiting && setOpen(false)}
       size="md"
       icon={<LuSparkles />}
       tone="ai"
       title={t("questions.generate.title")}
       description={`${fromVideo ? t("questions.generate.fromVideo") : noteId ? t("questions.generate.fromNote") : t("questions.generate.fromMaterial")} ${t("questions.generate.check")}`}
       footer={
-        <>
-          <Button size="lg" variant="outline" onClick={() => setOpen(false)}>
-            {t("common.cancel")}
-          </Button>
-          <Button
-            size="lg"
-            className="bg-violet-700 text-white hover:bg-violet-800"
-            onClick={onGenerate}
-            disabled={generateQuestionsIsPending || !isAvailable}
-          >
-            {generateQuestionsIsPending ? <Spinner /> : <LuSparkles />}
-            {generateQuestionsIsPending ? t("ai.generating") : t("ai.generate")}
-          </Button>
-        </>
+        !wait.waiting && (
+          <>
+            <Button size="lg" variant="outline" onClick={() => setOpen(false)}>
+              {t("common.cancel")}
+            </Button>
+            <Button
+              size="lg"
+              className="bg-violet-700 text-white hover:bg-violet-800"
+              onClick={onGenerate}
+              disabled={!isAvailable}
+            >
+              <LuSparkles /> {t("ai.generate")}
+            </Button>
+          </>
+        )
       }
     >
-      <div className="flex flex-col gap-4">
-        <ChoiceGroup
-          label={t("questions.generate.howMany")}
-          value={count}
-          onChange={setCount}
-          options={Array.from({ length: MAX_GENERATED }, (_, i) => i + 1).map((value) => ({ value, label: value }))}
-        />
+      {wait.waiting ? (
+        <AiLoader loading={wait.loading} onDone={wait.onDone} label={t("ai.wait.questions")} />
+      ) : (
+        <div className="flex flex-col gap-4">
+          <ChoiceGroup
+            label={t("questions.generate.howMany")}
+            value={count}
+            onChange={setCount}
+            options={Array.from({ length: MAX_GENERATED }, (_, i) => i + 1).map((value) => ({ value, label: value }))}
+          />
 
-        <ChoiceGroup
-          label={t("questions.generate.type")}
-          value={questionType ?? null}
-          onChange={(value) => setQuestionType(value ?? undefined)}
-          options={TYPE_OPTIONS.map((option) => ({
-            value: option ?? null,
-            label: option ? t(`questions.types.${questionTypeKeys[option]}`) : t("questions.generate.mixed"),
-          }))}
-        />
+          <ChoiceGroup
+            label={t("questions.generate.type")}
+            value={questionType ?? null}
+            onChange={(value) => setQuestionType(value ?? undefined)}
+            options={TYPE_OPTIONS.map((option) => ({
+              value: option ?? null,
+              label: option ? t(`questions.types.${questionTypeKeys[option]}`) : t("questions.generate.mixed"),
+            }))}
+          />
 
-        <AiUsageHint feature={AiFeatureEnum.QuestionGeneration} enabled={open} className="justify-center" />
-      </div>
+          <AiUsageHint feature={AiFeatureEnum.QuestionGeneration} enabled={open} className="justify-center" />
+        </div>
+      )}
     </Modal>
   );
 };

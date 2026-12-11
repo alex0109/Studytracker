@@ -856,8 +856,6 @@
       ]
     },
     "import": {
-      "tabManual": "By hand",
-      "tabLink": "From a link",
       "url": "Link to an article or a YouTube video",
       "privateNote": "The text is kept for you only. A YouTube video becomes a material with a player: make its subtitles and quiz on its page.",
       "generateQuestions": "Make self-test questions right away",
@@ -891,7 +889,7 @@
       "videoDone": "The video is in your materials",
       "videoNext": "Make its subtitles to read along and build a quiz."
     },
-    "addText": "Write your own or import an article from a link.",
+    "addText": "Choose how to start.",
     "deleteTitle": "Delete the material?",
     "titleExample": "E.g. React basics",
     "createdOn": "Created {{date}}",
@@ -963,6 +961,48 @@
       "CourseDictionary": "You start with a \"Words\" dictionary.",
       "TopicPlan": "You start with an answer plan.",
       "None": ""
+    },
+    "ways": {
+      "manual": {
+        "title": "Empty material",
+        "text": "Start with a name and a type, fill it in later"
+      },
+      "ai": {
+        "title": "Generate with AI",
+        "text": "Describe a topic: AI writes notes, questions and a dictionary"
+      },
+      "link": {
+        "title": "From a link",
+        "text": "An article from a website or a YouTube video"
+      }
+    },
+    "generate": {
+      "about": "What should it be about?",
+      "aboutHint": "Topic, level, what it's for: the more you say, the better it fits. AI may ask a couple of questions.",
+      "placeholder": "E.g. German A2, the Perfekt tense, with everyday examples",
+      "examplesLabel": "Or try:",
+      "examples": [
+        "Spanish A1: greetings and introductions",
+        "Photosynthesis in plain words",
+        "SQL basics: SELECT and JOIN",
+        "Causes of the First World War"
+      ],
+      "thinking": "Preparing your material…",
+      "writing": "Writing notes, questions and a dictionary…",
+      "waitHint": "Usually under a minute. Keep this window open.",
+      "questionsIntro": "A few questions so the material fits you. You can skip them.",
+      "ownAnswer": "Or your own answer",
+      "answer": "Your answer",
+      "skip": "Skip",
+      "create": "Create material",
+      "done": "Your material is ready",
+      "error": "Couldn't create the material, try again",
+      "notes_one": "{{count}} note",
+      "notes_other": "{{count}} notes",
+      "questions_one": "{{count}} question",
+      "questions_other": "{{count}} questions",
+      "words_one": "{{count}} word",
+      "words_other": "{{count}} words"
     }
   },
   "limits": {
@@ -1069,7 +1109,7 @@
       "QuestionGeneration": "Question generation",
       "DictionaryGeneration": "Word generation",
       "AnswerGrading": "Answer checks by meaning",
-      "SummaryGeneration": "Summary generation",
+      "SummaryGeneration": "Summaries and AI materials",
       "MistakeExplanation": "Mistake explanations",
       "WordLookup": "Words from the text",
       "EssayReview": "Essay checks",
@@ -1078,7 +1118,8 @@
       "VideoTranscript": "Video subtitles",
       "EssayTopicGeneration": "Essay topics",
       "EssayReadAloud": "Essay reading",
-      "WordCheck": "Sentence and definition checks"
+      "WordCheck": "Sentence and definition checks",
+      "MaterialGeneration": "AI materials"
     },
     "units": {
       "QuestionGeneration": "",
@@ -1093,7 +1134,8 @@
       "VideoTranscript": "min",
       "EssayTopicGeneration": "",
       "EssayReadAloud": "",
-      "WordCheck": "checks"
+      "WordCheck": "checks",
+      "MaterialGeneration": ""
     },
     "cost": {
       "quota": "{{left}} of {{limit}}{{unit}} left until {{date}}",
@@ -1101,6 +1143,10 @@
       "credits": "Quota used up · {{credits}} credits a request (you have {{balance}})",
       "creditsPerBlock": "Quota used up · {{credits}} credits per {{block}}{{unit}} (you have {{balance}})",
       "none": "Quota used up until {{date}}"
+    },
+    "wait": {
+      "questions": "Writing questions…",
+      "words": "Picking words…"
     }
   },
   "share": {
@@ -2074,7 +2120,9 @@
       "comment": "Note for the reviewer (optional)",
       "commentPlaceholder": "Anything that helps with the review",
       "send": "Send for review",
-      "copyrightWarning": "This material was imported from a website. Publish it only if you have the right to share this text."
+      "copyrightWarning": "This material was imported from a website. Publish it only if you have the right to share this text.",
+      "planText": "Sending materials to the library comes with Plus or Duo. Reading the library and adding its materials is open on every plan.",
+      "toPlans": "Get Plus"
     },
     "author": {
       "title": "Your material in the library",
@@ -2140,7 +2188,8 @@
       "fromLibrary": "Materials added from the library can't be sent back to it",
       "nickname": "Use 2 to 40 letters, digits, spaces or _ . ' -",
       "notFound": "This material wasn't found",
-      "generic": "Something went wrong, please try again"
+      "generic": "Something went wrong, please try again",
+      "planRequired": "Sending to the library comes with Plus or Duo"
     },
     "clearSearch": "Clear search",
     "found_one": "{{count}} material found",
@@ -2616,7 +2665,8 @@
         "media": "Podcasts: {{podcasts}} · video: {{videos}} min a month",
         "duoSaving": "{{percent}}% less than two Plus plans",
         "ownAccounts": "Separate accounts: each keeps their own materials and quotas",
-        "trial": "Try once: {{podcasts}} podcast and {{videos}} video minutes"
+        "trial": "Try once: {{podcasts}} podcast and {{videos}} video minutes",
+        "library": "Send your materials to the library"
       }
     },
     "changePlan": "Change plan",
@@ -2636,7 +2686,7 @@
         "AnswerGrading": "AI checks an open answer by its meaning",
         "MistakeExplanation": "Why an answer was wrong and what is right",
         "DictionaryGeneration": "Up to 20 words from a text straight into a dictionary",
-        "SummaryGeneration": "A summary of a material",
+        "SummaryGeneration": "A summary of a material, or a whole new material by AI",
         "EssayReview": "Scores and corrections for your essay",
         "WordLookup": "Translate a word right from the text",
         "WordExplanation": "Words with AI: word explanations, sentence and definition checks",
@@ -2649,7 +2699,10 @@
       "credits": "AI credits beyond the quota",
       "creditsText": "Packs from 250 credits, never expire",
       "show": "Compare all limits",
-      "hide": "Hide the comparison"
+      "hide": "Hide the comparison",
+      "library": "Sending to the library",
+      "libraryText": "Share your material with everyone: it is added after a review",
+      "notIncluded": "Not included"
     },
     "usage": {
       "details": "Details per feature",
@@ -3378,7 +3431,8 @@
       "chapters": "Chapters follow your notes, up to ~10 minutes. The script takes up to a minute, the voices a few more.",
       "replaces": "The current podcast of this material will be replaced.",
       "create": "Create",
-      "writing": "Writing the script…"
+      "writing": "Writing the script…",
+      "writingHint": "Usually under a minute. The voices then record it in the background."
     },
     "player": {
       "play": "Play",
@@ -3822,10 +3876,10 @@
   "streakLine": {
     "days_one": "{{count}} day in a row",
     "days_other": "{{count}} days in a row",
-    "none": "Start a streak today",
+    "title": "Your streak",
     "week": "The last 7 days",
     "todayDone": "Today counts",
-    "todayOpen": "Today is still open"
+    "todayOpen": "Today doesn't count yet"
   },
   "onboarding": {
     "metaTitle": "Set it up for you",

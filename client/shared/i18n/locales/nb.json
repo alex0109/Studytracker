@@ -856,8 +856,6 @@
       ]
     },
     "import": {
-      "tabManual": "For hånd",
-      "tabLink": "Fra en lenke",
       "url": "Lenke til en artikkel eller en YouTube-video",
       "privateNote": "Teksten lagres bare for deg. En YouTube-video blir et materiale med spiller: undertekster og quiz lager du på siden til den.",
       "generateQuestions": "Lag spørsmål til selvtest med en gang",
@@ -891,7 +889,7 @@
       "videoDone": "Videoen ligger i materialene dine",
       "videoNext": "Lag undertekster for å lese med og lage en quiz."
     },
-    "addText": "Skriv ditt eget eller importer en artikkel fra en lenke.",
+    "addText": "Velg hvordan du vil begynne.",
     "deleteTitle": "Slette materialet?",
     "titleExample": "F.eks. Grunnleggende React",
     "createdOn": "Opprettet {{date}}",
@@ -963,6 +961,48 @@
       "CourseDictionary": "Du starter med ordboken «Ord».",
       "TopicPlan": "Du starter med en svarplan.",
       "None": ""
+    },
+    "ways": {
+      "manual": {
+        "title": "Tomt materiale",
+        "text": "Start med navn og type, fyll det ut senere"
+      },
+      "ai": {
+        "title": "Lag med AI",
+        "text": "Beskriv et tema: AI skriver notater, spørsmål og en ordliste"
+      },
+      "link": {
+        "title": "Fra en lenke",
+        "text": "En artikkel fra et nettsted eller en YouTube-video"
+      }
+    },
+    "generate": {
+      "about": "Hva skal det handle om?",
+      "aboutHint": "Tema, nivå, hva det er til: jo mer du sier, desto bedre passer det. AI kan stille et par spørsmål.",
+      "placeholder": "F.eks. tysk A2, perfektum, med eksempler fra hverdagen",
+      "examplesLabel": "Eller prøv:",
+      "examples": [
+        "Engelsk B1: frasale verb for jobben",
+        "Fotosyntese forklart enkelt",
+        "Grunnleggende SQL: SELECT og JOIN",
+        "Årsakene til første verdenskrig"
+      ],
+      "thinking": "Forbereder materialet …",
+      "writing": "Skriver notater, spørsmål og en ordliste …",
+      "waitHint": "Vanligvis under ett minutt. Hold vinduet åpent.",
+      "questionsIntro": "Noen spørsmål så materialet passer deg. Du kan hoppe over dem.",
+      "ownAnswer": "Eller ditt eget svar",
+      "answer": "Ditt svar",
+      "skip": "Hopp over",
+      "create": "Lag materiale",
+      "done": "Materialet er klart",
+      "error": "Kunne ikke lage materialet, prøv igjen",
+      "notes_one": "{{count}} notat",
+      "notes_other": "{{count}} notater",
+      "questions_one": "{{count}} spørsmål",
+      "questions_other": "{{count}} spørsmål",
+      "words_one": "{{count}} ord",
+      "words_other": "{{count}} ord"
     }
   },
   "limits": {
@@ -1069,7 +1109,7 @@
       "QuestionGeneration": "Generering av spørsmål",
       "DictionaryGeneration": "Generering av ord",
       "AnswerGrading": "Sjekk av svar etter mening",
-      "SummaryGeneration": "Generering av sammendrag",
+      "SummaryGeneration": "Sammendrag og materialer med AI",
       "MistakeExplanation": "Forklaring av feil",
       "WordLookup": "Ord fra teksten",
       "EssayReview": "Essaysjekker",
@@ -1078,7 +1118,8 @@
       "VideoTranscript": "Videoundertekster",
       "EssayTopicGeneration": "Essaytemaer",
       "EssayReadAloud": "Opplesning av essay",
-      "WordCheck": "Sjekk av setninger og definisjoner"
+      "WordCheck": "Sjekk av setninger og definisjoner",
+      "MaterialGeneration": "Materialer med AI"
     },
     "units": {
       "QuestionGeneration": "",
@@ -1093,7 +1134,8 @@
       "VideoTranscript": "min",
       "EssayTopicGeneration": "",
       "EssayReadAloud": "",
-      "WordCheck": "sjekker"
+      "WordCheck": "sjekker",
+      "MaterialGeneration": ""
     },
     "cost": {
       "quota": "{{left}} av {{limit}}{{unit}} igjen til {{date}}",
@@ -1101,6 +1143,10 @@
       "credits": "Kvoten er brukt opp · {{credits}} kreditter per forespørsel (du har {{balance}})",
       "creditsPerBlock": "Kvoten er brukt opp · {{credits}} kreditter per {{block}}{{unit}} (du har {{balance}})",
       "none": "Kvoten er brukt opp til {{date}}"
+    },
+    "wait": {
+      "questions": "Lager spørsmål …",
+      "words": "Velger ord …"
     }
   },
   "share": {
@@ -2074,7 +2120,9 @@
       "comment": "Merknad til den som gjennomgår (valgfritt)",
       "commentPlaceholder": "Alt som hjelper med gjennomgangen",
       "send": "Send til gjennomgang",
-      "copyrightWarning": "Dette materialet er importert fra et nettsted. Publiser det bare hvis du har rett til å dele teksten."
+      "copyrightWarning": "Dette materialet er importert fra et nettsted. Publiser det bare hvis du har rett til å dele teksten.",
+      "planText": "Å sende materialer til biblioteket følger med Plus eller Duo. Å lese biblioteket og legge til materialer derfra er åpent på alle planer.",
+      "toPlans": "Velg Plus"
     },
     "author": {
       "title": "Materialet ditt i biblioteket",
@@ -2140,7 +2188,8 @@
       "fromLibrary": "Materialer lagt til fra biblioteket kan ikke sendes tilbake dit",
       "nickname": "Bruk 2 til 40 bokstaver, sifre, mellomrom eller _ . ' -",
       "notFound": "Materialet ble ikke funnet",
-      "generic": "Noe gikk galt, prøv igjen"
+      "generic": "Noe gikk galt, prøv igjen",
+      "planRequired": "Å sende til biblioteket følger med Plus eller Duo"
     },
     "clearSearch": "Tøm søket",
     "found_one": "{{count}} materiale funnet",
@@ -2616,7 +2665,8 @@
         "media": "Podkaster: {{podcasts}} · video: {{videos}} min i måneden",
         "duoSaving": "{{percent}} % billigere enn to Plus",
         "ownAccounts": "Egne kontoer: hver har sine egne materialer og kvoter",
-        "trial": "Prøv én gang: {{podcasts}} podkast og {{videos}} videominutter"
+        "trial": "Prøv én gang: {{podcasts}} podkast og {{videos}} videominutter",
+        "library": "Send materialene dine til biblioteket"
       }
     },
     "changePlan": "Bytt plan",
@@ -2636,7 +2686,7 @@
         "AnswerGrading": "KI sjekker et åpent svar etter innholdet",
         "MistakeExplanation": "Hvorfor et svar var feil og hva som er riktig",
         "DictionaryGeneration": "Opptil 20 ord fra en tekst rett i ordboken",
-        "SummaryGeneration": "Et sammendrag av et materiale",
+        "SummaryGeneration": "Et sammendrag av et materiale, eller et helt nytt materiale fra AI",
         "EssayReview": "Vurdering og rettelser av teksten din",
         "WordLookup": "Oversett et ord rett fra teksten",
         "WordExplanation": "Ord med AI: forklaringer, sjekk av setninger og definisjoner",
@@ -2649,7 +2699,10 @@
       "credits": "KI-kreditter utover kvoten",
       "creditsText": "Pakker fra 250 kreditter, utløper aldri",
       "show": "Sammenlign alle grenser",
-      "hide": "Skjul sammenligningen"
+      "hide": "Skjul sammenligningen",
+      "library": "Sende til biblioteket",
+      "libraryText": "Del materialet ditt med alle: det legges til etter en gjennomgang",
+      "notIncluded": "Ikke inkludert"
     },
     "usage": {
       "details": "Detaljer per funksjon",
@@ -3378,7 +3431,8 @@
       "chapters": "Kapitler etter notatene, opptil ~10 minutter. Manuset tar opptil et minutt, innlesingen noen til.",
       "replaces": "Den nåværende podkasten for dette materialet blir erstattet.",
       "create": "Lag",
-      "writing": "Skriver manuset …"
+      "writing": "Skriver manuset …",
+      "writingHint": "Vanligvis under ett minutt. Så leses den inn i bakgrunnen."
     },
     "player": {
       "play": "Spill av",
@@ -3822,10 +3876,10 @@
   "streakLine": {
     "days_one": "{{count}} dag på rad",
     "days_other": "{{count}} dager på rad",
-    "none": "Start en rekke i dag",
+    "title": "Din rekke",
     "week": "De siste 7 dagene",
     "todayDone": "I dag teller",
-    "todayOpen": "I dag gjenstår"
+    "todayOpen": "I dag teller ikke ennå"
   },
   "onboarding": {
     "metaTitle": "Tilpass for deg",

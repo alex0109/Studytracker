@@ -1,33 +1,26 @@
 "use client";
 
 import { FC, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { LuHeadphones, LuRefreshCw, LuSparkles, LuTriangleAlert } from "react-icons/lu";
 import { Button, Skeleton } from "@/shared/radix-ui";
-import { Spinner } from "@/shared/ui";
+import { Nightingale, NightingalePose, Spinner } from "@/shared/ui";
 import { useTranslation } from "@/shared/i18n";
 import { EXPLANATION_LANGUAGES } from "@/entities/profile";
 import { PodcastPlayer, usePodcast } from "@/entities/podcast";
 import { GeneratePodcastModal, usePodcastGenerate } from "@/features/material/generate-podcast";
 
-// Bars that move like a voice: while recording, and as the picture of an empty podcast
-const Equalizer: FC<{ active: boolean }> = ({ active }) => {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <span aria-hidden className="flex h-8 items-end gap-1">
-      {[0.5, 0.9, 0.6, 1, 0.7, 0.4].map((height, index) => (
-        <motion.span
-          key={index}
-          className="w-1.5 rounded-full bg-linear-to-t from-violet-500 to-sky-400"
-          style={{ height: `${height * 100}%` }}
-          animate={active && !reduceMotion ? { scaleY: [1, 0.35, 1] } : undefined}
-          transition={{ repeat: Infinity, duration: 0.9 + index * 0.12, ease: "easeInOut" }}
-        />
-      ))}
-    </span>
-  );
-};
+// Bars of a voice: the picture of a podcast not made yet
+const Equalizer: FC = () => (
+  <span aria-hidden className="flex h-8 items-end gap-1">
+    {[0.5, 0.9, 0.6, 1, 0.7, 0.4].map((height, index) => (
+      <span
+        key={index}
+        className="w-1.5 rounded-full bg-linear-to-t from-violet-500 to-sky-400"
+        style={{ height: `${height * 100}%` }}
+      />
+    ))}
+  </span>
+);
 
 interface MaterialPodcastProps {
   materialId: string;
@@ -71,7 +64,7 @@ export const MaterialPodcast: FC<MaterialPodcastProps> = ({ materialId, title })
         <Skeleton className="h-28 w-full rounded-2xl" />
       ) : !podcast ? (
         <div className="flex flex-col items-center gap-3 rounded-2xl bg-neutral-50 px-4 py-6 text-center dark:bg-neutral-950/40">
-          <Equalizer active={false} />
+          <Equalizer />
           <p className="font-medium text-neutral-800 dark:text-neutral-100">{t("podcast.empty.title")}</p>
           <p className="max-w-md text-sm text-neutral-500 text-pretty dark:text-neutral-400">{t("podcast.empty.text")}</p>
           <Button className="mt-1 bg-violet-700 text-white hover:bg-violet-800" onClick={() => setModalOpen(true)}>
@@ -80,7 +73,8 @@ export const MaterialPodcast: FC<MaterialPodcastProps> = ({ materialId, title })
         </div>
       ) : podcast.status === "Generating" ? (
         <div className="flex items-center gap-4 rounded-2xl bg-violet-50 p-4 dark:bg-violet-950/30" role="status">
-          <Equalizer active />
+          {/* The nightingale sings it in: the voices are being recorded */}
+          <Nightingale pose={NightingalePose.SINGING} fps={3} scale={2} />
           <div className="flex min-w-0 flex-col gap-0.5">
             <p className="font-medium text-violet-900 dark:text-violet-200">
               {t("podcast.recording", { count: podcast.chapters.length })}

@@ -25,7 +25,8 @@ export const ConfidencePicker: FC<ConfidencePickerProps> = ({ value, onChange })
     <SegmentedControl
       label={t("attempt.confidenceShort")}
       value={value ?? null}
-      onChange={(next) => next && onChange(next)}
+      // Low is 0, so only null means "nothing chosen": a truthiness check swallowed "Not sure"
+      onChange={(next) => next !== null && onChange(next)}
       size="sm"
       fit
       options={OPTIONS.map((option) => ({ value: option.value, label: t(`attempt.confidence.${option.key}`) }))}

@@ -69,6 +69,7 @@ interface ChoiceGroupProps<T> {
   value: T;
   onChange: (value: T) => void;
   hint?: ReactNode;
+  phoneColumns?: 2 | 3;
   className?: string;
 }
 
@@ -79,10 +80,18 @@ export const ChoiceGroup = <T extends string | number | boolean | null>({
   value,
   onChange,
   hint,
+  phoneColumns,
   className,
 }: ChoiceGroupProps<T>) => (
   <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-    <SegmentedControl label={label} options={options} value={value} onChange={onChange} size="sm" />
+    <SegmentedControl
+      label={label}
+      options={options}
+      value={value}
+      onChange={onChange}
+      size="sm"
+      phoneColumns={phoneColumns}
+    />
     {hint && <span className="text-xs text-neutral-500 dark:text-neutral-400">{hint}</span>}
   </div>
 );

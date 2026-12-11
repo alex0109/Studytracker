@@ -20,6 +20,7 @@ interface NumberChoiceProps {
   // Presets above it can't be had (more questions or cards than there are)
   available?: number;
   error?: string;
+  phoneColumns?: 2 | 3;
 }
 
 // A row of quick choices; "Custom" opens a field for a number of one's own
@@ -36,6 +37,7 @@ export const NumberChoice: FC<NumberChoiceProps> = ({
   unit,
   available,
   error,
+  phoneColumns,
 }) => {
   const { t } = useTranslation();
 
@@ -45,6 +47,7 @@ export const NumberChoice: FC<NumberChoiceProps> = ({
         label={label}
         value={choice}
         onChange={onChoice}
+        phoneColumns={phoneColumns}
         options={[
           { value: NONE, label: noneLabel },
           ...presets.map((preset) => ({
