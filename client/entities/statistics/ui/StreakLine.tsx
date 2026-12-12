@@ -62,10 +62,12 @@ export const StreakLine: FC<{ className?: string }> = ({ className }) => {
         <span className="hidden text-xs text-emerald-700 sm:inline dark:text-emerald-400">{t("streakLine.todayDone")}</span>
       )}
 
-      {/* Today's mark already says it to screen readers */}
+      {/* Today's mark already says it to screen readers. At 1.5 a pixel of the drawing is still 3 pixels on
+          the 2x screens most people have, and the bird fills the line without poking out of it */}
       <Nightingale
         pose={streak.studiedToday ? NightingalePose.HEART : active ? NightingalePose.ANGRY : NightingalePose.SAD}
-        className="-my-1 -mr-1"
+        scale={1.5}
+        className="-mr-1"
       />
     </div>
   );
