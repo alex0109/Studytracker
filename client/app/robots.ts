@@ -18,6 +18,7 @@ export default function robots(): MetadataRoute.Robots {
         "/calendar",
         "/account",
         "/duo",
+        "/stuart",
         "/share/",
         "/error",
       ],

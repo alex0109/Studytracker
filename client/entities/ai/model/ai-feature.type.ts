@@ -16,4 +16,6 @@ export enum AiFeatureEnum {
   WordCheck = "WordCheck",
   // A whole material written from the user's request; uses the summaries' quota
   MaterialGeneration = "MaterialGeneration",
+  // A reply of Stuart, the study companion
+  StuartChat = "StuartChat",
 }

@@ -12,6 +12,7 @@ import { EXAMS_BY_LANGUAGE, GOALS, LEVELS, POPULAR_LANGUAGES, questionSteps, SUB
 import { useOnboardingActions } from "../../model/useOnboardingActions";
 import { ChoiceCard } from "../ChoiceCard/choice-card";
 import { OnboardingFrame } from "../OnboardingFrame/onboarding-frame";
+import { LevelTestHint } from "../LevelTestHint/level-test-hint";
 
 interface OnboardingQuestionsProps {
   initial: IOnboardingAnswers;
@@ -196,21 +197,24 @@ export const OnboardingQuestions: FC<OnboardingQuestionsProps> = ({ initial, onD
       )}
 
       {step === "level" && (
-        <div role="radiogroup" aria-label={t("onboarding.level.title")} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {LEVELS.map((level) => (
+        <div className="flex flex-col gap-4">
+          <div role="radiogroup" aria-label={t("onboarding.level.title")} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {LEVELS.map((level) => (
+              <ChoiceCard
+                key={level}
+                label={level}
+                description={t(`onboarding.levels.${level}`)}
+                selected={answers.level === level}
+                onSelect={() => set({ level })}
+              />
+            ))}
             <ChoiceCard
-              key={level}
-              label={level}
-              description={t(`onboarding.levels.${level}`)}
-              selected={answers.level === level}
-              onSelect={() => set({ level })}
+              label={t("onboarding.levels.unknown")}
+              selected={!answers.level}
+              onSelect={() => set({ level: null })}
             />
-          ))}
-          <ChoiceCard
-            label={t("onboarding.levels.unknown")}
-            selected={!answers.level}
-            onSelect={() => set({ level: null })}
-          />
+          </div>
+          <LevelTestHint language={answers.targetLanguage} selected={answers.level} onPick={(level) => set({ level })} />
         </div>
       )}
     </OnboardingFrame>

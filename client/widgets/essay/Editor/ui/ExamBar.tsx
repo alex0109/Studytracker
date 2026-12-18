@@ -7,6 +7,7 @@ import { Button, toast } from "@/shared/radix-ui";
 import { ConfirmModal } from "@/shared/ui";
 import { cn, logExceptionError } from "@/shared/lib";
 import { useSession } from "@/shared/context";
+import { useMarkStudyFocus } from "@/shared/hooks";
 import { useTranslation } from "@/shared/i18n";
 import { essayKeys, IEssay, startEssayExam } from "@/entities/essay";
 
@@ -26,6 +27,8 @@ export const ExamBar: FC<ExamBarProps> = ({ essay, remainingMs, totalMs }) => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { token, user } = useSession();
+  // A running exam is a test: nothing should distract from it
+  useMarkStudyFocus(remainingMs !== null && remainingMs > 0);
   const [asking, setAsking] = useState(false);
   const locks = essay.examOnExpiry === "Lock";
 

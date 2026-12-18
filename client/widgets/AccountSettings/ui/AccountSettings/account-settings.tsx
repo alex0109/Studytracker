@@ -2,7 +2,17 @@
 
 import { FC, Suspense } from "react";
 import Link from "next/link";
-import { LuDatabase, LuGraduationCap, LuKeyRound, LuShare2, LuSparkles, LuTriangleAlert, LuUserRound } from "react-icons/lu";
+import {
+  LuBird,
+  LuChartNoAxesColumnIncreasing,
+  LuDatabase,
+  LuGraduationCap,
+  LuKeyRound,
+  LuShare2,
+  LuSparkles,
+  LuTriangleAlert,
+  LuUserRound,
+} from "react-icons/lu";
 import { Button } from "@/shared/radix-ui";
 import { useOnboarding } from "@/entities/onboarding";
 import { useTranslation } from "@/shared/i18n";
@@ -12,6 +22,8 @@ import { DeleteAccountButton } from "@/features/account/delete-account";
 import { SignOutButton } from "@/features/account/sign-out";
 import { ShareCardsList } from "@/features/share-card/manage-share-cards";
 import { ReminderSettingsCard } from "@/features/reminders";
+import { MyLanguageLevels } from "@/features/level-test/my-levels";
+import { StuartInitiativeSetting } from "@/features/stuart/initiative";
 import { useFeatures } from "@/entities/material-history";
 import { useSession } from "@/shared/context";
 import { AccountSection } from "./account-section";
@@ -52,8 +64,30 @@ export const AccountSettings: FC = () => {
         <LearningForm />
       </AccountSection>
 
+      {/* Levels from the placement test; /account#levels */}
+      <AccountSection
+        id="levels"
+        title={t("levelTest.settings.title")}
+        subtitle={t("levelTest.settings.subtitle")}
+        icon={<LuChartNoAxesColumnIncreasing />}
+        className="md:col-span-2"
+      >
+        <MyLanguageLevels />
+      </AccountSection>
+
       {/* Email and Telegram reminders; emails and the bot link here as /account#reminders */}
       <ReminderSettingsCard className="scroll-mt-28 border-neutral-200 shadow-none md:col-span-2 dark:border-neutral-700" />
+
+      {/* Whether Stuart may invite the user to study now and then; /account#stuart */}
+      <AccountSection
+        id="stuart"
+        title={t("stuart.settings.title")}
+        subtitle={t("stuart.settings.subtitle")}
+        icon={<LuBird />}
+        className="md:col-span-2"
+      >
+        <StuartInitiativeSetting />
+      </AccountSection>
 
       {/* The questions again; the materials made the first time stay as they are */}
       {onboardingData?.enabled && (

@@ -16,6 +16,7 @@ import { ProfileSync } from "@/features/profile";
 import { TodayCount } from "./today-count";
 import { useLimitAlert } from "../../lib/use-limit-alert";
 import { LimitDot, LimitMark, LimitNotice } from "../LimitAlert/limit-alert";
+import { StuartButton } from "../StuartButton/stuart-button";
 
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -27,6 +28,8 @@ export const Navigation: FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isExhausted } = useLimitAlert();
   const limitsUsedUp = !!user && isExhausted;
+  // Stuart answers with the AI, which needs an account with an email
+  const showStuart = !!user && !user.is_anonymous;
 
   const mappedLinkList = !user ? links : authorizedLinks;
   const closeMobile = () => setMobileOpen(false);
@@ -81,7 +84,10 @@ export const Navigation: FC = () => {
           })}
         </ul>
 
-        <div className="ml-auto flex items-center gap-2 md:hidden">
+        {/* Phone: on the right before the menu. Desktop: the right column of the bar, across from the logo */}
+        {showStuart && <StuartButton className="ml-auto md:col-start-3 md:row-start-1 md:ml-0 md:justify-self-end" />}
+
+        <div className={cn("flex items-center gap-2 md:hidden", !showStuart && "ml-auto")}>
           <PreferencesControls />
           <button
             type="button"
