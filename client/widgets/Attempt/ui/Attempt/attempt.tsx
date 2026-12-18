@@ -13,6 +13,7 @@ import { useAttemptFinish } from "@/features/attempt/finish-attempt";
 import { ISavedAnswer } from "../../model/saved-answer.type";
 import { AttemptTimer } from "../AttemptTimer/attempt-timer";
 import { useTranslation } from "@/shared/i18n";
+import { useMarkStudyFocus } from "@/shared/hooks";
 
 interface AttemptProps {
   // Drawn and ordered by the server when the attempt started
@@ -27,6 +28,7 @@ export const Attempt: FC<AttemptProps> = ({
   attemptId,
 }) => {
   const { t } = useTranslation();
+  useMarkStudyFocus();
   const [savedAnswers, setSavedAnswers] = useState<
     Record<string, ISavedAnswer>
   >({});

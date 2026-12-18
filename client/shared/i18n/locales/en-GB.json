@@ -1119,7 +1119,8 @@
       "EssayTopicGeneration": "Essay topics",
       "EssayReadAloud": "Essay reading",
       "WordCheck": "Sentence and definition checks",
-      "MaterialGeneration": "AI materials"
+      "MaterialGeneration": "AI materials",
+      "StuartChat": "Stuart's replies"
     },
     "units": {
       "QuestionGeneration": "",
@@ -1135,7 +1136,8 @@
       "EssayTopicGeneration": "",
       "EssayReadAloud": "",
       "WordCheck": "checks",
-      "MaterialGeneration": ""
+      "MaterialGeneration": "",
+      "StuartChat": "replies"
     },
     "cost": {
       "quota": "{{left}} of {{limit}}{{unit}} left until {{date}}",
@@ -2693,7 +2695,8 @@
         "PodcastGeneration": "An audio walkthrough of a material",
         "VideoTranscript": "Minutes of YouTube video: subtitles and a quiz",
         "EssayTopicGeneration": "New essay topics written by AI",
-        "EssayReadAloud": "The corrected essay read aloud"
+        "EssayReadAloud": "The corrected essay read aloud",
+        "StuartChat": "Stuart's replies in the chat: help with a material, words and a study plan"
       },
       "once": "{{count}} once",
       "credits": "AI credits beyond the quota",
@@ -2735,7 +2738,7 @@
   },
   "privacy": {
     "title": "Privacy",
-    "updated": "Updated 4 December 2026",
+    "updated": "Updated 12 December 2026",
     "intro": "Studytracker keeps only what it needs to help you learn. Here is what that is, who helps run the site, and how to take your data with you or remove it.",
     "data": {
       "title": "What we keep",
@@ -2751,7 +2754,7 @@
     },
     "ai": {
       "title": "AI features",
-      "text": "When you use an AI feature — questions and summaries, word explanations, checks of essays, sentences or definitions — the text it needs (such as the material, your answer, or your sentence together with the word) is sent to an AI provider for that request only: Anthropic, OpenAI or Google. The result of a check is kept in your account, so you can come back to the corrections and turn them into cards."
+      "text": "When you use an AI feature — questions and summaries, word explanations, checks of essays, sentences or definitions — the text it needs (such as the material, your answer, or your sentence together with the word) is sent to an AI provider for that request only: Anthropic, OpenAI or Google. The result of a check is kept in your account, so you can come back to the corrections and turn them into cards. Messages in the chat with Stuart are processed by an AI provider only to write replies and are not stored by Studytracker; the conversation leaves the server's memory within 30 minutes at most. Only marks of attempts to get around the chat's rules are kept (without the messages), for up to 90 days."
     },
     "services": {
       "title": "Who helps run the site",
@@ -3974,6 +3977,181 @@
       "save": "Couldn't save. Try again",
       "setup": "Couldn't prepare the material. Try again",
       "checkAnswer": "Check your answer: something in it isn't right"
+    }
+  },
+  "stuart": {
+    "name": "Stuart",
+    "open": "Talk to Stuart",
+    "wake": "Stuart is asleep. Wake him up",
+    "chat": {
+      "intro": "Hi! I'm Stuart. I can help you work through a material, explain a word or plan today's study.",
+      "suggestions": [
+        "What should I review today?",
+        "Explain a word in simple terms",
+        "Make me a study plan for the week"
+      ],
+      "placeholder": "Write to Stuart…",
+      "send": "Send",
+      "stop": "Stop the reply",
+      "newChat": "New conversation",
+      "material": "Material for this chat",
+      "noMaterial": "No material",
+      "writing": "Stuart is writing…",
+      "you": "You",
+      "privacy": "Stuart is an AI and can make mistakes. Messages are processed by an AI provider only to write replies and are not stored by Studytracker. Don't share passwords or personal details.",
+      "privacyLink": "Learn more",
+      "turnsLeft": "Messages left in this conversation: {{count}}",
+      "paidWithCredits": "Replies in this conversation are paid with credits.",
+      "retry": "Try again",
+      "notices": {
+        "guarded": "Stuart started writing something he shouldn't and stopped. Try asking another way.",
+        "declined": "Stuart can't help with that. Ask him something about studying.",
+        "too_long": "The reply got too long. Try a shorter question or ask in parts.",
+        "resting": "Stuart is resting right now. Try again a little later.",
+        "timeout": "Stuart thought for too long. Try again.",
+        "warning": "If this continues, the chat will be closed.",
+        "closed": "This conversation has been closed.",
+        "cooldown": "You can start a new conversation at {{time}}.",
+        "blocked": "Chat with Stuart is off until {{time}}. The rest of Studytracker works as usual.",
+        "expired": "More than 30 minutes passed, so Stuart started a new conversation.",
+        "turns": "This conversation is getting long. Start a new one so Stuart can keep up.",
+        "rateLimit": "Too many messages. Wait a minute.",
+        "quota": "Stuart's replies for this month are used up.",
+        "quotaLink": "Plans and credits",
+        "failed": "Couldn't send. Check your connection and try again.",
+        "unavailable": "Stuart isn't available right now. Check back a little later."
+      }
+    },
+    "word": {
+      "title": "New word",
+      "add": "Add to dictionary",
+      "adding": "Adding…",
+      "added": "Added to “{{dictionary}}”",
+      "already": "This word is already in “{{dictionary}}”",
+      "noMaterial": "Words live in a material's dictionary. Create a material first.",
+      "createMaterial": "Create a material",
+      "gone": "This conversation has ended, so the card can't be added.",
+      "failed": "Couldn't add the word. Try again.",
+      "word": "Word",
+      "translation": "Translation",
+      "dictionary": "Dictionary",
+      "newDictionary": "New dictionary “Words”"
+    },
+    "initiative": {
+      "label": "Stuart asks",
+      "hello": "Hi! How are you today? Fancy studying a little together?",
+      "due": "Due for review today: {{count}}. Shall we go through a few together?",
+      "dueIn": "Due for review today: {{count}}, most of them in “{{material}}”. Shall we go through a few together?",
+      "go": "Let's go",
+      "notNow": "Not now"
+    },
+    "settings": {
+      "title": "Stuart",
+      "subtitle": "Your study companion.",
+      "initiatives": "Let Stuart suggest a study session now and then",
+      "initiativesHint": "At most once a day, in the daytime, and never on a day a reminder already came.",
+      "failed": "Couldn't save. Try again."
+    }
+  },
+  "levelTest": {
+    "metaTitle": "Language level test: English and Norwegian",
+    "metaDescription": "A free adaptive level test from A1 to C2: 25–35 grammar, vocabulary and reading questions in about 15 minutes. No account needed.",
+    "closerTo": "{{level}}, closer to {{closer}}",
+    "loadFailed": "Couldn't load the test. Please try again.",
+    "startFailed": "Couldn't start the test. Try again in a minute.",
+    "answerFailed": "Your answer didn't go through. Check your connection and press Next again.",
+    "retry": "Try again",
+    "intro": {
+      "eyebrow": "Language level test",
+      "title": "What's your language level?",
+      "text": "Grammar, vocabulary and reading questions adapt to your answers: the more confidently you answer, the harder they get. At the end you get your CEFR level, your strengths and weak spots, and materials at your level.",
+      "time": "10–15 minutes, 25–35 questions",
+      "adaptive": "A scale from A1 to C2",
+      "saved": "The result is saved to your profile",
+      "noAccount": "No account needed",
+      "language": "Which language are we testing?",
+      "bank_one": "{{count}} question in the bank",
+      "bank_other": "{{count}} questions in the bank",
+      "start": "Start the test",
+      "disclaimer": "It's a guide, not a certificate. If you don't know an answer, choose “I don't know” — it keeps the result more accurate."
+    },
+    "skills": {
+      "Grammar": "Grammar",
+      "Vocabulary": "Vocabulary",
+      "Reading": "Reading"
+    },
+    "relations": {
+      "Strength": "strength",
+      "Weakness": "worth working on",
+      "Even": "on level"
+    },
+    "question": {
+      "number": "Question {{number}}",
+      "progress": "Answered: {{answered}}",
+      "length": "The test ends by itself once your level is clear: between {{min}} and {{max}} questions.",
+      "restart": "Start over",
+      "restartConfirm": "Yes, start over",
+      "textLabel": "Reading text",
+      "gap": "gap",
+      "dontKnow": "I don't know",
+      "next": "Next"
+    },
+    "result": {
+      "eyebrow": "Your level · {{language}}",
+      "closer": "closer to {{level}}",
+      "guide": "Correct answers: {{correct}} of {{answered}}. The questions were picked for you, so difficulty counts more than the number. It's a guide, not a certificate.",
+      "writingMark": "The ring on the scale marks your writing level ({{level}}).",
+      "skillsTitle": "Strengths and weak spots",
+      "skillsText": "Your level in each kind of question.",
+      "correctOf": "{{correct}} of {{answered}}",
+      "weakTopics": "Worth working on",
+      "strongTopics": "Already going well",
+      "materialsTitle": "Materials at your level",
+      "materialsText": "From the library, for {{level}}.",
+      "noMaterials": "The library has no materials at this level yet. Have a look at all of them.",
+      "library": "Whole library",
+      "savedToProfile": "Your level is saved to your profile — you'll find it in Settings.",
+      "savedHere": "Without an account the result is kept only in this browser.",
+      "again": "Take it again"
+    },
+    "writing": {
+      "title": "Writing — optional",
+      "text": "Write a short text on the task: AI rates your writing separately from the test. It uses one essay check from your allowance.",
+      "task": "{{level}} task · we suggest {{min}}–{{max}} words",
+      "words_one": "{{count}} word",
+      "words_other": "{{count}} words",
+      "check": "Check my writing",
+      "checking": "Checking… This usually takes up to half a minute.",
+      "strengths": "What works",
+      "improvements": "What will take you to the next level",
+      "again": "Write another text",
+      "noChecks": "You've used this month's essay checks.",
+      "wrongLanguage": "The text doesn't seem to be in the right language or on the task. No check was used.",
+      "length": "Write between {{min}} and {{max}} words.",
+      "tooOften": "Too many checks in a row. Try again in a minute.",
+      "failed": "Couldn't check the text. Please try again."
+    },
+    "guest": {
+      "text": "Create an account to save your level to your profile and get your writing checked: AI rates a short text separately from the test.",
+      "signUp": "Create an account",
+      "signIn": "Sign in"
+    },
+    "settings": {
+      "title": "Language level",
+      "subtitle": "Results of the level test, one per language.",
+      "writing": "writing {{level}}",
+      "measured": "Tested on {{date}}",
+      "remove": "Forget level: {{language}}",
+      "removeConfirm": "Forget",
+      "empty": "None yet. The test takes 10–15 minutes and shows your level from A1 to C2.",
+      "take": "Take the test",
+      "again": "Take the test again"
+    },
+    "onboarding": {
+      "measured": "Your level from the test: {{level}}.",
+      "unsure": "Not sure? The level test will tell you in 10–15 minutes.",
+      "pick": "Choose {{level}}",
+      "take": "Take the test"
     }
   }
 }

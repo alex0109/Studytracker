@@ -1119,7 +1119,8 @@
       "EssayTopicGeneration": "Essaytemaer",
       "EssayReadAloud": "Opplesning av essay",
       "WordCheck": "Sjekk av setninger og definisjoner",
-      "MaterialGeneration": "Materialer med AI"
+      "MaterialGeneration": "Materialer med AI",
+      "StuartChat": "Svar fra Stuart"
     },
     "units": {
       "QuestionGeneration": "",
@@ -1135,7 +1136,8 @@
       "EssayTopicGeneration": "",
       "EssayReadAloud": "",
       "WordCheck": "sjekker",
-      "MaterialGeneration": ""
+      "MaterialGeneration": "",
+      "StuartChat": "svar"
     },
     "cost": {
       "quota": "{{left}} av {{limit}}{{unit}} igjen til {{date}}",
@@ -2693,7 +2695,8 @@
         "PodcastGeneration": "En lydgjennomgang av et materiale",
         "VideoTranscript": "Minutter YouTube-video: undertekster og quiz",
         "EssayTopicGeneration": "Nye essaytemaer laget av AI",
-        "EssayReadAloud": "Den rettede essayteksten lest høyt"
+        "EssayReadAloud": "Den rettede essayteksten lest høyt",
+        "StuartChat": "Svar fra Stuart i chatten: hjelp med et materiale, ord og en studieplan"
       },
       "once": "{{count}} én gang",
       "credits": "KI-kreditter utover kvoten",
@@ -2735,7 +2738,7 @@
   },
   "privacy": {
     "title": "Personvern",
-    "updated": "Oppdatert 4. desember 2026",
+    "updated": "Oppdatert 12. desember 2026",
     "intro": "Studytracker lagrer bare det som trengs for å hjelpe deg å lære. Her er hva det er, hvem som hjelper til med å drive nettstedet, og hvordan du tar med eller sletter dataene dine.",
     "data": {
       "title": "Hva vi lagrer",
@@ -2751,7 +2754,7 @@
     },
     "ai": {
       "title": "AI-funksjoner",
-      "text": "Når du bruker en AI-funksjon — spørsmål og sammendrag, ordforklaringer, sjekk av tekster, setninger eller definisjoner — sendes teksten den trenger (for eksempel materialet, svaret ditt eller setningen din sammen med ordet) til en AI-leverandør kun for den forespørselen: Anthropic, OpenAI eller Google. Resultatet av en sjekk lagres på kontoen din, så du kan gå tilbake til rettelsene og lage kort av dem."
+      "text": "Når du bruker en AI-funksjon — spørsmål og sammendrag, ordforklaringer, sjekk av tekster, setninger eller definisjoner — sendes teksten den trenger (for eksempel materialet, svaret ditt eller setningen din sammen med ordet) til en AI-leverandør kun for den forespørselen: Anthropic, OpenAI eller Google. Resultatet av en sjekk lagres på kontoen din, så du kan gå tilbake til rettelsene og lage kort av dem. Meldingene i chatten med Stuart behandles av en AI-leverandør bare for å skrive svar, og Studytracker lagrer dem ikke; samtalen forsvinner fra serverens minne innen 30 minutter. Bare merker om forsøk på å omgå chattens regler lagres (uten meldingene), i opptil 90 dager."
     },
     "services": {
       "title": "Hvem som hjelper til",
@@ -3974,6 +3977,181 @@
       "save": "Kunne ikke lagre. Prøv igjen",
       "setup": "Kunne ikke klargjøre materialet. Prøv igjen",
       "checkAnswer": "Sjekk svaret: noe stemmer ikke"
+    }
+  },
+  "stuart": {
+    "name": "Stuart",
+    "open": "Snakk med Stuart",
+    "wake": "Stuart sover. Vekk ham",
+    "chat": {
+      "intro": "Hei! Jeg er Stuart. Jeg kan hjelpe deg med et materiale, forklare et ord eller lage en plan for dagen.",
+      "suggestions": [
+        "Hva bør jeg repetere i dag?",
+        "Forklar et ord enkelt",
+        "Lag en studieplan for uka"
+      ],
+      "placeholder": "Skriv til Stuart…",
+      "send": "Send",
+      "stop": "Stopp svaret",
+      "newChat": "Ny samtale",
+      "material": "Materiale for samtalen",
+      "noMaterial": "Uten materiale",
+      "writing": "Stuart skriver…",
+      "you": "Du",
+      "privacy": "Stuart er en AI og kan ta feil. Meldingene behandles av en AI-leverandør bare for å lage svar, og Studytracker lagrer dem ikke. Ikke del passord eller personopplysninger.",
+      "privacyLink": "Les mer",
+      "turnsLeft": "Meldinger igjen i samtalen: {{count}}",
+      "paidWithCredits": "Svarene i denne samtalen betales med kreditter.",
+      "retry": "Prøv igjen",
+      "notices": {
+        "guarded": "Stuart begynte å skrive noe han ikke skulle, og stoppet. Prøv å spørre på en annen måte.",
+        "declined": "Det kan ikke Stuart hjelpe med. Spør ham om noe som har med studiene å gjøre.",
+        "too_long": "Svaret ble for langt. Prøv et kortere spørsmål, eller spør i deler.",
+        "resting": "Stuart hviler akkurat nå. Prøv igjen litt senere.",
+        "timeout": "Stuart tenkte for lenge. Prøv igjen.",
+        "warning": "Hvis dette fortsetter, blir chatten stengt.",
+        "closed": "Denne samtalen er stengt.",
+        "cooldown": "Du kan starte en ny samtale klokka {{time}}.",
+        "blocked": "Chatten med Stuart er slått av til {{time}}. Resten av Studytracker fungerer som vanlig.",
+        "expired": "Det har gått over 30 minutter, så Stuart startet en ny samtale.",
+        "turns": "Denne samtalen er blitt lang. Start en ny, så henger Stuart med.",
+        "rateLimit": "For mange meldinger. Vent et minutt.",
+        "quota": "Stuarts svar for denne måneden er brukt opp.",
+        "quotaLink": "Planer og kreditter",
+        "failed": "Kunne ikke sende. Sjekk tilkoblingen og prøv igjen.",
+        "unavailable": "Stuart er ikke tilgjengelig akkurat nå. Se innom litt senere."
+      }
+    },
+    "word": {
+      "title": "Nytt ord",
+      "add": "Legg til i ordboka",
+      "adding": "Legger til…",
+      "added": "Lagt til i «{{dictionary}}»",
+      "already": "Ordet finnes allerede i «{{dictionary}}»",
+      "noMaterial": "Ord hører hjemme i ordboka til et materiale. Lag et materiale først.",
+      "createMaterial": "Lag et materiale",
+      "gone": "Samtalen er over, så kortet kan ikke legges til.",
+      "failed": "Kunne ikke legge til ordet. Prøv igjen.",
+      "word": "Ord",
+      "translation": "Oversettelse",
+      "dictionary": "Ordbok",
+      "newDictionary": "Ny ordbok «Ord»"
+    },
+    "initiative": {
+      "label": "Stuart spør",
+      "hello": "Hei! Hvordan har du det i dag? Skal vi studere litt sammen?",
+      "due": "Til repetisjon i dag: {{count}}. Skal vi ta noen sammen?",
+      "dueIn": "Til repetisjon i dag: {{count}}, flest i «{{material}}». Skal vi ta noen sammen?",
+      "go": "Ja, la oss",
+      "notNow": "Ikke nå"
+    },
+    "settings": {
+      "title": "Stuart",
+      "subtitle": "Din studiekompis.",
+      "initiatives": "La Stuart foreslå en økt av og til",
+      "initiativesHint": "Høyst én gang om dagen, på dagtid, og aldri samme dag som en påminnelse kom.",
+      "failed": "Kunne ikke lagre. Prøv igjen."
+    }
+  },
+  "levelTest": {
+    "metaTitle": "Språknivåtest: engelsk og norsk",
+    "metaDescription": "En gratis adaptiv nivåtest fra A1 til C2: 25–35 spørsmål om grammatikk, ordforråd og lesing på omtrent 15 minutter. Ingen konto nødvendig.",
+    "closerTo": "{{level}}, nærmere {{closer}}",
+    "loadFailed": "Kunne ikke laste testen. Prøv igjen.",
+    "startFailed": "Kunne ikke starte testen. Prøv igjen om et minutt.",
+    "answerFailed": "Svaret ble ikke sendt. Sjekk tilkoblingen og trykk Neste igjen.",
+    "retry": "Prøv igjen",
+    "intro": {
+      "eyebrow": "Språknivåtest",
+      "title": "Hvilket nivå har du i språket?",
+      "text": "Spørsmål om grammatikk, ordforråd og lesing tilpasser seg svarene dine: jo sikrere du svarer, desto vanskeligere blir de. Til slutt får du nivået ditt etter CEFR-skalaen, sterke og svake sider og materiell på ditt nivå.",
+      "time": "10–15 minutter, 25–35 spørsmål",
+      "adaptive": "En skala fra A1 til C2",
+      "saved": "Resultatet lagres i profilen din",
+      "noAccount": "Ingen konto nødvendig",
+      "language": "Hvilket språk skal vi teste?",
+      "bank_one": "{{count}} spørsmål i banken",
+      "bank_other": "{{count}} spørsmål i banken",
+      "start": "Start testen",
+      "disclaimer": "Dette er en pekepinn, ikke et sertifikat. Hvis du ikke vet svaret, velg «Vet ikke» — da blir resultatet mer presist."
+    },
+    "skills": {
+      "Grammar": "Grammatikk",
+      "Vocabulary": "Ordforråd",
+      "Reading": "Lesing"
+    },
+    "relations": {
+      "Strength": "sterk side",
+      "Weakness": "verdt å jobbe med",
+      "Even": "på nivå"
+    },
+    "question": {
+      "number": "Spørsmål {{number}}",
+      "progress": "Besvart: {{answered}}",
+      "length": "Testen slutter av seg selv når nivået er klart: mellom {{min}} og {{max}} spørsmål.",
+      "restart": "Start på nytt",
+      "restartConfirm": "Ja, start på nytt",
+      "textLabel": "Lesetekst",
+      "gap": "tomrom",
+      "dontKnow": "Vet ikke",
+      "next": "Neste"
+    },
+    "result": {
+      "eyebrow": "Nivået ditt · {{language}}",
+      "closer": "nærmere {{level}}",
+      "guide": "Riktige svar: {{correct}} av {{answered}}. Spørsmålene ble valgt for deg, så vanskelighetsgraden teller mer enn antallet. Dette er en pekepinn, ikke et sertifikat.",
+      "writingMark": "Ringen på skalaen viser skrivenivået ditt ({{level}}).",
+      "skillsTitle": "Sterke og svake sider",
+      "skillsText": "Nivået ditt i hver type spørsmål.",
+      "correctOf": "{{correct}} av {{answered}}",
+      "weakTopics": "Verdt å jobbe med",
+      "strongTopics": "Går allerede bra",
+      "materialsTitle": "Materiell på ditt nivå",
+      "materialsText": "Fra biblioteket, for {{level}}.",
+      "noMaterials": "Biblioteket har ikke materiell på dette nivået ennå. Se alt materiellet.",
+      "library": "Hele biblioteket",
+      "savedToProfile": "Nivået er lagret i profilen din — du finner det i innstillingene.",
+      "savedHere": "Uten konto lagres resultatet bare i denne nettleseren.",
+      "again": "Ta testen igjen"
+    },
+    "writing": {
+      "title": "Skriving — valgfritt",
+      "text": "Skriv en kort tekst til oppgaven: KI vurderer skrivingen din separat fra testen. Det bruker én essaysjekk fra kvoten din.",
+      "task": "Oppgave på nivå {{level}} · vi anbefaler {{min}}–{{max}} ord",
+      "words_one": "{{count}} ord",
+      "words_other": "{{count}} ord",
+      "check": "Sjekk skrivingen",
+      "checking": "Sjekker … Det tar vanligvis opptil et halvt minutt.",
+      "strengths": "Det som fungerer",
+      "improvements": "Dette tar deg til neste nivå",
+      "again": "Skriv en annen tekst",
+      "noChecks": "Du har brukt opp månedens essaysjekker.",
+      "wrongLanguage": "Teksten ser ikke ut til å være på riktig språk eller handle om oppgaven. Ingen sjekk ble brukt.",
+      "length": "Skriv mellom {{min}} og {{max}} ord.",
+      "tooOften": "For mange sjekker på rad. Prøv igjen om et minutt.",
+      "failed": "Kunne ikke sjekke teksten. Prøv igjen."
+    },
+    "guest": {
+      "text": "Opprett en konto for å lagre nivået i profilen og få skrivingen din sjekket: KI vurderer en kort tekst separat fra testen.",
+      "signUp": "Opprett konto",
+      "signIn": "Logg inn"
+    },
+    "settings": {
+      "title": "Språknivå",
+      "subtitle": "Resultater fra nivåtesten, ett per språk.",
+      "writing": "skriving {{level}}",
+      "measured": "Testet {{date}}",
+      "remove": "Glem nivået: {{language}}",
+      "removeConfirm": "Glem",
+      "empty": "Ingen ennå. Testen tar 10–15 minutter og viser nivået ditt fra A1 til C2.",
+      "take": "Ta testen",
+      "again": "Ta testen igjen"
+    },
+    "onboarding": {
+      "measured": "Nivået ditt fra testen: {{level}}.",
+      "unsure": "Usikker? Nivåtesten viser det på 10–15 minutter.",
+      "pick": "Velg {{level}}",
+      "take": "Ta testen"
     }
   }
 }

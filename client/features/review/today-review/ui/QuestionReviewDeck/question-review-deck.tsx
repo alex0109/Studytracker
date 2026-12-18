@@ -2,6 +2,7 @@
 
 import { FC, useState } from "react";
 import { AnimatePresence } from "framer-motion";
+import { useMarkStudyFocus } from "@/shared/hooks";
 import type { IQuestionReviewSession, IReviewAnswerResult } from "@/entities/review";
 import { useQuestionReviewFinish } from "../../hooks/useTodayReview";
 import { ReviewQuestionCard } from "../ReviewQuestionCard/review-question-card";
@@ -16,6 +17,7 @@ export const QuestionReviewDeck: FC<QuestionReviewDeckProps> = ({ session, onDon
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<IReviewAnswerResult[]>([]);
   const { finishQuestions } = useQuestionReviewFinish();
+  useMarkStudyFocus();
 
   const total = session.questions.length;
   const question = session.questions[index];

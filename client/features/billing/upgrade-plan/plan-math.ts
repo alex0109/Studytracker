@@ -11,6 +11,7 @@ export const STUDY_FEATURES = [
   "WordLookup",
   "WordExplanation",
   "EssayTopicGeneration",
+  "StuartChat",
 ] as const;
 
 export const MEDIA_FEATURES = ["PodcastGeneration", "VideoTranscript", "EssayReadAloud"] as const;

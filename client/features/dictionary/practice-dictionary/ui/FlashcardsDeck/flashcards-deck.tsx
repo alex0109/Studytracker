@@ -7,7 +7,7 @@ import Link from "next/link";
 import { LuUndo2 } from "react-icons/lu";
 import { Button } from "@/shared/radix-ui";
 import { cn } from "@/shared/lib";
-import { useLatest } from "@/shared/hooks";
+import { useLatest, useMarkStudyFocus } from "@/shared/hooks";
 import { AnswerLanguageEnum, FlashcardExerciseEnum, IFlashcardSessionResponse } from "@/entities/flashcard";
 import { IDictionaryEntryResponse } from "@/entities/dictionary";
 import {
@@ -72,6 +72,7 @@ export const FlashcardsDeck: FC<FlashcardsDeckProps> = ({
   onComplete,
 }) => {
   const { t } = useTranslation();
+  useMarkStudyFocus();
   const queue = session.cards;
 
   const [index, setIndex] = useState(0);
