@@ -39,6 +39,8 @@ interface ModalProps {
   // The action buttons. They share the row in equal parts, the main one goes last
   footer?: ReactNode;
   size?: keyof typeof SIZES;
+  // Radix focuses the first control on open; a search field there would pop a phone's keyboard over the list
+  onOpenAutoFocus?: (event: Event) => void;
   children?: ReactNode;
 }
 
@@ -54,6 +56,7 @@ export const Modal: FC<ModalProps> = ({
   tone = "neutral",
   footer,
   size = "sm",
+  onOpenAutoFocus,
   children,
 }) => {
   const { t } = useTranslation();
@@ -67,6 +70,7 @@ export const Modal: FC<ModalProps> = ({
         <Dialog.Content
           // Without a description Radix would point aria-describedby at nothing and warn
           {...(description ? {} : { "aria-describedby": undefined })}
+          onOpenAutoFocus={onOpenAutoFocus}
           className={cn(
             "fixed z-50 flex flex-col bg-white shadow-2xl shadow-neutral-950/10 outline-none dark:bg-neutral-900 dark:shadow-black/40",
             "border-t border-neutral-200/80 dark:border-neutral-800 sm:border",

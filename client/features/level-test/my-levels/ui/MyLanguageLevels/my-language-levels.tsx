@@ -87,9 +87,16 @@ export const MyLanguageLevels: FC = () => {
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-neutral-500">{t("levelTest.settings.empty")}</p>
+        <p className="rounded-xl border border-dashed border-neutral-300 p-4 text-sm text-pretty text-neutral-600 dark:border-neutral-700 dark:text-neutral-300">
+          {t("levelTest.settings.empty")}
+        </p>
       )}
-      <Button asChild variant="outline" className="self-start">
+      {/* Without a level yet, taking the test is the one thing to do here */}
+      <Button
+        asChild
+        variant={myLanguageLevels?.length ? "outline" : "default"}
+        className="w-full sm:w-auto sm:self-start"
+      >
         <Link href="/level-test">
           {myLanguageLevels?.length ? t("levelTest.settings.again") : t("levelTest.settings.take")}
         </Link>

@@ -2336,6 +2336,38 @@
     "session": {
       "title": "Signed in",
       "subtitle": "You're signed in as {{email}}"
+    },
+    "settings": {
+      "subtitle": "Profile, learning, notifications and data. Changes save on their own as you make them.",
+      "nav": "Settings sections",
+      "sections": {
+        "account": {
+          "title": "Account",
+          "text": "How others see you, the site language and your time zone."
+        },
+        "language": {
+          "title": "Language and level",
+          "text": "The language you're learning, the language for explanations and your level."
+        },
+        "notifications": {
+          "title": "Notifications",
+          "text": "Reminders, digests and invitations from Stuart."
+        },
+        "plan": {
+          "title": "Plan",
+          "text": "Your plan, credits and AI limits."
+        },
+        "privacy": {
+          "title": "Privacy and data",
+          "text": "What others can see and how to take your data with you."
+        },
+        "danger": "Can't be undone"
+      },
+      "profileText": "Nickname, site language and time zone.",
+      "languagesTitle": "Languages",
+      "languagesText": "Word exercises, translations and AI explanations follow these.",
+      "credits": "AI credits: {{count}}",
+      "planLink": "Plan and limits"
     }
   },
   "profile": {
@@ -4020,6 +4052,29 @@
         "quotaLink": "Plans and credits",
         "failed": "Couldn't send. Check your connection and try again.",
         "unavailable": "Stuart isn't available right now. Check back a little later."
+      },
+      "placeholderMaterial": "Ask about this material…",
+      "materialSuggestions": [
+        "Sum up the main points",
+        "Quiz me with a few questions",
+        "Which words here are worth learning?"
+      ],
+      "picker": {
+        "pick": "Pick a material",
+        "change": "Chat material: {{title}}. Change",
+        "clear": "Remove material",
+        "title": "What shall we talk about?",
+        "text": "Stuart reads the material and answers about it. New words from the chat can go straight into it.",
+        "search": "Find a material",
+        "clearSearch": "Clear search",
+        "noneHint": "Talk about anything you're studying",
+        "yours": "Your materials",
+        "noResults": "Nothing found for “{{query}}”",
+        "noResultsHint": "Try another title or part of a word.",
+        "emptyTitle": "No materials yet",
+        "emptyText": "Add a material and Stuart can explain it, quiz you on it and pick out words to learn.",
+        "emptyAction": "Add a material",
+        "error": "Couldn't load your materials."
       }
     },
     "word": {

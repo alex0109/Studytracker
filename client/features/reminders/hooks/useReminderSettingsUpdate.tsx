@@ -35,5 +35,6 @@ export const useReminderSettingsUpdate = (silent = false) => {
   return {
     updateSettings: mutation.mutate,
     updateSettingsIsPending: mutation.isPending,
+    updateSettingsIsError: mutation.isError,
   };
 };

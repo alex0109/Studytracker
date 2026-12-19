@@ -47,7 +47,7 @@ const Group: FC<{
   aside?: ReactNode;
   children?: ReactNode;
 }> = ({ icon: Icon, tone, title, text, aside, children }) => (
-  <section className="flex flex-col gap-5 rounded-2xl border border-neutral-200 p-4 sm:p-5 dark:border-neutral-800">
+  <section className="flex flex-col gap-5 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5 dark:border-neutral-800 dark:bg-neutral-900">
     <header className="flex items-start gap-3">
       <span aria-hidden className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl text-lg", TONES[tone])}>
         <Icon />
@@ -189,7 +189,7 @@ export const LearningForm: FC = () => {
   const autoTranslate = profileData.autoTranslate && !autoTranslateLocked;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       <Group
         icon={LuTarget}
         tone="emerald"
@@ -294,7 +294,7 @@ export const LearningForm: FC = () => {
         </div>
       </Group>
 
-      <section className="flex flex-col rounded-2xl border border-neutral-200 dark:border-neutral-800">
+      <section className="flex flex-col rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
         <button
           type="button"
           aria-expanded={advanced}

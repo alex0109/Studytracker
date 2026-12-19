@@ -7,6 +7,7 @@ import { useStudyGroups } from "@/entities/study-group";
 import { useSession } from "@/shared/context";
 import { useTranslation } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
+import { SaveStatus } from "@/shared/ui";
 import { useReminderSettingsUpdate } from "../hooks/useReminderSettingsUpdate";
 import { TelegramConnect } from "./TelegramConnect";
 
@@ -54,7 +55,7 @@ export const ReminderSettingsCard: FC<{ className?: string }> = ({ className }) 
   const { telegramData } = useTelegramStatus(waiting);
   const { groupsData } = useStudyGroups();
   const inGroups = (groupsData?.length ?? 0) > 0;
-  const { updateSettings, updateSettingsIsPending } = useReminderSettingsUpdate();
+  const { updateSettings, updateSettingsIsPending, updateSettingsIsError } = useReminderSettingsUpdate();
 
   const timeZoneReady = !!settingsData?.timeZone;
   const email = settingsData?.email ?? user?.email;
@@ -66,20 +67,25 @@ export const ReminderSettingsCard: FC<{ className?: string }> = ({ className }) 
     <section
       id="reminders"
       className={cn(
-        "flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none",
+        "flex flex-col gap-5 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5 dark:border-neutral-800 dark:bg-neutral-900",
         className,
       )}
     >
       <header className="flex items-start gap-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
-          <LuBellRing aria-hidden />
+        <span
+          aria-hidden
+          className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-lg text-amber-700 dark:bg-amber-950 dark:text-amber-300"
+        >
+          <LuBellRing />
         </span>
-        <div>
-          <h3 className="font-semibold text-neutral-900 dark:text-neutral-50">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <h3 className="text-base! font-semibold! text-neutral-900 dark:text-neutral-50">
             {t(telegramOn ? "digest.settings.titleChannels" : "digest.settings.title")}
           </h3>
-          <p className="text-sm text-neutral-500">{t("digest.settings.text")}</p>
+          <p className="text-sm text-neutral-500 dark:text-neutral-400">{t("digest.settings.text")}</p>
         </div>
+        {/* Every switch saves at once; this says it is on its way */}
+        <SaveStatus isPending={updateSettingsIsPending} isError={updateSettingsIsError} className="mt-2.5" />
       </header>
 
       <ul className="flex flex-col gap-3">

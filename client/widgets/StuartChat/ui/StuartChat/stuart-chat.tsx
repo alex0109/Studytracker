@@ -10,13 +10,7 @@ import {
   useState,
 } from "react";
 import Link from "next/link";
-import {
-  LuArrowUp,
-  LuBookOpen,
-  LuLock,
-  LuPlus,
-  LuSquare,
-} from "react-icons/lu";
+import { LuArrowUp, LuLock, LuPlus, LuSquare } from "react-icons/lu";
 import { Button } from "@/shared/radix-ui";
 import { useLanguage, useTranslation } from "@/shared/i18n";
 import { cn, formatDateTime } from "@/shared/lib";
@@ -24,6 +18,7 @@ import { useMaterialAll } from "@/entities/material";
 import { StuartSprite, useStuartMascot } from "@/entities/stuart";
 import { invitationText } from "@/features/stuart/initiative";
 import { useStuartChat } from "../../model/use-stuart-chat";
+import { MaterialPicker } from "../MaterialPicker/material-picker";
 import { StuartMessage } from "./stuart-message";
 
 const MAX_INPUT_HEIGHT = 200;
@@ -37,15 +32,20 @@ export const StuartChat: FC = () => {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const chat = useStuartChat();
-  const { materialsData } = useMaterialAll();
+  const { materialsData, materialsIsPending, materialsError, refetchMaterials } =
+    useMaterialAll();
   const mascot = useStuartMascot({ mode: "chat", busy: chat.busy });
 
   const [text, setText] = useState("");
-  const [materialId, setMaterialId] = useState<string | null>(null);
+  const [chosenMaterialId, setMaterialId] = useState<string | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const composer = useRef<HTMLDivElement>(null);
   const nearBottom = useRef(true);
+  // A material deleted in another tab stops being the topic instead of failing every message
+  const materialId = materialsData?.some((m) => m.id === chosenMaterialId)
+    ? chosenMaterialId
+    : null;
 
   const lock = chat.lock;
   const outOfTurns = chat.turnsLeft === 0;
@@ -127,11 +127,20 @@ export const StuartChat: FC = () => {
         });
   };
 
-  const materials = materialsData ?? [];
   const remaining = chat.maxInputChars - text.length;
-  const suggestions = t("stuart.chat.suggestions", {
-    returnObjects: true,
-  }) as string[];
+  // With a material chosen the first questions are about it
+  const suggestions = t(
+    materialId ? "stuart.chat.materialSuggestions" : "stuart.chat.suggestions",
+    { returnObjects: true },
+  ) as string[];
+  const placeholder = t(
+    materialId ? "stuart.chat.placeholderMaterial" : "stuart.chat.placeholder",
+  );
+
+  // Back to typing after a pick, where a keyboard is at hand; on a phone it would cover the chat
+  const focusInput = () => {
+    if (!window.matchMedia("(pointer: coarse)").matches) input.current?.focus();
+  };
 
   return (
     // Clips the full-width band to the page (a classic scrollbar would push 100vw past it); clip keeps sticky working
@@ -274,8 +283,8 @@ export const StuartChat: FC = () => {
                   value={text}
                   rows={1}
                   maxLength={chat.maxInputChars}
-                  aria-label={t("stuart.chat.placeholder")}
-                  placeholder={t("stuart.chat.placeholder")}
+                  aria-label={placeholder}
+                  placeholder={placeholder}
                   onChange={(event) => {
                     setText(event.target.value);
                     mascot.nudge();
@@ -285,28 +294,20 @@ export const StuartChat: FC = () => {
                   className="max-h-[200px] w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-base leading-relaxed outline-none placeholder:text-neutral-400"
                 />
                 <div className="flex items-center gap-2 px-2.5 pb-2.5">
-                  {materials.length > 0 && (
-                    <label className="flex min-w-0 items-center gap-1.5 rounded-full px-2 py-1 text-sm text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800 max-sm:min-h-11">
-                      <LuBookOpen aria-hidden className="shrink-0" />
-                      <span className="sr-only">
-                        {t("stuart.chat.material")}
-                      </span>
-                      <select
-                        value={materialId ?? ""}
-                        onChange={(event) =>
-                          setMaterialId(event.target.value || null)
-                        }
-                        className="min-w-0 max-w-44 truncate bg-transparent outline-none sm:max-w-60"
-                      >
-                        <option value="">{t("stuart.chat.noMaterial")}</option>
-                        {materials.map((material) => (
-                          <option key={material.id} value={material.id}>
-                            {material.title}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  )}
+                  <div className="flex min-w-0 max-w-full sm:max-w-sm">
+                    <MaterialPicker
+                      materials={materialsData}
+                      isPending={materialsIsPending}
+                      isError={!!materialsError}
+                      onRetry={() => void refetchMaterials()}
+                      value={materialId}
+                      onChange={(id) => {
+                        setMaterialId(id);
+                        if (id) mascot.nudge();
+                      }}
+                      onPicked={focusInput}
+                    />
+                  </div>
                   <span className="ml-auto" />
                   {remaining <= chat.maxInputChars * 0.2 && (
                     <span
