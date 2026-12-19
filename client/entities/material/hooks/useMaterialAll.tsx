@@ -30,5 +30,6 @@ export const useMaterialAll = () => {
     materialsData: materials.data,
     materialsIsPending: materials.isPending,
     materialsError: materials.error,
+    refetchMaterials: materials.refetch,
   };
 };

@@ -2336,6 +2336,38 @@
     "session": {
       "title": "Innlogging",
       "subtitle": "Du er logget inn som {{email}}"
+    },
+    "settings": {
+      "subtitle": "Profil, læring, varsler og data. Endringer lagres av seg selv mens du gjør dem.",
+      "nav": "Deler av innstillingene",
+      "sections": {
+        "account": {
+          "title": "Konto",
+          "text": "Hvordan andre ser deg, språket på siden og tidssonen din."
+        },
+        "language": {
+          "title": "Språk og nivå",
+          "text": "Språket du lærer, språket for forklaringer og nivået ditt."
+        },
+        "notifications": {
+          "title": "Varsler",
+          "text": "Påminnelser, oppsummeringer og invitasjoner fra Stuart."
+        },
+        "plan": {
+          "title": "Abonnement",
+          "text": "Abonnementet ditt, kreditter og AI-grenser."
+        },
+        "privacy": {
+          "title": "Personvern og data",
+          "text": "Hva andre kan se, og hvordan du tar med deg dataene dine."
+        },
+        "danger": "Kan ikke angres"
+      },
+      "profileText": "Kallenavn, språk på siden og tidssone.",
+      "languagesTitle": "Språk",
+      "languagesText": "Ordøvelser, oversettelser og AI-forklaringer følger disse.",
+      "credits": "AI-kreditter: {{count}}",
+      "planLink": "Abonnement og grenser"
     }
   },
   "profile": {
@@ -4020,6 +4052,29 @@
         "quotaLink": "Planer og kreditter",
         "failed": "Kunne ikke sende. Sjekk tilkoblingen og prøv igjen.",
         "unavailable": "Stuart er ikke tilgjengelig akkurat nå. Se innom litt senere."
+      },
+      "placeholderMaterial": "Spør om dette materialet…",
+      "materialSuggestions": [
+        "Oppsummer det viktigste",
+        "Test meg med noen spørsmål",
+        "Hvilke ord herfra bør jeg lære?"
+      ],
+      "picker": {
+        "pick": "Velg materiale",
+        "change": "Materiale for samtalen: {{title}}. Endre",
+        "clear": "Fjern materialet",
+        "title": "Hva skal vi snakke om?",
+        "text": "Stuart leser materialet og svarer ut fra det. Nye ord fra samtalen kan legges rett inn i det.",
+        "search": "Finn et materiale",
+        "clearSearch": "Tøm søket",
+        "noneHint": "Snakk om hva som helst du lærer",
+        "yours": "Dine materialer",
+        "noResults": "Fant ingenting for «{{query}}»",
+        "noResultsHint": "Prøv en annen tittel eller en del av et ord.",
+        "emptyTitle": "Ingen materialer ennå",
+        "emptyText": "Legg til et materiale, så kan Stuart forklare det, stille spørsmål og finne ord du bør lære.",
+        "emptyAction": "Legg til materiale",
+        "error": "Kunne ikke laste materialene."
       }
     },
     "word": {
