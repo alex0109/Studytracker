@@ -63,7 +63,8 @@ export const useStuartInitiative = (enabled: boolean) => {
     if (!current) return;
     stuartInvitation.set({ ...current, status: "accepted" });
     answerStuartInitiative(token, true).catch(() => undefined);
-    router.push("/stuart");
+    // His invitation is about studying today, so it goes to the Today page, not the chat
+    router.push("/app");
   }, [router, token]);
 
   const dismiss = useCallback(() => {

@@ -1,1 +1,1 @@
-export { MaterialGroups } from "./ui";
+export { MaterialGroups, GroupAction } from "./ui";

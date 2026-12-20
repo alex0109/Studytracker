@@ -894,6 +894,7 @@
     "titleExample": "F.eks. Grunnleggende React",
     "createdOn": "Opprettet {{date}}",
     "moreActions": "Flere handlinger",
+    "actionsLabel": "Handlinger for materialet",
     "delete": "Slett materialet",
     "create": {
       "button": "Opprett",
@@ -2851,6 +2852,7 @@
   },
   "deadline": {
     "title": "Frist",
+    "about": "Sett en dato, så planlegger jeg repetisjonene så du rekker det.",
     "add": "Legg til frist",
     "change": "Endre",
     "saveError": "Kunne ikke lagre fristen",

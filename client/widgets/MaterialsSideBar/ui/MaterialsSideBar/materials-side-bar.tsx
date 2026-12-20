@@ -39,18 +39,9 @@ export const MaterialsSideBar: FC<MaterialsSideBarProps> = ({ renderContent }) =
     <SidebarList
       materials={selection.materials}
       isPending={selection.materialsIsPending}
-      openValue={selection.openValue}
-      onOpenValueChange={selection.setOpenValue}
       activeMaterialId={material?.id}
-      activeNoteId={note?.id}
-      activeDictionaryId={dictionaryId}
-      onOpenMaterial={(materialId) => selection.open({ material: materialId })}
-      onOpenNote={(materialId, noteId) => {
-        selection.open({ material: materialId, note: noteId });
-        closeSheetIfMobile();
-      }}
-      onOpenDictionary={(dictionary) => {
-        selection.openDictionary(dictionary);
+      onOpenMaterial={(materialId) => {
+        selection.open({ material: materialId });
         closeSheetIfMobile();
       }}
       onCreated={openCreated}
@@ -75,10 +66,12 @@ export const MaterialsSideBar: FC<MaterialsSideBarProps> = ({ renderContent }) =
         })
       : null;
 
-  // Opening something else fades it in, so the pane doesn't just snap to new content
+  // Switching materials fades the pane in. A note or dictionary opens inside the material's own
+  // tab, so only the material is keyed: keeping note/dictionary here would remount the material
+  // and lose which tab to return to on back
   const content = (
     <motion.div
-      key={`${section}:${material?.id ?? ""}:${note?.id ?? ""}:${dictionaryId ?? ""}`}
+      key={material?.id ?? "empty"}
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22, ease: "easeOut" }}

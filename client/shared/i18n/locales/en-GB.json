@@ -894,6 +894,7 @@
     "titleExample": "E.g. React basics",
     "createdOn": "Created {{date}}",
     "moreActions": "More actions",
+    "actionsLabel": "Material actions",
     "delete": "Delete material",
     "create": {
       "button": "Create",
@@ -2851,6 +2852,7 @@
   },
   "deadline": {
     "title": "Deadline",
+    "about": "Set a date and I'll plan the reviews so you make it in time.",
     "add": "Add a deadline",
     "change": "Change",
     "saveError": "Couldn't save the deadline",

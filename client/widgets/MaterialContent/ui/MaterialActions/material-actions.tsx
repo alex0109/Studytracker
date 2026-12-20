@@ -1,15 +1,8 @@
 "use client";
 
-import { FC, useState } from "react";
-import { LuEllipsis, LuHeadphones, LuLibrary, LuLockOpen, LuTrash2 } from "react-icons/lu";
-import {
-  Button,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/shared/radix-ui";
+import { FC, ReactNode, useState } from "react";
+import { LuHeadphones, LuLibrary, LuLockOpen, LuTrash2 } from "react-icons/lu";
+import { Button } from "@/shared/radix-ui";
 import { useTranslation } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
 import { MaterialDeleteModal } from "@/features/material/delete-material";
@@ -25,15 +18,23 @@ interface MaterialActionsProps {
   isLocked?: boolean;
   isPodcastOpen: boolean;
   onTogglePodcast: () => void;
+  // Built by the page, each already an icon + its own window
+  deadlineAction: ReactNode;
+  groupAction?: ReactNode;
 }
 
-// Sharing is the one action people look for; the rare and the dangerous ones wait in "more"
+const iconButton = "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white";
+
+// Secondary actions, each a bare icon that opens a short window: nothing shouts, nothing is lost.
+// The destructive one keeps its red; the rest stay quiet
 export const MaterialActions: FC<MaterialActionsProps> = ({
   materialId,
   isFromLibrary,
   isLocked,
   isPodcastOpen,
   onTogglePodcast,
+  deadlineAction,
+  groupAction,
 }) => {
   const { t } = useTranslation();
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -41,49 +42,68 @@ export const MaterialActions: FC<MaterialActionsProps> = ({
   const [unlockOpen, setUnlockOpen] = useState(false);
 
   return (
-    <div className="flex shrink-0 items-center gap-1.5">
+    <div
+      role="group"
+      aria-label={t("materials.actionsLabel")}
+      className="flex flex-wrap items-center justify-center gap-1"
+    >
+      {deadlineAction}
+
       <Button
-        variant="outline"
+        variant="ghost"
+        size="icon-sm"
         onClick={onTogglePodcast}
         aria-pressed={isPodcastOpen}
         aria-label={t("podcast.title")}
         title={t("podcast.title")}
         className={cn(
-          isPodcastOpen &&
-            "border-violet-300 bg-violet-50 text-violet-800 hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/50 dark:text-violet-200",
+          iconButton,
+          isPodcastOpen && "bg-violet-50 text-violet-800 hover:text-violet-900 dark:bg-violet-950/50 dark:text-violet-200",
         )}
       >
-        <LuHeadphones aria-hidden /> <span className="hidden sm:inline">{t("podcast.title")}</span>
+        <LuHeadphones aria-hidden className="size-5" />
       </Button>
-      {!isLocked && <MaterialShareModal materialId={materialId} />}
-      <DropdownMenu modal={false}>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" aria-label={t("materials.moreActions")} title={t("materials.moreActions")}>
-            <LuEllipsis />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="min-w-52">
-          {!isFromLibrary && (
-            <>
-              <DropdownMenuItem onSelect={() => setLibraryOpen(true)}>
-                <LuLibrary aria-hidden /> {t("library.sendMaterial")}
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-            </>
-          )}
-          {isLocked && (
-            <>
-              <DropdownMenuItem onSelect={() => setUnlockOpen(true)}>
-                <LuLockOpen aria-hidden /> {t("library.copy.unlockMenu")}
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-            </>
-          )}
-          <DropdownMenuItem variant="destructive" onSelect={() => setDeleteOpen(true)}>
-            <LuTrash2 aria-hidden /> {t("materials.delete")}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+
+      {groupAction}
+
+      {!isLocked && <MaterialShareModal materialId={materialId} iconOnly />}
+
+      {!isFromLibrary && (
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          onClick={() => setLibraryOpen(true)}
+          aria-label={t("library.sendMaterial")}
+          title={t("library.sendMaterial")}
+          className={iconButton}
+        >
+          <LuLibrary aria-hidden className="size-5" />
+        </Button>
+      )}
+
+      {isLocked && (
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          onClick={() => setUnlockOpen(true)}
+          aria-label={t("library.copy.unlockMenu")}
+          title={t("library.copy.unlockMenu")}
+          className={iconButton}
+        >
+          <LuLockOpen aria-hidden className="size-5" />
+        </Button>
+      )}
+
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        onClick={() => setDeleteOpen(true)}
+        aria-label={t("materials.delete")}
+        title={t("materials.delete")}
+        className="text-red-500 hover:bg-red-50 hover:text-red-600 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
+      >
+        <LuTrash2 aria-hidden className="size-5" />
+      </Button>
 
       <MaterialDeleteModal id={materialId} open={deleteOpen} setOpen={setDeleteOpen} />
       <SubmitToLibraryModal open={libraryOpen} setOpen={setLibraryOpen} materialId={materialId} />

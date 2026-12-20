@@ -12,10 +12,13 @@ import { useMaterialShareRevoke } from "../../hooks/useMaterialShareRevoke";
 
 interface MaterialShareModalProps {
   materialId: string;
+  // In the action row the trigger is a bare icon, like the others beside it
+  iconOnly?: boolean;
 }
 
 export const MaterialShareModal: FC<MaterialShareModalProps> = ({
   materialId,
+  iconOnly = false,
 }) => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -46,10 +49,23 @@ export const MaterialShareModal: FC<MaterialShareModalProps> = ({
 
   return (
     <>
-      {/* Only the icon on a phone, so the title row keeps its room */}
-      <Button variant="outline" onClick={() => setOpen(true)} aria-label={t("share.button")} title={t("share.button")}>
-        <LuShare2 aria-hidden /> <span className="hidden sm:inline">{t("share.button")}</span>
-      </Button>
+      {iconOnly ? (
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          onClick={() => setOpen(true)}
+          aria-label={t("share.button")}
+          title={t("share.button")}
+          className="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+        >
+          <LuShare2 aria-hidden className="size-5" />
+        </Button>
+      ) : (
+        // Only the icon on a phone, so the title row keeps its room
+        <Button variant="outline" onClick={() => setOpen(true)} aria-label={t("share.button")} title={t("share.button")}>
+          <LuShare2 aria-hidden /> <span className="hidden sm:inline">{t("share.button")}</span>
+        </Button>
+      )}
 
       <Modal
         open={open}
