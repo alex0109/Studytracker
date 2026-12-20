@@ -1,17 +1,17 @@
 "use client";
 
 import { FC, useEffect, useState } from "react";
-import { IMaterialsView, MaterialsSideBar, MaterialsSidebarSectionEnum } from "@/widgets/MaterialsSideBar";
+import { IMaterialsView, MaterialsSideBar } from "@/widgets/MaterialsSideBar";
 import { MaterialContent } from "@/widgets/MaterialContent";
 import { NotesContent } from "@/widgets/NotesContent";
 import { DictionaryContent } from "@/widgets/DictionaryContent";
 import { QuestionsContent } from "@/widgets/QuestionsContent";
 import { AttemptsContent } from "@/widgets/AttemptsContent";
 import { MaterialTags } from "@/widgets/MaterialTags";
-import { DeadlinePlanCard, DeadlineProperty } from "@/widgets/Deadlines";
+import { DeadlineAction } from "@/widgets/Deadlines";
 import { TodayReminder } from "@/widgets/TodayReview";
 import { MaterialHistory } from "@/widgets/MaterialHistory";
-import { MaterialGroups } from "@/widgets/study-group/material-groups";
+import { GroupAction } from "@/widgets/study-group/material-groups";
 import { useFeatures } from "@/entities/material-history";
 import { StreakLine } from "@/entities/statistics";
 import { MilestoneSharePrompt } from "@/features/share-card/create-share-card";
@@ -19,10 +19,10 @@ import { AddChapterButton } from "@/features/note/add-chapter";
 import { MaterialFirstScreenEnum } from "@/entities/material";
 import { NoteTypeEnum } from "@/entities/note";
 
-// The page puts the widgets together: the list, and next to it the open material, note or
-// dictionary with the blocks they show inside
+// The page puts the widgets together: the list, and next to it the open material. Its notes and
+// dictionaries now live inside the material's own tabs, so they are built here and handed in
 const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
-  const { section, material, note, dictionaryId, openMaterial, openNote, openDictionary, startScreen, clearStart } = view;
+  const { material, note, dictionaryId, openMaterial, openNote, openDictionary, startScreen, clearStart } = view;
   const features = useFeatures();
   // Right after the material was made: taken here, so it waits for whatever opens later
   const [start, setStart] = useState(startScreen);
@@ -32,36 +32,35 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
   const started = () => setStart(undefined);
   const chapters = (material.notes ?? []).filter((item) => item.type === NoteTypeEnum.text).length;
 
-  if (section === MaterialsSidebarSectionEnum.Notes) {
-    return note ? (
-      <NotesContent
-        materialId={material.id}
-        noteId={note.id}
-        title={note.title}
-        type={note.type}
-        onOpenDictionary={openDictionary}
-        onDeleted={() => openMaterial(material.id)}
-        questions={<QuestionsContent materialId={material.id} noteId={note.id} assessmentId={material.assessmentId} />}
-        actions={
-          material.type === "book" && !material.isLocked ? (
-            <AddChapterButton materialId={material.id} next={chapters + 1} onAdded={openNote} />
-          ) : undefined
-        }
-      />
-    ) : null;
-  }
+  // The open note, shown inside the material's Notes tab
+  const noteDetail = note ? (
+    <NotesContent
+      key={note.id}
+      materialId={material.id}
+      noteId={note.id}
+      title={note.title}
+      type={note.type}
+      onOpenDictionary={openDictionary}
+      onDeleted={() => openMaterial(material.id)}
+      questions={<QuestionsContent materialId={material.id} noteId={note.id} assessmentId={material.assessmentId} />}
+      actions={
+        material.type === "book" && !material.isLocked ? (
+          <AddChapterButton materialId={material.id} next={chapters + 1} onAdded={openNote} />
+        ) : undefined
+      }
+    />
+  ) : undefined;
 
-  if (section === MaterialsSidebarSectionEnum.Dictionary) {
-    return dictionaryId ? (
-      <DictionaryContent
-        key={dictionaryId}
-        materialId={material.id}
-        dictionaryId={dictionaryId}
-        onDeleted={() => openMaterial(material.id)}
-        startAdding={start === MaterialFirstScreenEnum.Dictionary}
-      />
-    ) : null;
-  }
+  // The open dictionary, shown inside the material's Dictionaries tab
+  const dictionaryDetail = dictionaryId ? (
+    <DictionaryContent
+      key={dictionaryId}
+      materialId={material.id}
+      dictionaryId={dictionaryId}
+      onDeleted={() => openMaterial(material.id)}
+      startAdding={start === MaterialFirstScreenEnum.Dictionary}
+    />
+  ) : undefined;
 
   return (
     <>
@@ -81,7 +80,12 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
         isLocked={material.isLocked}
         sourceRemoved={material.sourceRemoved}
         isFromGroup={material.isFromGroup}
+        notes={material.notes ?? []}
+        activeNoteId={note?.id}
+        activeDictionaryId={dictionaryId}
+        onOpenNote={openNote}
         onOpenDictionary={openDictionary}
+        onClearSelection={() => openMaterial(material.id)}
         startScreen={start}
         slots={{
           questions: (
@@ -93,11 +97,12 @@ const OpenContent: FC<{ view: IMaterialsView }> = ({ view }) => {
             />
           ),
           attempts: <AttemptsContent materialId={material.id} />,
-          deadlinePlan: <DeadlinePlanCard materialId={material.id} compact />,
           subjects: <MaterialTags materialId={material.id} materialTags={material.materialTags} compact />,
-          deadline: <DeadlineProperty materialId={material.id} />,
           history: features.materialHistory ? <MaterialHistory materialId={material.id} /> : undefined,
-          groups: <MaterialGroups materialId={material.id} title={material.title} isFromGroup={material.isFromGroup} />,
+          deadlineAction: <DeadlineAction materialId={material.id} />,
+          groupAction: <GroupAction materialId={material.id} title={material.title} isFromGroup={material.isFromGroup} />,
+          noteDetail,
+          dictionaryDetail,
         }}
       />
     </>

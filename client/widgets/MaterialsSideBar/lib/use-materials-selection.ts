@@ -30,16 +30,6 @@ export const useMaterialsSelection = () => {
   const material = materialsData?.find((item) => item.id === materialId);
   const note = material?.notes?.find((item) => item.id === noteId);
 
-  // The material whose row is unfolded in the list
-  const [openValue, setOpenValue] = useState(materialId);
-
-  // Opened from the address or with Back: its row in the list opens too
-  const [shownMaterialId, setShownMaterialId] = useState(materialId);
-  if (materialId !== shownMaterialId) {
-    setShownMaterialId(materialId);
-    if (materialId) setOpenValue(materialId);
-  }
-
   // pushState, not the router: it updates the search params without asking the server for the
   // page again, and every choice is one step of Back. Choosing what is already open adds no step
   const open = (next: Selection) => {
@@ -53,27 +43,21 @@ export const useMaterialsSelection = () => {
     window.history.pushState(null, "", query ? `${pathname}?${query}` : pathname);
   };
 
-  // A new material or one picked from a toast: it opens with its row unfolded
-  const openMaterial = (id: string) => {
-    open({ material: id });
-    setOpenValue(id);
-  };
+  const openMaterial = (id: string) => open({ material: id });
 
   // Where a material just made starts: its first note or dictionary, or a step on its own page.
   // The step is said once: going back to the material later opens it as usual
   const [start, setStart] = useState<{ materialId: string; screen: MaterialFirstScreenEnum }>();
   const openCreated = ({ materialId: id, firstScreen, noteId: note, dictionaryId: dictionary }: ICreatedMaterial) => {
     open({ material: id, note: note ?? undefined, dictionary: dictionary ?? undefined });
-    setOpenValue(id);
     setStart(firstScreen ? { materialId: id, screen: firstScreen } : undefined);
   };
   const startScreen = start && start.materialId === materialId ? start.screen : undefined;
   const clearStart = () => setStart(undefined);
 
-  // From the "added to dictionary" toast or the list: the dictionary opens next to its material
+  // From the "added to dictionary" toast or the list: the dictionary opens inside its material
   const openDictionary = (dictionary: IDictionaryResponse) => {
     open({ material: dictionary.materialId, dictionary: dictionary.id });
-    setOpenValue(dictionary.materialId);
   };
 
   return {
@@ -83,8 +67,6 @@ export const useMaterialsSelection = () => {
     material,
     note,
     dictionaryId,
-    openValue,
-    setOpenValue,
     open,
     openMaterial,
     openCreated,

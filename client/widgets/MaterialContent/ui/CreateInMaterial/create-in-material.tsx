@@ -10,10 +10,10 @@ import { cn } from "@/shared/lib";
 import { useTranslation } from "@/shared/i18n";
 import { NoteTypeEnum } from "@/entities/note";
 import { IDictionaryResponse } from "@/entities/dictionary";
-import { useNoteCreate } from "../../model/use-note-create";
 import { useDictionaryCreate } from "@/features/dictionary/create-dictionary";
 import { CreateEssayModal } from "@/features/essay/create-essay";
-import { NOTE_TYPE_ICONS } from "../../lib/sidebar-icons";
+import { useNoteCreate } from "../../model/use-note-create";
+import { NOTE_TYPE_ICONS } from "../../lib/note-icons";
 
 type Kind = "text" | "drawing" | "essay" | "dictionary" | "summary";
 
@@ -33,7 +33,7 @@ interface CreateInMaterialProps {
   onCreatedDictionary: (dictionary: IDictionaryResponse) => void;
 }
 
-// One button under the material for everything it can hold: first what to make, as big tiles, then its name
+// One button inside the material for everything it can hold: first what to make, as big tiles, then its name
 export const CreateInMaterial: FC<CreateInMaterialProps> = ({ materialId, hasSummary, onCreatedNote, onCreatedDictionary }) => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);

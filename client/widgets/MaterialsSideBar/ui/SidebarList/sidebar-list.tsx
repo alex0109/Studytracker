@@ -1,14 +1,12 @@
 "use client";
 
 import { FC, ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import * as Accordion from "@radix-ui/react-accordion";
 import { LayoutGroup } from "framer-motion";
 import { LuSearch, LuSearchX, LuX } from "react-icons/lu";
 import { Skeleton } from "@/shared/radix-ui";
 import { cn } from "@/shared/lib";
 import { useTranslation } from "@/shared/i18n";
 import { ICreatedMaterial, IMaterialResponse } from "@/entities/material";
-import { IDictionaryResponse } from "@/entities/dictionary";
 import { ITagResponse } from "@/entities/tag";
 import { AddMaterialModal } from "@/features/material/create-material";
 import { filterSidebarMaterials } from "../../lib/filter-sidebar-materials";
@@ -17,14 +15,8 @@ import { MaterialRow } from "../MaterialRow/material-row";
 interface SidebarListProps {
   materials?: IMaterialResponse[];
   isPending: boolean;
-  openValue?: string;
-  onOpenValueChange: (value: string | undefined) => void;
   activeMaterialId?: string;
-  activeNoteId?: string;
-  activeDictionaryId?: string;
   onOpenMaterial: (materialId: string) => void;
-  onOpenNote: (materialId: string, noteId: string) => void;
-  onOpenDictionary: (dictionary: IDictionaryResponse) => void;
   onCreated: (created: ICreatedMaterial) => void;
   // Extra buttons next to "add", like folding the list
   headerActions?: ReactNode;
@@ -41,14 +33,8 @@ const isTyping = (target: EventTarget | null) =>
 export const SidebarList: FC<SidebarListProps> = ({
   materials,
   isPending,
-  openValue,
-  onOpenValueChange,
   activeMaterialId,
-  activeNoteId,
-  activeDictionaryId,
   onOpenMaterial,
-  onOpenNote,
-  onOpenDictionary,
   onCreated,
   headerActions,
   closeAction,
@@ -213,27 +199,17 @@ export const SidebarList: FC<SidebarListProps> = ({
 
       {visible.length > 0 && (
         <LayoutGroup id="materials-sidebar">
-          <Accordion.Root
-            type="single"
-            collapsible
-            value={openValue ?? ""}
-            onValueChange={(value) => onOpenValueChange(value || undefined)}
-            className="flex flex-col gap-0.5"
-          >
+          <ul className="flex flex-col gap-0.5">
             {visible.map((material) => (
-              <MaterialRow
-                key={material.id}
-                material={material}
-                isOpen={openValue === material.id}
-                isActive={material.id === activeMaterialId && !activeNoteId && !activeDictionaryId}
-                activeNoteId={material.id === activeMaterialId ? activeNoteId : undefined}
-                activeDictionaryId={material.id === activeMaterialId ? activeDictionaryId : undefined}
-                onOpenMaterial={() => onOpenMaterial(material.id)}
-                onOpenNote={(noteId) => onOpenNote(material.id, noteId)}
-                onOpenDictionary={onOpenDictionary}
-              />
+              <li key={material.id}>
+                <MaterialRow
+                  material={material}
+                  isActive={material.id === activeMaterialId}
+                  onOpenMaterial={() => onOpenMaterial(material.id)}
+                />
+              </li>
             ))}
-          </Accordion.Root>
+          </ul>
         </LayoutGroup>
       )}
     </div>
