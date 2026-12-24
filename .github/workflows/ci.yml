@@ -24,6 +24,11 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: client/package-lock.json
+      - name: Pin npm to the version that writes the lockfile
+        # Node 22 ships npm 10, but package-lock.json is generated with npm 12
+        # (current `latest`). npm 10 resolves transitive deps differently and
+        # fails `npm ci` ("out of sync"); keep this in step with your local npm.
+        run: npm install -g npm@12.2.1
       - name: Install dependencies
         run: npm ci
       - name: Lint
