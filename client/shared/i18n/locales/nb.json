@@ -27,6 +27,7 @@
     "auth": "Logg inn",
     "materials": "Materialer",
     "essays": "Essays",
+    "training": "Setninger",
     "statistics": "Statistikk",
     "limits": "Abonnement",
     "signOut": "Logg ut",
@@ -1462,6 +1463,45 @@
     "addChapter": "Legg til kapittel",
     "chapterTitle": "Kapittel {{number}}"
   },
+  "sentences": {
+    "title": "Setningstrening",
+    "subtitle": "Skriv en setning eller to — KI sjekker den med en gang og viser hva du bør rette.",
+    "tabLabel": "Oppgavetype",
+    "tabs": {
+      "Word": "Ord",
+      "Rule": "Regel",
+      "Situation": "Situasjon"
+    },
+    "wordPrompt": "Skriv en setning med ordet",
+    "rulePrompt": "Skriv en setning som følger regelen",
+    "situationPrompt": "Beskriv situasjonen med egne ord",
+    "placeholder": "Skriv 1–3 setninger her…",
+    "inputLabel": "Svaret ditt",
+    "next": "Neste oppgave",
+    "skip": "Annen oppgave",
+    "retry": "Prøv igjen",
+    "trySituation": "Prøv en situasjon",
+    "openSettings": "Velg et språk",
+    "wordMissing": "Ordet er ikke med i setningen — prøv igjen og bruk det.",
+    "wrongMeaning": "Ordet er brukt med en annen betydning.",
+    "noWords": {
+      "title": "Ingen ord for denne oppgaven ennå",
+      "text": "Legg til ord i ordboken eller prøv en annen oppgavetype."
+    },
+    "noLanguage": {
+      "title": "Velg først språket du lærer",
+      "text": "Setningstrening bruker språket du lærer. Velg det i innstillingene."
+    },
+    "loadError": {
+      "title": "Kunne ikke laste en oppgave",
+      "text": "Sjekk tilkoblingen og prøv igjen."
+    },
+    "entry": {
+      "title": "Setningstrening",
+      "text": "Lettere enn et essay: én setning, sjekket med en gang.",
+      "button": "Setninger"
+    }
+  },
   "essays": {
     "new": "Nytt essay",
     "backToList": "Alle essays",
@@ -1644,6 +1684,7 @@
       "error": "Kunne ikke lagre",
       "recurringTitle": "En feil som går igjen",
       "practise": "Øv med kort",
+      "drill": "Øv i en setning",
       "cardsExist": "Kortene finnes allerede",
       "recurringCount_one": "I {{count}} av de siste {{window}} essayene",
       "recurringCount_other": "I {{count}} av de siste {{window}} essayene",

@@ -2,6 +2,7 @@ import { Title } from "@/shared/ui/Title";
 import { getServerT } from "@/shared/i18n/server";
 import { EssayList } from "@/widgets/essay/List";
 import { EssayProgress } from "@/widgets/essay/Progress";
+import { SentenceEntry } from "@/features/sentence-drill";
 import { StreakLine } from "@/entities/statistics";
 
 const Essays = async () => {
@@ -16,6 +17,8 @@ const Essays = async () => {
         <p className="text-sm text-neutral-500">{t("essays.list.subtitle")}</p>
       </div>
       <EssayProgress compact />
+      {/* A lighter sibling to essays: single sentences, checked on the spot */}
+      <SentenceEntry />
       <EssayList />
     </div>
   );

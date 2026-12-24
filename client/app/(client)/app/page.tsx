@@ -1,6 +1,7 @@
 import { TodayReview } from "@/widgets/TodayReview";
 import { OnboardingPrompt } from "@/widgets/onboarding/prompt";
 import { YourGroups } from "@/widgets/study-group/your-groups";
+import { SentenceEntry } from "@/features/sentence-drill";
 import { TodayEssay } from "./today-essay";
 import { TodayMistakes } from "./today-mistakes";
 import { TodayStatistics } from "./today-statistics";
@@ -23,7 +24,10 @@ const Today = async () => {
           </div>
         </div>
         {/* Writing is daily practice too, so it starts from here as well */}
-        <TodayEssay className="w-full shrink-0 sm:w-auto" />
+        <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row">
+          <SentenceEntry variant="button" className="w-full sm:w-auto" />
+          <TodayEssay className="w-full sm:w-auto" />
+        </div>
       </header>
       <OnboardingPrompt />
       {/* Narrower than the column, so centred in it */}

@@ -1,7 +1,8 @@
 "use client";
 
 import { FC } from "react";
-import { LuArrowRight, LuLayers, LuRepeat } from "react-icons/lu";
+import Link from "next/link";
+import { LuArrowRight, LuLayers, LuPenLine, LuRepeat } from "react-icons/lu";
 import { Button } from "@/shared/radix-ui";
 import { Spinner } from "@/shared/ui";
 import { useTranslation } from "@/shared/i18n";
@@ -33,15 +34,22 @@ export const RecurringMistakeCard: FC<{ mistake: IRecurringMistake }> = ({ mista
           </li>
         ))}
       </ul>
-      <Button
-        size="sm"
-        variant="outline"
-        className="self-start"
-        onClick={() => cards.mutate({ language: mistake.language, ruleCode: mistake.ruleCode })}
-        disabled={cards.isPending}
-      >
-        {cards.isPending ? <Spinner /> : <LuLayers aria-hidden />} {t("essays.learn.practise")}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => cards.mutate({ language: mistake.language, ruleCode: mistake.ruleCode })}
+          disabled={cards.isPending}
+        >
+          {cards.isPending ? <Spinner /> : <LuLayers aria-hidden />} {t("essays.learn.practise")}
+        </Button>
+        {/* Practise the rule by writing a fresh sentence, not only on flashcards */}
+        <Button asChild size="sm" variant="outline">
+          <Link href={`/sentences?type=Rule&language=${encodeURIComponent(mistake.language)}&rule=${encodeURIComponent(mistake.ruleCode)}`}>
+            <LuPenLine aria-hidden /> {t("essays.learn.drill")}
+          </Link>
+        </Button>
+      </div>
     </section>
   );
 };
