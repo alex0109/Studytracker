@@ -1,0 +1,24 @@
+# Weekly dependency updates, grouped into one PR per ecosystem to keep noise low.
+# The Next.js app lives in /client; github-actions covers the workflows at the repo root.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/client"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns:
+          - "*"

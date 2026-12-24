@@ -1,0 +1,34 @@
+# Lint, type-check and unit-test the Next.js client (lives in client/) on PRs and pushes.
+# No build step here: production builds run on the client's host (the webpack build is slow).
+name: Client CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - dev
+      - main
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # The app is in the client/ subfolder of this repo.
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type-check
+        run: npx tsc --noEmit
+      - name: Unit tests
+        run: npm test
