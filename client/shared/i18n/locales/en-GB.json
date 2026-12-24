@@ -27,6 +27,7 @@
     "auth": "Sign in",
     "materials": "Materials",
     "essays": "Essays",
+    "training": "Sentences",
     "statistics": "Statistics",
     "limits": "Plan",
     "signOut": "Sign out",
@@ -1462,6 +1463,45 @@
     "addChapter": "Add chapter",
     "chapterTitle": "Chapter {{number}}"
   },
+  "sentences": {
+    "title": "Sentence training",
+    "subtitle": "Write a sentence or two — AI checks it straight away and shows what to fix.",
+    "tabLabel": "Task type",
+    "tabs": {
+      "Word": "Word",
+      "Rule": "Rule",
+      "Situation": "Situation"
+    },
+    "wordPrompt": "Write a sentence using the word",
+    "rulePrompt": "Write a sentence that follows the rule",
+    "situationPrompt": "Describe the situation in your own words",
+    "placeholder": "Write 1–3 sentences here…",
+    "inputLabel": "Your answer",
+    "next": "Next task",
+    "skip": "Another task",
+    "retry": "Try again",
+    "trySituation": "Try a situation",
+    "openSettings": "Choose a language",
+    "wordMissing": "The word isn't in your sentence — try again using it.",
+    "wrongMeaning": "The word is used with a different meaning.",
+    "noWords": {
+      "title": "No words for this task yet",
+      "text": "Add words to your dictionary or try another task type."
+    },
+    "noLanguage": {
+      "title": "Choose the language you're learning first",
+      "text": "Sentence training uses the language you're learning. Pick it in settings."
+    },
+    "loadError": {
+      "title": "Couldn't load a task",
+      "text": "Check your connection and try again."
+    },
+    "entry": {
+      "title": "Sentence training",
+      "text": "Lighter than an essay: one sentence, checked on the spot.",
+      "button": "Sentences"
+    }
+  },
   "essays": {
     "new": "New essay",
     "backToList": "All essays",
@@ -1644,6 +1684,7 @@
       "error": "Could not save",
       "recurringTitle": "A mistake that keeps coming back",
       "practise": "Practise with cards",
+      "drill": "Practise in a sentence",
       "cardsExist": "The cards already exist",
       "recurringCount_one": "In {{count}} of your last {{window}} essays",
       "recurringCount_other": "In {{count}} of your last {{window}} essays",
