@@ -9,7 +9,7 @@ const Essays = async () => {
   const { t } = await getServerT();
 
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4">
       {/* Narrow, so centred like the heading under it */}
       <StreakLine className="self-center" />
       <div className="flex flex-col gap-1">
