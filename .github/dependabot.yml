@@ -8,6 +8,11 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    # eslint-config-next caps its TypeScript peer below 6.1, so a TS 7 (native compiler)
+    # bump breaks `npm install`. Hold the major until the Next/eslint tooling supports it.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       npm:
         patterns:
