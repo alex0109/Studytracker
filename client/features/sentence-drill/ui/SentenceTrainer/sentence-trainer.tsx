@@ -227,7 +227,7 @@ export const SentenceTrainer: FC<SentenceTrainerProps> = ({ initialType, initial
               </Button>
             ) : (
               <Button asChild variant="outline">
-                <Link href="/account">{t("sentences.openSettings")}</Link>
+                <Link href="/account#language">{t("sentences.openSettings")}</Link>
               </Button>
             )
           }
