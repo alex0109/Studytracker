@@ -14,7 +14,7 @@ export const OPERATOR = {
 // Absolute links in search results, previews and the sitemap. NEXT_PUBLIC_HOME is the
 // address the app runs at; production must set it to the public domain
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_HOME || "https://studytracker.xyz"
+  process.env.NEXT_PUBLIC_HOME || "https://studytracker.no"
 ).replace(/\/+$/, "");
 
 // Open Graph wants territory-style locales
